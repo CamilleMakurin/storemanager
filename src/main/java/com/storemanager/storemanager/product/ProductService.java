@@ -45,9 +45,6 @@ public class ProductService {
             productList = executeSearch(searchString, sources);
             cache.addToSearchCache(searchString, productList);
         }
-        if (productList.isNotEmpty()) {
-            productList.getProducts().forEach(productRepository::save);
-        }
         List<Product> filteredBySource = productList.getProducts()
                 .stream()
                 .filter(pr -> sources.contains(pr.getSource()))

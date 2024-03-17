@@ -14,29 +14,22 @@ import java.util.stream.Collectors;
 @RestController
 public class ProductTagController {
 
-    private final ProductTagRepository repository;
     private final ProductTagService service;
 
-    public ProductTagController(ProductTagRepository repository, ProductTagService service) {
-        this.repository = repository;
+    public ProductTagController( ProductTagService service) {
         this.service = service;
     }
-
 
     @GetMapping(value = "/product-tag", produces = MediaType.TEXT_PLAIN_VALUE)
     public ResponseEntity<String> getProductTags() {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
-            String responseBody = repository.getTags().entrySet()
+            String responseBody = service.getTags()
                     .stream()
-                    .map(Map.Entry::getValue)
                     .map(ProductTag::getTags)
                     .map(list -> list.get(0))
                     .collect(Collectors.joining(","));
-
-           /* byte bytes[] = responseBody.getBytes("ISO-8859-1");
-            responseBody = new String(bytes, "UTF-8");*/
 
             return ResponseEntity
                     .ok()

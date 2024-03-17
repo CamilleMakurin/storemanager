@@ -14,18 +14,10 @@ import java.util.List;
 public class ProductList {
 
     private List<Product> products = new ArrayList<>();
-    //private LocalDateTime created;
 
-    /*public ProductList() {
-        this.created = LocalDateTime.now();
-    }*/
-
-    public ProductList(){
-
-    }
+    public ProductList(){}
 
     public ProductList(List<Product> products) {
-       // this.created = LocalDateTime.now();
         this.products = products;
     }
 
@@ -38,16 +30,6 @@ public class ProductList {
     public boolean isEmpty() {
         return products.isEmpty();
     }
-
-    @JsonIgnore
-    public boolean isNotEmpty() {
-        return !isEmpty();
-    }
-
-   /* @JsonIgnore
-    public boolean isValid() {
-        return created.isAfter(LocalDateTime.now().minus(1, ChronoUnit.DAYS));
-    }*/
 
     @JsonIgnore
     public int size(){

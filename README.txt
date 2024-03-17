@@ -1,33 +1,38 @@
-Backend:
+DESCRIPTION
 
 spring boot application with 2 profiles: prod and test
+test profile is used for local development
+Runs on JAVA 17
 
-swagger: http://localhost:8080/swagger-ui/index.html
+LOCAL RUN:
 
+Run in intelij idea community:
 
+1.add cli arguments: --spring.profiles.active=test
+2. add VM arguments: --add-opens=java.base/java.util=ALL-UNNAMED
+3. working directroy: C:\dev\storemanager\storemanager (set your local one)
+4. Main class: com.storemanager.storemanager.StoremanagerApplication
+5. jdk17
 
+SWAGGER:
+
+swagger: http://localhost:9191/swagger-ui/index.html
 
 
 DB:
-https://hevodata.com/learn/spring-boot-mysql/
-MySql db:
-root
-root123
 
-CREATE DATABASE storemanager;
-USE storemanager;
+Applicaiton uses MySql DB.
+Setup for local run:
 
-CREATE USER 'storemanager'@'localhost';
-GRANT ALL PRIVILEGES ON storemanager.* To 'storemanager'@'localhost' IDENTIFIED BY 'storemanager';
+1.Download and install MySql server. On install setup root user password. Remember it! (I didn't and I regret it :) )
+2.Connect to myslq database with root user. I used DB Browser Intellij Idea plugin. You can use any client.
+3. Create storemanager database:       CREATE DATABASE storemanager;
+4. Swith to storemanager database:     USE storemanager;
+5. Create storemanager user:           CREATE USER 'storemanager'@'localhost' IDENTIFIED BY 'storemanager321';
+6. Grant privileges for user:          GRANT ALL PRIVILEGES ON storemanager.* To 'storemanager'@'localhost';
 
+7. BOOM, thats it. Run The application to create objects.
+    By default application uses `spring.jpa.hibernate.ddl-auto=create` to drop and create tables on every startup.
+    If required change value to `update` to have DB objets storem permanently in db and be updated if entity classes and relations between them where changed.
 
-
-CREATE TABLE PRODUCT (
-   id VARCHAR(500) NOT NULL PRIMARY KEY,
-   name VARCHAR(500) NOT NULL,
-   price VARCHAR(500) NOT NULL,
-   pricePerKg VARCHAR(500) NOT NULL,
-   imageLink VARCHAR(500) NOT NULL,
-   source VARCHAR(500) NOT NULL,
-);
 

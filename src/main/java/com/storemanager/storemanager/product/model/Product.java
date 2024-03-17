@@ -3,7 +3,6 @@ package com.storemanager.storemanager.product.model;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.UUID;
 
 @Data
 @Entity
@@ -30,10 +29,7 @@ public class Product {
     @Enumerated(EnumType.STRING)
     private Source source;
 
-
-
     public Product() {
-        //this.id = UUID.randomUUID().toString();
     }
 
     public Product(String name, String price, String pricePerKg, Source source) {

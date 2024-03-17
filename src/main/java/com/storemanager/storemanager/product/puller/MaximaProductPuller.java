@@ -40,22 +40,15 @@ public class MaximaProductPuller implements ProductPuller {
                     .orElseThrow(() -> new StoreManagerException("Failed to get script with search results"));
             ObjectMapper mapper = new ObjectMapper();
 
-           searchResultScript = searchResultScript.replace(" window.b_productList = ", "");
+            searchResultScript = searchResultScript.replace(" window.b_productList = ", "");
             searchResultScript = searchResultScript.trim();
-           searchResultScript = searchResultScript.substring(0, (searchResultScript.length()-1));
+            searchResultScript = searchResultScript.substring(0, (searchResultScript.length() - 1));
 
             List<MaximaProduct> maximaProducts = mapper.readValue(searchResultScript, new TypeReference<List<MaximaProduct>>() {
             });
             System.out.println("sdfad");
-            maximaProducts.forEach(p->mapToProduct(products, p));
+            maximaProducts.forEach(p -> mapToProduct(products, p));
 
-                   /* Product product = new Product();
-                    product.setSource(Source.MAXIMA);
-                    product.setName(productName);
-                    product.setPrice(price);
-                    product.setPricePerKg(pricePerKg);
-                    product.setImageLink(imageLink);
-                    products.add(product);*/
         } catch (Exception e) {
             System.out.println("Failed to pull products from MAXIMA: " + e.getMessage());
             throw new StoreManagerException("Failed to pull products from MAXIMA: " + e.getMessage());
@@ -65,23 +58,23 @@ public class MaximaProductPuller implements ProductPuller {
     }
 
     private void mapToProduct(List<Product> products, MaximaProduct p) {
-         Product product = new Product();
-                    product.setSource(Source.MAXIMA);
-                    product.setName(p.getTitle());
-                    product.setPrice(String.valueOf(p.getPrice()));
-                    product.setPricePerKg(String.valueOf(p.getComparative_unit_price()));
-                    product.setImageLink(p.getImage());
-                    products.add(product);
+        Product product = new Product();
+        product.setSource(Source.MAXIMA);
+        product.setName(p.getTitle());
+        product.setPrice(String.valueOf(p.getPrice()));
+        product.setPricePerKg(String.valueOf(p.getComparative_unit_price()));
+        product.setImageLink(p.getImage());
+        products.add(product);
     }
 
     private String getNodeWithSeaarchResult(Element s) {
-        if (s.childNodeSize()==1){
+        if (s.childNodeSize() == 1) {
             Node node = s.childNodes().get(0);
-            if (node.toString().contains("window.b_productList")){
+            if (node.toString().contains("window.b_productList")) {
                 return node.toString();
             }
         }
-         return NOT_FOUND_VALUE;
+        return NOT_FOUND_VALUE;
     }
 
     @Override

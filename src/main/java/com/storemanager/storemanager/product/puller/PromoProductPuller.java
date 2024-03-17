@@ -54,6 +54,7 @@ public class PromoProductPuller implements ProductPuller {
 
     private Product mapToProduct(com.storemanager.storemanager.product.model.promo.Product p) {
         Product product = new Product();
+        product.setId(UUID.randomUUID().toString());
         product.setName(p.getName());
         product.setPrice(String.valueOf(p.getPrice()));
         product.setSource(Source.PROMO);

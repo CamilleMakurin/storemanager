@@ -1,15 +1,16 @@
 package com.storemanager.storemanager.shopinglist;
 
-import com.storemanager.storemanager.product.ProductService;
 import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.shopinglist.model.ShoppingList;
+import com.storemanager.storemanager.shopinglist.model.ShoppingListStatus;
 import com.storemanager.storemanager.tag.model.ProductTag;
 import com.storemanager.storemanager.tag.ProductTagService;
 import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
@@ -25,43 +26,28 @@ public class ShopingListService {
     }
 
     public ShoppingList prepareShoppingList(String productTagsString) {
-        List<ProductTag> tags = productTagService.getTags(convertToList(productTagsString));
+        archivePreviousList();
+        List<ProductTag> tags = productTagService.getTagsByTagName(convertToList(productTagsString));
         ShoppingList shoppingList = new ShoppingList();
+        shoppingList.setStatus(ShoppingListStatus.ACTIVE);
+        shoppingList.setId(UUID.randomUUID().toString());
         tags.stream()
                 .map(ProductTag::getProductToBuy)
                 .forEach(shoppingList::addProduct);
-        shoppingListRepository.setActiveShoppingList(shoppingList);
+        shoppingListRepository.save(shoppingList);
         return shoppingList;
     }
 
+    private void archivePreviousList() {
+        ShoppingList lastShoppingList = shoppingListRepository.findByStatus(ShoppingListStatus.ACTIVE);
+        if (lastShoppingList != null) {
+            lastShoppingList.setStatus(ShoppingListStatus.INACTIVE);
+            shoppingListRepository.save(lastShoppingList);
+        }
+    }
+
     public ShoppingList getActiveShoppingList() {
-        //for debug
-        ShoppingList shoppingList = new ShoppingList();
-        for (int i = 0; i < 2; i++) {
-            Product p = new Product();
-            p.setName("maxima_test_" + i);
-            p.setPricePerKg("124,332");
-            p.setPrice("2,45");
-            p.setSource(Source.MAXIMA);
-            shoppingList.addProduct(p);
-        }
-
-        for (int i = 0; i < 3; i++) {
-            Product p = new Product();
-            p.setName("rimi_test_" + i);
-            p.setPricePerKg("124,332");
-            p.setPrice("2,45");
-            p.setSource(Source.RIMI);
-            shoppingList.addProduct(p);
-        }
-        ShoppingList activeShoppingList = shoppingListRepository.getActiveShoppingList();
-        if (activeShoppingList == null || activeShoppingList.isEmpty()){
-            return shoppingList;
-        }
-        return activeShoppingList;
-
-
-        //return shoppingListRepository.getActiveShoppingList();
+        return shoppingListRepository.findByStatus(ShoppingListStatus.ACTIVE);
     }
 
     private List<String> convertToList(String productTagsString) {

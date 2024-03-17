@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Component
@@ -21,34 +22,41 @@ public class ProductTagService {
         this.productRepository = productRepository;
     }
 
-    public List<ProductTag> getTags(List<String> tagStrings) {
-        return tagStrings.stream()
-                .map(productTagRepository::getByTag)
-                .collect(Collectors.toList());
+    public List<ProductTag> getTags() {
+       return productTagRepository.findAll();
     }
 
+    /**
+     * Method creates productTag and stores in DB. Before saving product tag saving, products have to be saved in DB
+     * sice on FE they were returned from Cache
+     * @param dto
+     */
     public void createProductTag(ProductTagDto dto) {
-
-        productTagRepository.addTag(new ProductTag(
+        List<Product> products = dto.getProducts();
+        products.forEach(productRepository::save);
+        ProductTag productTag = new ProductTag(
                 getTags(dto),
-                dto.getProducts()
-        ));
+                products
+        );
+        productTag.setId(UUID.randomUUID().toString());
+        productTagRepository.save(productTag);
     }
 
     public void updateTag(ProductTagDto dto) {
         ProductTag tag = productTagRepository.getById(dto.getId());
         tag.setTags(getTags(dto));
         tag.setProducts(dto.getProducts());
-        //productTagRepository.
     }
-
-
 
     private List<String> getTags(ProductTagDto dto) {
         return Arrays.stream(dto.getTags().split(",")).collect(Collectors.toList());
     }
 
     public void removeTag(String id) {
-      productTagRepository.removeTag(id);
+      productTagRepository.deleteById(id);
+    }
+
+    public List<ProductTag> getTagsByTagName(List<String> tagNames) {
+        return productTagRepository.findByTagsIn(tagNames);
     }
 }

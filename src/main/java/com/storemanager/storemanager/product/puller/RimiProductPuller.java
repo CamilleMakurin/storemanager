@@ -12,6 +12,7 @@ import org.jsoup.select.Elements;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class RimiProductPuller implements ProductPuller {
 
@@ -45,6 +46,7 @@ public class RimiProductPuller implements ProductPuller {
                 String price = cardDetails.select(".card__price-per").get(0).text();
 
                 Product product = new Product();
+                product.setId(UUID.randomUUID().toString());
                 product.setSource(Source.RIMI);
                 product.setImageLink(imageLink);
                 product.setName(productName);

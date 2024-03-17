@@ -1,22 +1,14 @@
 package com.storemanager.storemanager.shopinglist;
 
 import com.storemanager.storemanager.shopinglist.model.ShoppingList;
-import org.springframework.stereotype.Component;
+import com.storemanager.storemanager.shopinglist.model.ShoppingListStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-@Component
-public class ShoppingListRepository {
-
-    private ShoppingList activeShoppingList;
-
-    public ShoppingListRepository( ) {
-    }
+@Repository
+public interface ShoppingListRepository extends JpaRepository<ShoppingList, String> {
 
 
-    public ShoppingList getActiveShoppingList() {
-        return activeShoppingList;
-    }
+    ShoppingList findByStatus(ShoppingListStatus status);
 
-    public void setActiveShoppingList(ShoppingList activeShoppingList) {
-        this.activeShoppingList = activeShoppingList;
-    }
 }
