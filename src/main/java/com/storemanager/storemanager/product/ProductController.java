@@ -22,15 +22,17 @@ public class ProductController {
     //http://localhost:8080/product/search?search=testtest
     @GetMapping(value = "/product/search", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ProductResponse> getProducts(@RequestParam("search") String search,
-                                                       @RequestParam("source") String source
+                                                       @RequestParam("source") String source,
+                                                       @RequestParam("source-limit") int maxProductsPerSource //max products pre Sorce
     ) {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
+            ProductList result = service.search(search, source, maxProductsPerSource);
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders)
-                    .body(new ProductResponse(service.search(search, source)));
+                    .body(new ProductResponse(result));
 
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(new ProductResponse(e.getMessage()));

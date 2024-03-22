@@ -40,6 +40,7 @@ public class ProductTagService {
         );
         productTag.setId(UUID.randomUUID().toString());
         productTagRepository.save(productTag);
+        System.out.println("TAG CREATED: " + dto.getTags());
     }
 
     public void updateTag(ProductTagDto dto) {

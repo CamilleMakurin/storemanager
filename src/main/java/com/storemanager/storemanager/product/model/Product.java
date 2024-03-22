@@ -1,7 +1,11 @@
 package com.storemanager.storemanager.product.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 
 @Data
@@ -37,5 +41,26 @@ public class Product {
         this.price = price;
         this.pricePerKg = pricePerKg;
         this.source = source;
+    }
+
+    @Override
+    public String toString() {
+        return "Product{" +
+                "id='" + id + '\'' +
+                ", name='" + name + '\'' +
+                ", price='" + price + '\'' +
+                ", pricePerKg='" + pricePerKg + '\'' +
+                ", imageLink='" + imageLink + '\'' +
+                ", source=" + source +
+                '}';
+    }
+
+    @JsonIgnore
+    public boolean isValid() {
+        boolean isValid = id != null && name != null && price != null && pricePerKg != null && imageLink != null && source != null;
+        if (!isValid) {
+            System.out.println("Product: " + name + " is invalid." + this);
+        }
+        return isValid;
     }
 }

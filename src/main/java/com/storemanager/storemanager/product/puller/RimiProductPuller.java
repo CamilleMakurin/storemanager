@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class RimiProductPuller implements ProductPuller {
 
@@ -43,22 +44,25 @@ public class RimiProductPuller implements ProductPuller {
                 //get productName and price
                 Elements cardDetails = listElement.select(".card__details");
                 String productName = cardDetails.select(".card__name").get(0).text();
-                String price = cardDetails.select(".card__price-per").get(0).text();
-
+                String pricePerKg = cardDetails.select(".card__price-per").get(0).text();
+                String priceFirstPart = cardDetails.select(".price-tag").select("span").text();
+                String priceSecondPart = cardDetails.select(".price-tag").select("sup").text();
+                String price = priceFirstPart + "," + priceSecondPart;
                 Product product = new Product();
                 product.setId(UUID.randomUUID().toString());
                 product.setSource(Source.RIMI);
                 product.setImageLink(imageLink);
                 product.setName(productName);
                 product.setPrice(price);
+                product.setPricePerKg(pricePerKg);
                 products.add(product);
             }
 
         } catch (Exception e) {
-            System.out.println("Failed to pull products from MAXIMA: " + e.getMessage());
-            throw new StoreManagerException("Failed to pull products from MAXIMA: " + e.getMessage());
+            System.out.println("Failed to pull products from RIMI: " + e.getMessage());
+            throw new StoreManagerException("Failed to pull products from RIMI: " + e.getMessage());
         }
-        return new ProductList(products);
+        return new ProductList(products.stream().filter(Product::isValid).collect(Collectors.toList()));
     }
 
     @Override

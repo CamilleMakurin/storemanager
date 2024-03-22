@@ -37,12 +37,12 @@ public class ProductService {
                 .orElseThrow(() -> new StoreManagerException("Failed to find product with ID: " + productID));
     }
 
-    public ProductList search(String searchString, String source) {
+    public ProductList search(String searchString, String source, int maxProductsPerSource) {
         List<Source> sources = Source.parseSources(source);
 
         ProductList productList = cache.getSearchCache(searchString);
         if (productList == null || productList.isEmpty()) {
-            productList = executeSearch(searchString, sources);
+            productList = executeSearch(searchString, sources, maxProductsPerSource);
             cache.addToSearchCache(searchString, productList);
         }
         List<Product> filteredBySource = productList.getProducts()
@@ -53,12 +53,15 @@ public class ProductService {
         return productList;
     }
 
-    private ProductList executeSearch(String searchString, List<Source> sources) {
+    private ProductList executeSearch(String searchString, List<Source> sources, int maxProductsPerSource) {
         ProductList productList = new ProductList();
         for (ProductPuller productPuller : productPullers) {
             try {
                 if (sources.contains(productPuller.getSource())) {
-                    productList.addProducts(productPuller.pullProducts(searchString));
+                    ProductList products = productPuller.pullProducts(searchString);
+                    List<Product> filtered = products.getProducts().stream().limit(maxProductsPerSource).collect(Collectors.toList());
+                    products.setProducts(filtered);
+                    productList.addProducts(products);
                 }
             } catch (IOException e) {
                 System.out.println("failed to pull products by  " + productPuller.getClass() + ": " + e.getMessage());

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
@@ -54,5 +55,13 @@ public class ShopingListService {
         return Arrays.stream(productTagsString.split(","))
                 .map(String::trim)
                 .collect(Collectors.toList());
+    }
+
+    public void archiveShoppingList(String shoppingListId) {
+        shoppingListRepository.findById(shoppingListId)
+                .ifPresent(sl -> {
+                    sl.setStatus(ShoppingListStatus.EXECUTED);
+                    shoppingListRepository.save(sl);
+                });
     }
 }

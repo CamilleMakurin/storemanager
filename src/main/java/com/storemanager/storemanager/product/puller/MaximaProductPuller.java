@@ -17,6 +17,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class MaximaProductPuller implements ProductPuller {
 
@@ -27,11 +29,9 @@ public class MaximaProductPuller implements ProductPuller {
     @Override
     public ProductList pullProducts(String search) throws IOException {
 
-        List<Product> products = new ArrayList<>();
+        List<Product> products;
         try {
             Document document = Jsoup.connect(String.format(URL, search)).get();
-            //Elements scripts = document.select("script");
-            //scripts.get(20).childNodes.get(0).toString();
             Elements scripts = document.select("script");
             String searchResultScript = scripts.stream()
                     .map(this::getNodeWithSeaarchResult)
@@ -46,8 +46,10 @@ public class MaximaProductPuller implements ProductPuller {
 
             List<MaximaProduct> maximaProducts = mapper.readValue(searchResultScript, new TypeReference<List<MaximaProduct>>() {
             });
-            System.out.println("sdfad");
-            maximaProducts.forEach(p -> mapToProduct(products, p));
+            products = maximaProducts.stream()
+                    .map(this::mapToProduct)
+                    .filter(Product::isValid)
+                    .collect(Collectors.toList());
 
         } catch (Exception e) {
             System.out.println("Failed to pull products from MAXIMA: " + e.getMessage());
@@ -57,14 +59,15 @@ public class MaximaProductPuller implements ProductPuller {
         return new ProductList(products);
     }
 
-    private void mapToProduct(List<Product> products, MaximaProduct p) {
+    private Product mapToProduct(MaximaProduct p) {
         Product product = new Product();
+        product.setId(UUID.randomUUID().toString());
         product.setSource(Source.MAXIMA);
         product.setName(p.getTitle());
         product.setPrice(String.valueOf(p.getPrice()));
         product.setPricePerKg(String.valueOf(p.getComparative_unit_price()));
         product.setImageLink(p.getImage());
-        products.add(product);
+        return product;
     }
 
     private String getNodeWithSeaarchResult(Element s) {

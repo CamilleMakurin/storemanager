@@ -54,4 +54,18 @@ public class ShopingListController {
             return ResponseEntity.internalServerError().body(new ShopingListResponse(e.getMessage()));
         }
     }
+
+    @PostMapping(value = "/shopping-list/{shoppingListId}", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<ShopingListResponse> archiveShoppingList(@PathVariable String shoppingListId) {
+        try {
+            HttpHeaders responseHeaders = new HttpHeaders();
+            responseHeaders.set("Access-Control-Allow-Origin", "*");
+            shopingListService.archiveShoppingList(shoppingListId);
+            return ResponseEntity
+                    .ok()
+                    .headers(responseHeaders).build();
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().body(new ShopingListResponse(e.getMessage()));
+        }
+    }
 }

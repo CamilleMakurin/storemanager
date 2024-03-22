@@ -22,34 +22,25 @@ import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class PromoProductPuller implements ProductPuller {
-    //lold computer
-    // private static final String GEKO_DRIVER_PATH = "C:\\Dev\\projects\\storemanager\\src\\main\\resources\\firefoxdriver\\geckodriver.exe";
-    //new computer
-    private static final String GEKO_DRIVER_PATH = "C:\\dev\\storemanager\\storemanager\\src\\main\\resources\\firefoxdriver\\geckodriver.exe";
-    private final String URL = "https://epromo.lv/lv/search?term=%s";
-    private final String PROMO_URL = "https://epromo.lv";
-    private final String PROP_WEBDRIVER = "webdriver.gecko.driver";
+    private static final String API_URL_FORMAT = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=%s&count=100&page=1";
 
     private String search;
-
-
-    Map<String, String> cookies;
-
 
     //GET PRODUCTS FROM PROMO API: https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=maize&count=100&page=1
     public ProductList pullProducts(String search) throws IOException {
         //TODO: handle multiple pages
         RestTemplate restTemplate = new RestTemplate();
-        String apiUrl
-                = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=maize&count=100&page=1";
-        ResponseEntity<PromoApiResponse> response
-                = restTemplate.getForEntity(apiUrl, PromoApiResponse.class);
+        String apiUrl = String.format(API_URL_FORMAT, search);
+        ResponseEntity<PromoApiResponse> response = restTemplate.getForEntity(apiUrl, PromoApiResponse.class);
         PromoApiResponse body = response.getBody();
-        List<Product> products = new ArrayList<>();
-        body.getProducts().stream().map(this::mapToProduct).forEach(products::add);
-        return new ProductList(products);
+        return new ProductList(body.getProducts()
+                .stream()
+                .map(this::mapToProduct)
+                .filter(Product::isValid)
+                .collect(Collectors.toList()));
     }
 
     private Product mapToProduct(com.storemanager.storemanager.product.model.promo.Product p) {
