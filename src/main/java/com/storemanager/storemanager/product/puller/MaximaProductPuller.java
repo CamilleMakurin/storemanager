@@ -28,7 +28,7 @@ public class MaximaProductPuller implements ProductPuller {
 
     @Override
     public ProductList pullProducts(String search) throws IOException {
-
+        System.out.println("Pulling products from MAXIMA...");
         List<Product> products;
         try {
             Document document = Jsoup.connect(String.format(URL, search)).get();
@@ -55,7 +55,7 @@ public class MaximaProductPuller implements ProductPuller {
             System.out.println("Failed to pull products from MAXIMA: " + e.getMessage());
             throw new StoreManagerException("Failed to pull products from MAXIMA: " + e.getMessage());
         }
-
+        System.out.println("Finished pulling products from MAXIMA...");
         return new ProductList(products);
     }
 

@@ -28,6 +28,7 @@ public class RimiProductPuller implements ProductPuller {
 
     @Override
     public ProductList pullProducts(String search) throws IOException {
+        System.out.println("Pulling products from RIMI...");
 
         List<Product> products = new ArrayList<>();
         try {
@@ -62,7 +63,9 @@ public class RimiProductPuller implements ProductPuller {
             System.out.println("Failed to pull products from RIMI: " + e.getMessage());
             throw new StoreManagerException("Failed to pull products from RIMI: " + e.getMessage());
         }
-        return new ProductList(products.stream().filter(Product::isValid).collect(Collectors.toList()));
+        ProductList productList = new ProductList(products.stream().filter(Product::isValid).collect(Collectors.toList()));
+        System.out.println("Finished pulling products from RIMI...");
+        return productList;
     }
 
     @Override

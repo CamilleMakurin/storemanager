@@ -31,16 +31,20 @@ public class PromoProductPuller implements ProductPuller {
 
     //GET PRODUCTS FROM PROMO API: https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=maize&count=100&page=1
     public ProductList pullProducts(String search) throws IOException {
+        System.out.println("Pulling products from PROMO...");
+
         //TODO: handle multiple pages
         RestTemplate restTemplate = new RestTemplate();
         String apiUrl = String.format(API_URL_FORMAT, search);
         ResponseEntity<PromoApiResponse> response = restTemplate.getForEntity(apiUrl, PromoApiResponse.class);
         PromoApiResponse body = response.getBody();
-        return new ProductList(body.getProducts()
+        ProductList productList = new ProductList(body.getProducts()
                 .stream()
                 .map(this::mapToProduct)
                 .filter(Product::isValid)
                 .collect(Collectors.toList()));
+        System.out.println("Finished pulling products from PROMO...");
+        return productList;
     }
 
     private Product mapToProduct(com.storemanager.storemanager.product.model.promo.Product p) {
