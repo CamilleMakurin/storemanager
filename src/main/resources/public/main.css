@@ -1,0 +1,51 @@
+body {
+    margin: 0 0 0 0;
+}
+
+.product-container{
+    background: #d0d9d0;
+    border: 3px solid #7e7a7a;
+    border-radius: 20px;
+    width: 250px;
+    height: 250px
+}
+.products-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 10px
+}
+
+.form-container{
+    display: flex;
+}
+
+.product-image{
+    border: 1px solid #000000;
+    border-radius: 4px;
+    width: 80px;
+    height: 80px;
+
+}
+
+.product-source-image{
+    border: 1px solid #000000;
+    border-radius: 4px;
+    width: 50px;
+    height: 50px;
+}
+
+.header-container{
+    height: 80px;
+    width:100%;
+    background: #e3b300;
+}
+
+.main-container{
+    display: flex;
+    background: #8f5f5f;
+}
+
+.navbar{
+    background: #736223;
+
+}
