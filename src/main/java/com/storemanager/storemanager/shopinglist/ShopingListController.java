@@ -1,7 +1,6 @@
 package com.storemanager.storemanager.shopinglist;
 
 import com.storemanager.storemanager.shopinglist.model.ShopingListResponse;
-import com.storemanager.storemanager.shopinglist.model.ShoppingList;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -10,10 +9,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class ShopingListController {
-    private final ShopingListService shopingListService;
+    private final ShoppingListService shoppingListService;
 
-    public ShopingListController(ShopingListService shopingListService) {
-        this.shopingListService = shopingListService;
+    public ShopingListController(ShoppingListService shoppingListService) {
+        this.shoppingListService = shoppingListService;
     }
 
     /**
@@ -35,7 +34,7 @@ public class ShopingListController {
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders)
-                    .body(new ShopingListResponse(shopingListService.prepareShoppingList(productTags)));
+                    .body(new ShopingListResponse(shoppingListService.prepareShoppingList(productTags)));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(new ShopingListResponse(e.getMessage()));
         }
@@ -49,7 +48,7 @@ public class ShopingListController {
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders)
-                    .body(new ShopingListResponse(shopingListService.getActiveShoppingList()));
+                    .body(new ShopingListResponse(shoppingListService.getActiveShoppingList()));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(new ShopingListResponse(e.getMessage()));
         }
@@ -60,7 +59,7 @@ public class ShopingListController {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
-            shopingListService.archiveShoppingList(shoppingListId);
+            shoppingListService.archiveShoppingList(shoppingListId);
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders).build();

@@ -9,27 +9,24 @@ import lombok.Data;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.UUID;
 
 @Data
 @Entity
 public class ProductTag {
 
-    public ProductTag() {
-    }
-
-    public ProductTag(List<String> tags, List<Product> products) {
-        this.tags = tags;
-        this.products = products;
-    }
-
     @Id
     private String id;
-    @ElementCollection
-    private List<String> tags;
+    private String tagName;
     @ManyToMany(targetEntity = Product.class)
     private List<Product> products;
 
+    public ProductTag() {
+    }
+
+    public ProductTag(String tagName, List<Product> products) {
+        this.tagName = tagName;
+        this.products = products;
+    }
 
     @JsonIgnore
     public Product getProductToBuy() {

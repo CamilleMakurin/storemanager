@@ -7,18 +7,12 @@ import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Repository
 public interface ProductRepository extends JpaRepository<Product, String> {
 
-    /*private Map<String, Product> products = new HashMap();
+ List<Product> findByIdIn(List<String>ids);
 
-    public void addProduct(Product product) {
-        products.put(product.getId(), product);
-    }
-
-    public Product getProductById(String productId) {
-        return products.get(productId);
-    }*/
 }

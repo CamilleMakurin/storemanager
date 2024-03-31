@@ -7,7 +7,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
 import java.util.stream.Collectors;
 
 
@@ -27,8 +26,7 @@ public class ProductTagController {
             responseHeaders.set("Access-Control-Allow-Origin", "*");
             String responseBody = service.getTags()
                     .stream()
-                    .map(ProductTag::getTags)
-                    .map(list -> list.get(0))
+                    .map(ProductTag::getTagName)
                     .collect(Collectors.joining(","));
 
             return ResponseEntity
@@ -62,7 +60,7 @@ public class ProductTagController {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
-            service.updateTag(dto);
+           // service.updateTag(dto);
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders)

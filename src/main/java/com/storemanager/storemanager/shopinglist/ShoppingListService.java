@@ -1,7 +1,5 @@
 package com.storemanager.storemanager.shopinglist;
 
-import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.shopinglist.model.ShoppingList;
 import com.storemanager.storemanager.shopinglist.model.ShoppingListStatus;
 import com.storemanager.storemanager.tag.model.ProductTag;
@@ -10,18 +8,17 @@ import org.springframework.stereotype.Service;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
-public class ShopingListService {
+public class ShoppingListService {
 
     private final ProductTagService productTagService;
     private final ShoppingListRepository shoppingListRepository;
 
 
-    public ShopingListService(ProductTagService productTagService, ShoppingListRepository shoppingListRepository) {
+    public ShoppingListService(ProductTagService productTagService, ShoppingListRepository shoppingListRepository) {
         this.productTagService = productTagService;
         this.shoppingListRepository = shoppingListRepository;
     }
