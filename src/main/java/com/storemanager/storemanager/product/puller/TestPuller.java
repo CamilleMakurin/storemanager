@@ -14,17 +14,11 @@ import java.util.List;
 public class TestPuller {
 
     public static void main(String[] args) throws IOException {
-        /*RimiProductPuller puller = new RimiProductPuller();
+        //RimiProductPuller puller = new RimiProductPuller();
+        //MaximaProductPuller puller = new MaximaProductPuller();
+        PromoProductPuller puller = new PromoProductPuller();
         ProductList productList = puller.pullProducts("maize");
-        System.out.println("asdfsdfsdf");*/
+        System.out.println("asdfsdfsdf");
 
-
-        List<String >list = new ArrayList<>();
-        list.add("11111");
-        list.add("22222");
-        list.add("33333");
-        for (int i = 0; i < list.size(); i++) {
-            list.remove(i);
-        }
     }
 }

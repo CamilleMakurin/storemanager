@@ -40,7 +40,7 @@ public class ProductController {
     }
 
     @PostMapping(value = "/product", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ProductResponse> createProducts(@RequestBody Product product
+    public ResponseEntity<ProductResponse> createProduct(@RequestBody Product product
     ) {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();

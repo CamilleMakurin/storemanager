@@ -76,4 +76,19 @@ public class Product {
     public int hashCode() {
         return Objects.hash(getId());
     }
+
+    @JsonIgnore
+    public boolean matchesSearch(String search) {
+        String[] tokens = search.split(" ");
+        if (tokens.length > 1) {
+            for (String token : tokens) {
+                if (!this.name.toUpperCase().contains(token.toUpperCase())) {
+                    return false;
+                }
+            }
+        } else {
+            return this.name.toUpperCase().contains(search.toUpperCase());
+        }
+        return true;
+    }
 }

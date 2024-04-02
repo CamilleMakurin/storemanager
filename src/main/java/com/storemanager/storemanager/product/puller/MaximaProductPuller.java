@@ -16,25 +16,60 @@ import org.jsoup.select.Elements;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 public class MaximaProductPuller implements ProductPuller {
 
     public static final String NOT_FOUND_VALUE = "NOT_FOUND";
-    private final String URL = "https://www.barbora.lv/meklet?q=%s";
+    public static final String PAGINATION_CLASS = "pagination";
+    private final String BASE_URL = "https://www.barbora.lv";
+    private final String SEARCH_URL = BASE_URL + "/meklet?q=%s";
     private String search;
 
     @Override
     public ProductList pullProducts(String search) throws IOException {
         System.out.println("Pulling products from MAXIMA...");
-        List<Product> products;
+
+
+        List<Product> products = new ArrayList<>();
+
+        int pageNumber = 1;
+        String pageUrl = String.format(SEARCH_URL, search);
+        while (pageUrl != null) {
+            Document document = Jsoup.connect(pageUrl).get();
+            List<Product> pageProducts = iterateDocumentPage(document);
+            products.addAll(pageProducts);
+            pageUrl = findNextPagePresent(document, ++pageNumber);
+        }
+
+        ProductList productList = new ProductList(
+                products.stream()
+                        .filter(Product::isValid)
+                        .filter(p->p.matchesSearch(search))
+                        .collect(Collectors.toList())
+        );
+
+        System.out.println("Finished pulling products from MAXIMA...");
+        return productList;
+    }
+
+    private String findNextPagePresent(Document document, int pageNumber) {
+        final String pageNumberString = String.valueOf(pageNumber);
+        return document.getElementsByClass("pagination").get(0).select("a")
+                .stream().filter(a -> !a.text().equals("«") && !a.text().equals("»"))
+                .filter(a -> a.text().equals(pageNumberString))
+                .findFirst()
+                .map(element -> BASE_URL + element.attr("href")).orElse(null);
+    }
+
+
+    private List<Product> iterateDocumentPage(Document document) {
+        List<Product> pageProducts;
         try {
-            Document document = Jsoup.connect(String.format(URL, search)).get();
             Elements scripts = document.select("script");
             String searchResultScript = scripts.stream()
-                    .map(this::getNodeWithSeaarchResult)
+                    .map(this::getNodeWithSearchResult)
                     .filter(s -> !NOT_FOUND_VALUE.equals(s))
                     .findFirst()
                     .orElseThrow(() -> new StoreManagerException("Failed to get script with search results"));
@@ -46,7 +81,7 @@ public class MaximaProductPuller implements ProductPuller {
 
             List<MaximaProduct> maximaProducts = mapper.readValue(searchResultScript, new TypeReference<List<MaximaProduct>>() {
             });
-            products = maximaProducts.stream()
+            pageProducts = maximaProducts.stream()
                     .map(this::mapToProduct)
                     .filter(Product::isValid)
                     .collect(Collectors.toList());
@@ -55,8 +90,7 @@ public class MaximaProductPuller implements ProductPuller {
             System.out.println("Failed to pull products from MAXIMA: " + e.getMessage());
             throw new StoreManagerException("Failed to pull products from MAXIMA: " + e.getMessage());
         }
-        System.out.println("Finished pulling products from MAXIMA...");
-        return new ProductList(products);
+        return pageProducts;
     }
 
     private Product mapToProduct(MaximaProduct p) {
@@ -70,7 +104,7 @@ public class MaximaProductPuller implements ProductPuller {
         return product;
     }
 
-    private String getNodeWithSeaarchResult(Element s) {
+    private String getNodeWithSearchResult(Element s) {
         if (s.childNodeSize() == 1) {
             Node node = s.childNodes().get(0);
             if (node.toString().contains("window.b_productList")) {

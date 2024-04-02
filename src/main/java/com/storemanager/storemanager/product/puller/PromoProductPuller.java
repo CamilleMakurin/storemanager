@@ -25,7 +25,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class PromoProductPuller implements ProductPuller {
-    private static final String API_URL_FORMAT = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=%s&count=100&page=1";
+    private static final String API_URL_FORMAT = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=%s&count=1000&page=1";
 
     private String search;
 
@@ -42,6 +42,7 @@ public class PromoProductPuller implements ProductPuller {
                 .stream()
                 .map(this::mapToProduct)
                 .filter(Product::isValid)
+                .filter(p -> p.matchesSearch(search))
                 .collect(Collectors.toList()));
         System.out.println("Finished pulling products from PROMO...");
         return productList;
