@@ -40,6 +40,9 @@ public class RimiProductPuller implements ProductPuller {
         List<Product> products = new ArrayList<>();
         try {
             Document document = Jsoup.connect(String.format(URL, search)).get();
+            if (isNoProductsFound(document)) {
+                return new ProductList(new ArrayList<>());
+            }
             int numberOfPages = getNumberOfPages(document);
             //get products from first page
             products.addAll(iteratePage(document));
@@ -64,6 +67,15 @@ public class RimiProductPuller implements ProductPuller {
         );
         System.out.println("Finished pulling products from RIMI...");
         return productList;
+    }
+
+    private boolean isNoProductsFound(Document document) {
+        try {
+            Elements error = document.getElementsByClass("error-page__heading");
+            return error != null && !error.isEmpty();
+        } catch (Exception e) {
+            return true;
+        }
     }
 
     private List<Product> iteratePage(Document document) {
