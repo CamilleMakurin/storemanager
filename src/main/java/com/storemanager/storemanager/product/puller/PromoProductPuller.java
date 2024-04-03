@@ -16,8 +16,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
@@ -36,7 +35,15 @@ public class PromoProductPuller implements ProductPuller {
         //TODO: handle multiple pages
         RestTemplate restTemplate = new RestTemplate();
         String apiUrl = String.format(API_URL_FORMAT, search);
-        ResponseEntity<PromoApiResponse> response = restTemplate.getForEntity(apiUrl, PromoApiResponse.class);
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Languages", "lv");
+        HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
+
+        ResponseEntity<PromoApiResponse> response = restTemplate.exchange(
+                apiUrl, HttpMethod.GET, requestEntity, PromoApiResponse.class);
+
+
+        //ResponseEntity<PromoApiResponse> response = restTemplate.getForEntity(apiUrl, PromoApiResponse.class);
         PromoApiResponse body = response.getBody();
         ProductList productList = new ProductList(body.getProducts()
                 .stream()

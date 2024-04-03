@@ -99,7 +99,11 @@ public class RimiProductPuller implements ProductPuller {
     private int getNumberOfPages(Document document) {
         try {
             Elements paginationElements = document.getElementsByClass("pagination");
-            List<Node> pageItems = paginationElements.get(0).childNodes().get(1).childNodes();
+            Element element = paginationElements.get(0);
+            if (element.childNodes().size() == 1) {
+                return 1;
+            }
+            List<Node> pageItems = element.childNodes().get(1).childNodes();
             //size 15 can be if total page number > 9 (max number of pages that are shown without "..." element)
             //check that element 9 is "..."
             int result = 1;

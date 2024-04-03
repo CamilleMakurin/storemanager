@@ -23,4 +23,8 @@ public class Cache {
     public void addToSearchCache(String searchString, ProductList productList) {
         this.searchCache.put(searchString, productList);
     }
+
+    public void clearCache() {
+        searchCache = new HashMap<>();
+    }
 }

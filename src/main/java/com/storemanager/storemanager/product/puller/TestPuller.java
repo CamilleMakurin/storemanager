@@ -17,7 +17,7 @@ public class TestPuller {
         //RimiProductPuller puller = new RimiProductPuller();
         //MaximaProductPuller puller = new MaximaProductPuller();
         PromoProductPuller puller = new PromoProductPuller();
-        ProductList productList = puller.pullProducts("maize");
+        ProductList productList = puller.pullProducts("baltmaize zeltene");
         System.out.println("asdfsdfsdf");
 
     }
