@@ -15,9 +15,9 @@ public class TestPuller {
 
     public static void main(String[] args) throws IOException {
         //RimiProductPuller puller = new RimiProductPuller();
-        //MaximaProductPuller puller = new MaximaProductPuller();
-       PromoProductPuller puller = new PromoProductPuller();
-        ProductList productList = puller.pullProducts("asdfasdf");
+        MaximaProductPuller puller = new MaximaProductPuller();
+       //PromoProductPuller puller = new PromoProductPuller();
+        ProductList productList = puller.pullProducts("cāļa fileja");
         System.out.println("asdfsdfsdf");
     }
 }
