@@ -4,8 +4,8 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.model.ProductList;
+import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.model.maxima.MaximaProduct;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -31,7 +31,6 @@ public class MaximaProductPuller implements ProductPuller {
     public ProductList pullProducts(String search) throws IOException {
         System.out.println("Pulling products from MAXIMA...");
 
-
         List<Product> products = new ArrayList<>();
 
         int pageNumber = 1;
@@ -46,7 +45,7 @@ public class MaximaProductPuller implements ProductPuller {
         ProductList productList = new ProductList(
                 products.stream()
                         .filter(Product::isValid)
-                        .filter(p->p.matchesSearch(search))
+                        .filter(p -> p.matchesSearch(search))
                         .collect(Collectors.toList())
         );
 

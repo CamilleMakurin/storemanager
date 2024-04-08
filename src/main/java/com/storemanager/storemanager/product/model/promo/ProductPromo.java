@@ -5,7 +5,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class Product {
+public class ProductPromo {
     private String id;
     private String name;
     private String descriptionText;
