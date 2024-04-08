@@ -5,9 +5,6 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.util.Objects;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 
 @Data
 @Entity

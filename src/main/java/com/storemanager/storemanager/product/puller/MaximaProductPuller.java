@@ -22,7 +22,6 @@ import java.util.stream.Collectors;
 public class MaximaProductPuller implements ProductPuller {
 
     public static final String NOT_FOUND_VALUE = "NOT_FOUND";
-    public static final String PAGINATION_CLASS = "pagination";
     private final String BASE_URL = "https://www.barbora.lv";
     private final String SEARCH_URL = BASE_URL + "/meklet?q=%s";
     private String search;
