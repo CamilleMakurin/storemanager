@@ -6,10 +6,9 @@ import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.model.promo.ProductPromo;
 import com.storemanager.storemanager.product.model.promo.PromoApiResponse;
 import lombok.Getter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
@@ -20,6 +19,8 @@ public class PromoProductPuller implements ProductPuller {
     @Getter
     private static final String API_URL_FORMAT = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=%s&count=1000&page=1";
 
+    @Autowired
+    private RestTemplate restTemplate;
     private String search;
 
     //GET PRODUCTS FROM PROMO API: https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=maize&count=1000&page=1
@@ -27,17 +28,13 @@ public class PromoProductPuller implements ProductPuller {
         System.out.println("Pulling products from PROMO...");
 
         //TODO: handle multiple pages
-        RestTemplate restTemplate = new RestTemplate();
         String apiUrl = String.format(API_URL_FORMAT, search);
         HttpHeaders headers = new HttpHeaders();
         headers.add("Languages", "lv");
         HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
 
-        ResponseEntity<PromoApiResponse> response = restTemplate.exchange(
-                apiUrl, HttpMethod.GET, requestEntity, PromoApiResponse.class);
+        PromoApiResponse body = restTemplate.getForObject(apiUrl, PromoApiResponse.class, requestEntity);
 
-
-        PromoApiResponse body = response.getBody();
         assert body != null;
         ProductList productList = new ProductList(body.getProducts()
                 .stream()
@@ -50,14 +47,14 @@ public class PromoProductPuller implements ProductPuller {
     }
 
     private Product mapToProduct(ProductPromo productPromo) {
-        Product product = new Product();
-        product.setId(UUID.randomUUID().toString());
-        product.setName(productPromo.getName());
-        product.setPrice(String.valueOf(productPromo.getPrice()));
-        product.setSource(Source.PROMO);
-        product.setImageLink(productPromo.getImage());
-        product.setPricePerKg(productPromo.getPriceCoefficient());
-        return product;
+        return Product.builder()
+                .id(UUID.randomUUID().toString())
+                .name(productPromo.getName())
+                .price(String.valueOf(productPromo.getPrice()))
+                .source(Source.PROMO)
+                .imageLink(productPromo.getImage())
+                .pricePerKg(productPromo.getPriceCoefficient())
+                .build();
     }
 
     @Override

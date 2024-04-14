@@ -2,13 +2,16 @@ package com.storemanager.storemanager.product.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Objects;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Data
 @Entity
 @Table(name = "PRODUCT")
@@ -33,9 +36,6 @@ public class Product {
     @Column(name = "SOURCE")
     @Enumerated(EnumType.STRING)
     private Source source;
-
-    public Product() {
-    }
 
     public Product(String name, String price, String pricePerKg, Source source) {
         this.name = name;
