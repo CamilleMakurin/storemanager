@@ -2,14 +2,14 @@ package com.storemanager.storemanager.product.puller;
 
 import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.model.ProductList;
-import org.hibernate.query.sql.internal.ParameterRecognizerImpl;
+import com.storemanager.storemanager.product.model.Source;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
+import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Component
 public class RimiProductPuller implements ProductPuller {
 
     private final String BASE_URL = "https://www.rimi.lv/e-veikals/lv";

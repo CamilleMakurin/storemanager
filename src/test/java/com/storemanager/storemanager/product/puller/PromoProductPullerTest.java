@@ -9,6 +9,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpEntity;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
@@ -18,6 +19,7 @@ import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
+import static org.springframework.http.HttpMethod.GET;
 import static testUtils.PromoUtils.generatePromoProduct;
 
 @ExtendWith(MockitoExtension.class)
@@ -36,7 +38,8 @@ public class PromoProductPullerTest {
         ProductPromo productPromo = generatePromoProduct();
         productPromo.setName(searchString);
         promoApiResponse.setProducts(of(productPromo));
-        when(restTemplate.getForObject(anyString(), eq(PromoApiResponse.class), any(HttpEntity.class))).thenReturn(promoApiResponse);
+        ResponseEntity<PromoApiResponse> responseEntity = ResponseEntity.ok(promoApiResponse);
+        when(restTemplate.exchange(anyString(), eq(GET), any(HttpEntity.class), eq(PromoApiResponse.class))).thenReturn(responseEntity);
 
         ProductList productList = promoProductPuller.pullProducts(searchString);
 
@@ -50,7 +53,8 @@ public class PromoProductPullerTest {
         String searchString = randomAlphanumeric(3, 10);
         PromoApiResponse promoApiResponse = new PromoApiResponse();
         promoApiResponse.setProducts(of());
-        when(restTemplate.getForObject(anyString(), eq(PromoApiResponse.class), any(HttpEntity.class))).thenReturn(promoApiResponse);
+        ResponseEntity<PromoApiResponse> responseEntity = ResponseEntity.ok(promoApiResponse);
+        when(restTemplate.exchange(anyString(), eq(GET), any(HttpEntity.class), eq(PromoApiResponse.class))).thenReturn(responseEntity);
 
         ProductList productList = promoProductPuller.pullProducts(searchString);
 

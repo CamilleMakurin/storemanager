@@ -9,18 +9,23 @@ import lombok.Getter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
 import java.io.IOException;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+@Component
 public class PromoProductPuller implements ProductPuller {
     @Getter
     private static final String API_URL_FORMAT = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=%s&count=1000&page=1";
 
     @Autowired
     private RestTemplate restTemplate;
+
     private String search;
 
     //GET PRODUCTS FROM PROMO API: https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=maize&count=1000&page=1
@@ -33,8 +38,9 @@ public class PromoProductPuller implements ProductPuller {
         headers.add("Languages", "lv");
         HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
 
-        PromoApiResponse body = restTemplate.getForObject(apiUrl, PromoApiResponse.class, requestEntity);
-
+        ResponseEntity<PromoApiResponse> response = restTemplate.exchange(
+                apiUrl, HttpMethod.GET, requestEntity, PromoApiResponse.class);
+        PromoApiResponse body = response.getBody();
         assert body != null;
         ProductList productList = new ProductList(body.getProducts()
                 .stream()
