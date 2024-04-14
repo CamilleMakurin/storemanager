@@ -8,7 +8,7 @@ LOCAL RUN:
 
 Run in IntelliJ idea community:
 
-1. add cli arguments: --spring.profiles.active=test
+1. add CLI arguments: --spring.profiles.active=test
 2. add VM arguments: --add-opens=java.base/java.util=ALL-UNNAMED
 3. working directory: C:\dev\storemanager\storemanager (set your local one)
 4. Main class: com.storemanager.storemanager.StoremanagerApplication
@@ -25,7 +25,7 @@ Application uses MySql DB.
 Setup for local run:
 
 1. Download and install MySql server. On install setup root user password. Remember it! (I didn't and I regret it :) )
-2. Connect to myslq database with root user. I used DB Browser Intellij Idea plugin. You can use any client.
+2. Connect to MySQL database with root user. I used DB Browser Intellij Idea plugin. You can use any client.
 3. Create storemanager database:       CREATE DATABASE storemanager;
 4. Switch to storemanager database:    USE storemanager;
 5. Create storemanager user:           CREATE USER 'storemanager'@'localhost' IDENTIFIED BY 'storemanager321';

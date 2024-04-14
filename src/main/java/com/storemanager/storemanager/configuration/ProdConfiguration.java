@@ -24,5 +24,4 @@ public class ProdConfiguration {
         return productPullers;
     }
 
-
 }
