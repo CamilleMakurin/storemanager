@@ -1,9 +1,11 @@
 package com.storemanager.storemanager.product.puller;
 
-import com.storemanager.storemanager.exception.StoreManagerException;
-import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.model.ProductList;
-import com.storemanager.storemanager.product.model.Source;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -11,11 +13,10 @@ import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
+import com.storemanager.storemanager.exception.StoreManagerException;
+import com.storemanager.storemanager.product.model.Product;
+import com.storemanager.storemanager.product.model.ProductList;
+import com.storemanager.storemanager.product.model.Source;
 
 @Component
 public class RimiProductPuller implements ProductPuller {
@@ -37,10 +38,13 @@ public class RimiProductPuller implements ProductPuller {
     @Override
     public ProductList pullProducts(String search) throws IOException {
         System.out.println("Pulling products from RIMI...");
-
+        if (search.isEmpty()) {
+            throw new StoreManagerException("Failed to pull products from RIMI: Empty Search String");
+        }
         List<Product> products = new ArrayList<>();
+        String initialPageUrl = String.format(URL, search);
         try {
-            Document document = Jsoup.connect(String.format(URL, search)).get();
+            Document document = Jsoup.connect(initialPageUrl).get();
             if (isNoProductsFound(document)) {
                 return new ProductList(new ArrayList<>());
             }
@@ -50,7 +54,9 @@ public class RimiProductPuller implements ProductPuller {
             //get products from rest of the pages if present
             int nextPageNumber = 2;
             while (nextPageNumber <= numberOfPages) {
-                String pageUrl = String.format(BASE_URL + SEARCH_URL + "?" + CURRENT_PAGE_FILTER + "&" + PAGE_SIZE_FILTER + "&" + QUERY_FILTER, nextPageNumber, search);
+                String pageUrl = String.format(
+                        BASE_URL + SEARCH_URL + "?" + CURRENT_PAGE_FILTER + "&" + PAGE_SIZE_FILTER + "&" + QUERY_FILTER, nextPageNumber,
+                        search);
                 document = Jsoup.connect(String.format(pageUrl, search)).get();
                 products.addAll(iteratePage(document));
                 nextPageNumber++;
@@ -131,31 +137,23 @@ public class RimiProductPuller implements ProductPuller {
                 if (lastElementIndex < 3) {
                     throw new StoreManagerException("Invalid lastElemenxt index: " + lastElementIndex);
                 }
-                switch (lastElementIndex) {
-                    case 5:
-                        return 2;
-                    case 7:
-                        return 3;
-                    case 9:
-                        return 4;
-                    case 11:
-                        return 5;
-                    case 13:
-                        return 6;
-                    case 15:
-                        return 7;
-                    case 17:
-                        return 8;
-                    case 19:
-                        return 9;
-                    default:
-                        throw new StoreManagerException("Failed to get number of pages by last element index: " + lastElementIndex);
-                }
+                return switch (lastElementIndex) {
+                    case 5 -> 2;
+                    case 7 -> 3;
+                    case 9 -> 4;
+                    case 11 -> 5;
+                    case 13 -> 6;
+                    case 15 -> 7;
+                    case 17 -> 8;
+                    case 19 -> 9;
+                    default -> throw new StoreManagerException("Failed to get number of pages by last element index: " + lastElementIndex);
+                };
             }
             return result;
         } catch (Exception e) {
             System.out.println("Failed to get number of pages of search results for RIMI puller " + e.getMessage());
-            throw new StoreManagerException("Failed to get number of pages of search results for RIMI puller ", e);//TODO: or just return 1??
+            throw new StoreManagerException("Failed to get number of pages of search results for RIMI puller ",
+                    e);//TODO: or just return 1??
         }
     }
 
