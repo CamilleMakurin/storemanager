@@ -12,17 +12,18 @@ public class StoreManagerUtil {
      * @param price
      * @return integer value of price
      */
-    public static Integer convertPrice(String price) {
+    public static Double convertPrice(String price) {
         try {
+            price = price.replace(",", ".");
             Matcher matcher = price_pattern.matcher(price);
-            Integer thePricePerKg = -1;
+            Double thePricePerKg = -1d;
             if (matcher.find()) {
-                thePricePerKg = Integer.parseInt(matcher.group(1));
+                thePricePerKg = Double.parseDouble(matcher.group(0));
             }
             return thePricePerKg;
         } catch (Exception e) {
             System.out.println("Failed to parse price: " + price);
-            return -1;
+            return -1d;
         }
     }
 }
