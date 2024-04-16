@@ -4,7 +4,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class StoreManagerUtil {
-    private static Pattern price_pattern = Pattern.compile("[0-9]+[,|.][0-9]+");
+    private static final Pattern price_pattern = Pattern.compile("[0-9]+([,|.][0-9]+)?");
 
     /**
      * Converts price string in format 1.23 eur/kg, 1,23 eur/kg 1,23 eur etc to integer
