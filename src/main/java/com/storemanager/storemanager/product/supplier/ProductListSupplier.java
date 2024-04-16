@@ -1,4 +1,4 @@
-package com.storemanager.storemanager.product.suplier;
+package com.storemanager.storemanager.product.supplier;
 
 import com.storemanager.storemanager.product.model.ProductList;
 import com.storemanager.storemanager.product.puller.ProductPuller;

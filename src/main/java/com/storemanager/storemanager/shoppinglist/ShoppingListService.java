@@ -1,22 +1,22 @@
-package com.storemanager.storemanager.shopinglist;
-
-import com.storemanager.storemanager.shopinglist.model.ShoppingList;
-import com.storemanager.storemanager.shopinglist.model.ShoppingListStatus;
-import com.storemanager.storemanager.tag.model.ProductTag;
-import com.storemanager.storemanager.tag.ProductTagService;
-import org.springframework.stereotype.Service;
+package com.storemanager.storemanager.shoppinglist;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
+import org.springframework.stereotype.Service;
+
+import com.storemanager.storemanager.shoppinglist.model.ShoppingList;
+import com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus;
+import com.storemanager.storemanager.tag.ProductTagService;
+import com.storemanager.storemanager.tag.model.ProductTag;
+
 @Service
 public class ShoppingListService {
 
     private final ProductTagService productTagService;
     private final ShoppingListRepository shoppingListRepository;
-
 
     public ShoppingListService(ProductTagService productTagService, ShoppingListRepository shoppingListRepository) {
         this.productTagService = productTagService;

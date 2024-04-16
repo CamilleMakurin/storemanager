@@ -1,14 +1,12 @@
-package com.storemanager.storemanager.shopinglist.model;
+package com.storemanager.storemanager.shoppinglist.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.model.Product;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Data
 @Entity

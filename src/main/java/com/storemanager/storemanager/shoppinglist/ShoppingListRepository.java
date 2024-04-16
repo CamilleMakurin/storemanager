@@ -1,13 +1,13 @@
-package com.storemanager.storemanager.shopinglist;
+package com.storemanager.storemanager.shoppinglist;
 
-import com.storemanager.storemanager.shopinglist.model.ShoppingList;
-import com.storemanager.storemanager.shopinglist.model.ShoppingListStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import com.storemanager.storemanager.shoppinglist.model.ShoppingList;
+import com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus;
+
 @Repository
 public interface ShoppingListRepository extends JpaRepository<ShoppingList, String> {
-
 
     ShoppingList findByStatus(ShoppingListStatus status);
 

@@ -6,7 +6,7 @@ import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.product.model.ProductList;
 import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.puller.ProductPuller;
-import com.storemanager.storemanager.product.suplier.ProductListSupplier;
+import com.storemanager.storemanager.product.supplier.ProductListSupplier;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;

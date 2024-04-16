@@ -1,4 +1,4 @@
-package com.storemanager.storemanager.shopinglist.model;
+package com.storemanager.storemanager.shoppinglist.model;
 
 public enum ShoppingListStatus {
 
