@@ -55,22 +55,6 @@ public class ProductTagController {
         }
     }
 
-    @PutMapping(value = "/product-tag", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<String> updateProductTag(ProductTagDto dto) {
-        try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
-           // service.updateTag(dto);
-            return ResponseEntity
-                    .ok()
-                    .headers(responseHeaders)
-                    .body("TAG UPDATED");
-
-        } catch (Exception e) {
-            return ResponseEntity.internalServerError().body("Failed to update tag: " + e.getMessage());
-        }
-    }
-
     @DeleteMapping(value = "/product-tag", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> deleteProductTag(String id) {
         try {

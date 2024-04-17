@@ -1,10 +1,20 @@
 package com.storemanager.storemanager.shoppinglist;
 
-import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.shoppinglist.model.ShoppingList;
-import com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus;
-import com.storemanager.storemanager.tag.ProductTagService;
-import com.storemanager.storemanager.tag.model.ProductTag;
+import static com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus.ACTIVE;
+import static java.util.Collections.emptyList;
+import static java.util.List.of;
+import static java.util.UUID.randomUUID;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.any;
+import static org.mockito.Mockito.anyList;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static utils.ProductUtils.createMockProduct;
+import static utils.ProductUtils.createMockProductTag;
+
+import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -12,16 +22,11 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.List;
-import java.util.Optional;
-
-import static com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus.ACTIVE;
-import static java.util.List.of;
-import static java.util.UUID.randomUUID;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.*;
-import static utils.ProductUtils.createMockProduct;
-import static utils.ProductUtils.createMockProductTag;
+import com.storemanager.storemanager.product.model.Product;
+import com.storemanager.storemanager.shoppinglist.model.ShoppingList;
+import com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus;
+import com.storemanager.storemanager.tag.ProductTagService;
+import com.storemanager.storemanager.tag.model.ProductTag;
 
 @ExtendWith(MockitoExtension.class)
 class ShoppingListServiceTest {
@@ -73,6 +78,36 @@ class ShoppingListServiceTest {
     }
 
     @Test
+    void prepareShoppingList_emptyProductTagsString() {
+        String productTagsString = "";
+        when(productTagService.getTagsByTagName(anyList())).thenReturn(emptyList());
+        when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
+
+        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString);
+
+        assertThat(result).isNotNull();
+        assertThat(result.getStatus()).isEqualTo(ACTIVE);
+        assertThat(result.getProducts()).isEmpty();
+        verify(productTagService, times(1)).getTagsByTagName(anyList());
+        verify(shoppingListRepository, times(1)).save(any(ShoppingList.class));
+    }
+
+    @Test
+    void prepareShoppingList_invalidTags() {
+        String productTagsString = "invalidTag1, invalidTag2";
+        when(productTagService.getTagsByTagName(anyList())).thenReturn(emptyList());
+        when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
+
+        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString);
+
+        assertThat(result).isNotNull();
+        assertThat(result.getStatus()).isEqualTo(ACTIVE);
+        assertThat(result.getProducts()).isEmpty();
+        verify(productTagService, times(1)).getTagsByTagName(anyList());
+        verify(shoppingListRepository, times(1)).save(any(ShoppingList.class));
+    }
+
+    @Test
     void getActiveShoppingList_success() {
         ShoppingList expectedShoppingList = new ShoppingList();
         when(shoppingListRepository.findByStatus(ACTIVE)).thenReturn(expectedShoppingList);
@@ -80,6 +115,16 @@ class ShoppingListServiceTest {
         ShoppingList result = shoppingListService.getActiveShoppingList();
 
         assertThat(result).isEqualTo(expectedShoppingList);
+        verify(shoppingListRepository, times(1)).findByStatus(ACTIVE);
+    }
+
+    @Test
+    void getActiveShoppingList_noActiveList() {
+        when(shoppingListRepository.findByStatus(ACTIVE)).thenReturn(null);
+
+        ShoppingList result = shoppingListService.getActiveShoppingList();
+
+        assertThat(result).isNull();
         verify(shoppingListRepository, times(1)).findByStatus(ACTIVE);
     }
 

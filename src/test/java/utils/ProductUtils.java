@@ -1,5 +1,6 @@
 package utils;
 
+import static java.util.List.of;
 import static java.util.UUID.randomUUID;
 import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
 import static org.apache.commons.rng.simple.RandomSource.XO_RO_SHI_RO_128_PP;
@@ -13,6 +14,7 @@ import org.apache.commons.rng.UniformRandomProvider;
 import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.tag.model.ProductTag;
+import com.storemanager.storemanager.tag.model.ProductTagDto;
 
 public class ProductUtils {
     private static final UniformRandomProvider rng = XO_RO_SHI_RO_128_PP.create();
@@ -28,9 +30,9 @@ public class ProductUtils {
                 .build();
     }
 
-    public static ProductTag createMockProductTag(int productQuantity) {
+    public static ProductTag createMockProductTag(int productsAmount) {
         List<Product> products = new ArrayList<>();
-        for (int i = 0; i < productQuantity; i++) {
+        for (int i = 0; i < productsAmount; i++) {
             products.add(createMockProduct());
         }
         ProductTag productTag = createMockProductTag();
@@ -42,6 +44,14 @@ public class ProductUtils {
         return ProductTag.builder()
                 .id(randomUUID().toString())
                 .tagName(randomAlphanumeric(1, 10))
+                .products(of())
+                .build();
+    }
+    public static ProductTagDto createMockProductTagDto() {
+        return ProductTagDto.builder()
+                .id(randomUUID().toString())
+                .tags(randomAlphanumeric(1, 10))
+                .products(of())
                 .build();
     }
 
