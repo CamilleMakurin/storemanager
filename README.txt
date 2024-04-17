@@ -1,7 +1,7 @@
 DESCRIPTION
 
-Spring boot application with 2 profiles: PROD and TEST.
-TEST profile is used for local development.
+Spring boot application with 2 profiles: 'prod' and 'test'.
+The 'test' profile is used for local development.
 Runs on JAVA 17.
 
 LOCAL RUN:
