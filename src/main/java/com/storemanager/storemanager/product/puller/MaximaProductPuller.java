@@ -1,12 +1,14 @@
 package com.storemanager.storemanager.product.puller;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.storemanager.storemanager.exception.StoreManagerException;
-import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.model.ProductList;
-import com.storemanager.storemanager.product.model.Source;
-import com.storemanager.storemanager.product.model.maxima.MaximaProduct;
+import static java.util.Collections.emptyList;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
@@ -14,12 +16,13 @@ import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
 import org.springframework.stereotype.Component;
 
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.storemanager.storemanager.exception.StoreManagerException;
+import com.storemanager.storemanager.product.model.Product;
+import com.storemanager.storemanager.product.model.ProductList;
+import com.storemanager.storemanager.product.model.Source;
+import com.storemanager.storemanager.product.model.maxima.MaximaProduct;
 
 @Component
 public class MaximaProductPuller implements ProductPuller {
@@ -28,7 +31,6 @@ public class MaximaProductPuller implements ProductPuller {
     private final String BASE_URL = "https://www.barbora.lv";
     private final String SEARCH_URL = BASE_URL + "/meklet?q=%s";
     private String search;
-    private int counter = 1;
 
     @Override
     public ProductList pullProducts(String search) throws IOException {
@@ -40,7 +42,11 @@ public class MaximaProductPuller implements ProductPuller {
             Document document = Jsoup.connect(pageUrl).get();
             List<Product> pageProducts = iterateDocumentPage(document, pageUrl);
             products.addAll(pageProducts);
-            pageUrl = findNextPagePresent(document, ++pageNumber);
+            Optional<String> nextPageUrlOptional = findNextPagePresent(document, ++pageNumber);
+            if (nextPageUrlOptional.isEmpty()) {
+                break;
+            }
+            pageUrl = nextPageUrlOptional.get();
         }
 
         ProductList productList = new ProductList(
@@ -54,15 +60,18 @@ public class MaximaProductPuller implements ProductPuller {
         return productList;
     }
 
-    private String findNextPagePresent(Document document, int pageNumber) {
+    private Optional<String> findNextPagePresent(Document document, int pageNumber) {
         final String pageNumberString = String.valueOf(pageNumber);
-        return document.getElementsByClass("pagination").get(0).select("a")
+        Elements paginationElements = document.getElementsByClass("pagination");
+        if (paginationElements.isEmpty()) {
+            return Optional.empty();
+        }
+        return paginationElements.get(0).select("a")
                 .stream().filter(a -> !a.text().equals("«") && !a.text().equals("»"))
                 .filter(a -> a.text().equals(pageNumberString))
                 .findFirst()
-                .map(element -> BASE_URL + element.attr("href")).orElse(null);
+                .map(element -> BASE_URL + element.attr("href"));
     }
-
 
     private List<Product> iterateDocumentPage(Document document, String pageUrl) {
         List<Product> pageProducts;
@@ -71,16 +80,12 @@ public class MaximaProductPuller implements ProductPuller {
             String searchResultScript = scripts.stream()
                     .map(this::getNodeWithSearchResult)
                     .filter(s -> !NOT_FOUND_VALUE.equals(s))
-                    .findFirst().orElseGet(() -> {
-                        System.out.println("Failed to get script with search results for " + pageUrl);
-                        return null;
-                    });
-            //.orElseThrow(() -> new StoreManagerException("Failed to get script with search results" + counter));
-            counter++;
-            ObjectMapper mapper = new ObjectMapper();
+                    .findFirst().orElse(null);
             if (searchResultScript == null) {
-                return Collections.emptyList();
+                System.out.println("Failed to get script with search results for " + pageUrl);
+                return emptyList();
             }
+            ObjectMapper mapper = new ObjectMapper();
             searchResultScript = searchResultScript.replace(" window.b_productList = ", "");
             searchResultScript = searchResultScript.trim();
             searchResultScript = searchResultScript.substring(0, (searchResultScript.length() - 1));
