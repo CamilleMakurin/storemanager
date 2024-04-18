@@ -38,9 +38,6 @@ public class RimiProductPuller implements ProductPuller {
     @Override
     public ProductList pullProducts(String search) throws IOException {
         System.out.println("Pulling products from RIMI...");
-        if (search.isEmpty()) {
-            throw new StoreManagerException("Failed to pull products from RIMI: Empty Search String");
-        }
         List<Product> products = new ArrayList<>();
         String initialPageUrl = String.format(URL, search);
         try {

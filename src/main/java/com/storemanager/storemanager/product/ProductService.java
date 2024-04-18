@@ -41,6 +41,9 @@ public class ProductService {
     }
 
     public ProductList search(String searchString, String source, int maxProductsPerSource) {
+        if (searchString.isEmpty()) {
+            throw new StoreManagerException("Failed to find products: Empty Search String");
+        }
         List<Source> sources = Source.parseSources(source);
 
         ProductList productList = cache.getSearchCache(searchString);

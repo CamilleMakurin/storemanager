@@ -83,13 +83,4 @@ public class RimiProductPullerTest {
                     "Failed to pull products from RIMI: Failed to get number of pages of search results for RIMI puller");
         }
     }
-
-    @Test
-    public void pullProducts_throwsExceptionOnInvalidSearch() {
-        String invalidSearch = "";
-
-        Exception exception = assertThrows(StoreManagerException.class, () -> rimiProductPuller.pullProducts(invalidSearch));
-
-        assertThat(exception.getMessage()).contains("Failed to pull products from RIMI: Empty Search String");
-    }
 }

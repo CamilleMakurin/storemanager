@@ -1,7 +1,9 @@
 package com.storemanager.storemanager.product;
 
+import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -17,10 +19,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import com.storemanager.storemanager.cache.Cache;
 import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.puller.ProductPuller;
 
 @ExtendWith(MockitoExtension.class)
 class ProductServiceTest {
@@ -32,6 +32,14 @@ class ProductServiceTest {
     private ProductService productService;
 
     //TODO Write tests for search()
+    @Test
+    public void search_throwsExceptionOnInvalidSearch() {
+        Exception exception = assertThrows(StoreManagerException.class, () -> productService.search("", randomAlphanumeric(5,
+                10), 5));
+
+        assertThat(exception.getMessage()).contains("Failed to find products: Empty Search String");
+    }
+
     @Test
     void createProduct_valid() {
         Product product = createMockProduct();
