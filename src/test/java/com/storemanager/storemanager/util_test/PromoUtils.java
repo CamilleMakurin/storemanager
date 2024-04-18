@@ -1,10 +1,9 @@
-package utils;
+package com.storemanager.storemanager.util_test;
 
 import static java.util.List.of;
 import static java.util.UUID.randomUUID;
 import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
 import static org.apache.commons.rng.simple.RandomSource.XO_RO_SHI_RO_128_PP;
-import static utils.GenericUtils.getRandomPrice;
 
 import org.apache.commons.rng.UniformRandomProvider;
 
@@ -32,11 +31,11 @@ public class PromoUtils {
                 .descriptionText(randomAlphanumeric(10, 20))
                 .categories(of(generatePromoCategory()))
                 .image(randomAlphanumeric(5, 10))
-                .priceWithVat(getRandomPrice(1, 1000))
-                .price(getRandomPrice(1, 1000))
-                .basePrice(getRandomPrice(1, 1000))
-                .vatAmount(getRandomPrice(1, 1000))
-                .priceSecond(getRandomPrice(1, 1000))
+                .priceWithVat(GenericUtils.getRandomPrice(1, 1000))
+                .price(GenericUtils.getRandomPrice(1, 1000))
+                .basePrice(GenericUtils.getRandomPrice(1, 1000))
+                .vatAmount(GenericUtils.getRandomPrice(1, 1000))
+                .priceSecond(GenericUtils.getRandomPrice(1, 1000))
                 .amountForSecondPrice(rng.nextDouble(1, 1000))
                 .incrementalValue(rng.nextDouble(1, 1000))
                 .priceCoefficient(randomAlphanumeric(5, 10))
@@ -95,7 +94,7 @@ public class PromoUtils {
 
     private static Tare generatePromoTare() {
         return Tare.builder()
-                .tarePrice(getRandomPrice(1, 1000))
+                .tarePrice(GenericUtils.getRandomPrice(1, 1000))
                 .tareAmount(rng.nextInt(1, 10))
                 .build();
     }

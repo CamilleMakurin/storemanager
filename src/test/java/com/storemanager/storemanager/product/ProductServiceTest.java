@@ -8,7 +8,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static utils.ProductUtils.createMockProduct;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProduct;
 
 import java.util.Optional;
 import java.util.UUID;

@@ -3,8 +3,8 @@ package com.storemanager.storemanager.tag.model;
 import static java.util.List.of;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static utils.ProductUtils.createMockProduct;
-import static utils.ProductUtils.createMockProductTag;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProduct;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProductTag;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

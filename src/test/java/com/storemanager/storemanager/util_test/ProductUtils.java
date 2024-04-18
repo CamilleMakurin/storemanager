@@ -1,10 +1,9 @@
-package utils;
+package com.storemanager.storemanager.util_test;
 
 import static java.util.List.of;
 import static java.util.UUID.randomUUID;
 import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
 import static org.apache.commons.rng.simple.RandomSource.XO_RO_SHI_RO_128_PP;
-import static utils.GenericUtils.getRandomPrice;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,8 +22,8 @@ public class ProductUtils {
         return Product.builder()
                 .id(randomUUID().toString())
                 .name(randomAlphanumeric(1, 10))
-                .price(String.valueOf(getRandomPrice(1.0, 100.0)))
-                .pricePerKg(String.valueOf(getRandomPrice(1.0, 100.0)))
+                .price(String.valueOf(GenericUtils.getRandomPrice(1.0, 100.0)))
+                .pricePerKg(String.valueOf(GenericUtils.getRandomPrice(1.0, 100.0)))
                 .imageLink(randomAlphanumeric(10, 20))
                 .source(getRandomSource())
                 .build();

@@ -1,4 +1,4 @@
-package utils;
+package com.storemanager.storemanager.util_test;
 
 import static org.apache.commons.rng.simple.RandomSource.XO_RO_SHI_RO_128_PP;
 

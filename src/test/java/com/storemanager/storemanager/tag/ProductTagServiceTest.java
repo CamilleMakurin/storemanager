@@ -11,9 +11,9 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static utils.ProductUtils.createMockProduct;
-import static utils.ProductUtils.createMockProductTag;
-import static utils.ProductUtils.createMockProductTagDto;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProduct;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProductTag;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProductTagDto;
 
 import java.util.List;
 

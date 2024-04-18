@@ -6,8 +6,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
-import static utils.ProductUtils.createMockProductTag;
-import static utils.ProductUtils.createMockProductTagDto;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProductTag;
+import static com.storemanager.storemanager.util_test.ProductUtils.createMockProductTagDto;
 
 import java.util.List;
 

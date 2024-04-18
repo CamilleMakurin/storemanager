@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.HttpMethod.GET;
-import static utils.PromoUtils.generatePromoProduct;
+import static com.storemanager.storemanager.util_test.PromoUtils.generatePromoProduct;
 
 @ExtendWith(MockitoExtension.class)
 public class PromoProductPullerTest {
