@@ -1,11 +1,15 @@
 package com.storemanager.storemanager.shoppinglist;
 
-import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
 
+import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
 
 @RestController
 public class ShoppingListController {
@@ -31,6 +35,7 @@ public class ShoppingListController {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
+
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders)
@@ -45,6 +50,7 @@ public class ShoppingListController {
         try {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
+
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders)
@@ -60,6 +66,7 @@ public class ShoppingListController {
             HttpHeaders responseHeaders = new HttpHeaders();
             responseHeaders.set("Access-Control-Allow-Origin", "*");
             shoppingListService.archiveShoppingList(shoppingListId);
+
             return ResponseEntity
                     .ok()
                     .headers(responseHeaders).build();
