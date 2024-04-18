@@ -5,11 +5,17 @@ import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.util.StoreManagerUtil;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.Comparator;
 import java.util.List;
 
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Data
 @Entity
 public class ProductTag {
@@ -19,9 +25,6 @@ public class ProductTag {
     private String tagName;
     @ManyToMany(targetEntity = Product.class)
     private List<Product> products;
-
-    public ProductTag() {
-    }
 
     public ProductTag(String tagName, List<Product> products) {
         this.tagName = tagName;

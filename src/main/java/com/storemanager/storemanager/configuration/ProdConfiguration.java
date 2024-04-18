@@ -5,15 +5,15 @@ import com.storemanager.storemanager.product.puller.ProductPuller;
 import com.storemanager.storemanager.product.puller.PromoProductPuller;
 import com.storemanager.storemanager.product.puller.RimiProductPuller;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
-@org.springframework.context.annotation.Configuration
+@Configuration
 @Profile("prod")
-public class Configuration {
+public class ProdConfiguration {
 
     @Bean
     public List<ProductPuller> productPullers() {
@@ -23,6 +23,5 @@ public class Configuration {
         productPullers.add(new PromoProductPuller());
         return productPullers;
     }
-
 
 }

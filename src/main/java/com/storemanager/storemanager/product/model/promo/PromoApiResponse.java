@@ -6,7 +6,7 @@ import java.util.List;
 
 @Data
 public class PromoApiResponse {
-    private List<Product> products;
+    private List<ProductPromo> products;
     private List<Object> similarProducts;
     private List<Category> categories;
     private List<Filter> filters;

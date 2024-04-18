@@ -1,0 +1,1220 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <script data-cookieconsent="ignore">
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("consent", "default", {
+            ad_personalization: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            analytics_storage: "denied",
+            functionality_storage: "denied",
+            personalization_storage: "denied",
+            security_storage: "granted",
+            wait_for_update: 500,
+        });
+        gtag("set", "ads_data_redaction", true);
+        gtag("set", "url_passthrough", true);
+    </script>
+    <script>
+        (() => {
+            window.cshtml = window.cshtml || {}
+            window.cshtml.jsResources = window.cshtml.jsResources || {}
+            window.cshtml.resourceWaits = window.cshtml.resourceWaits || {}
+
+            const jsResources = window.cshtml.jsResources
+            const resourceWaits = window.cshtml.resourceWaits
+
+            window.cshtml.setJsResource = (resourceId, jsResource) => {
+                jsResources[resourceId] = jsResource
+
+                if (resourceWaits[resourceId]) {
+                    resourceWaits[resourceId].forEach(wait => wait.resolve(jsResource))
+                    delete resourceWaits[resourceId]
+                }
+            }
+
+            const makeDeferred = () => {
+                let result = {}
+
+                result.promise = new Promise((resolve, reject) => {
+                    result.resolve = resolve
+                    result.reject = reject
+                })
+
+                return result
+            }
+
+            window.cshtml.getJsResource = (resourceId) => {
+                if (jsResources[resourceId]) {
+                    return Promise.resolve(jsResources[resourceId])
+                } else {
+                    resourceWaits[resourceId] = resourceWaits[resourceId] || []
+                    const deferred = makeDeferred()
+                    resourceWaits[resourceId].push(deferred)
+                    return deferred.promise
+                }
+            }
+        })();
+
+    </script>
+
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid='bcfff896-2942-4596-a0b7-dd365683ba5a' type="text/javascript"></script>
+
+
+    <script type="text/javascript"
+            src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+
+    <script type="text/javascript">
+        AppleID.auth.init({
+            clientId : 'lv.barbora.signin',
+            scope : 'name email',
+            redirectURI : 'https://barbora.lv',
+            state : 'origin:web',
+            usePopup : true
+        });
+    </script>
+
+
+
+
+    <meta charset="utf-8" />
+    <meta name="apple-itunes-app" content="app-id=1339130111">
+    <meta name="description" content="BARBORA pārtikas interneta veikals. Meklēšanas rezultāti &quot;s2M&quot;" />
+    <meta name="og:description" content="BARBORA pārtikas interneta veikals. Meklēšanas rezultāti &quot;s2M&quot;" />
+    <meta name="og:type" content="website" />
+    <meta name="og:title" content="s2M | BARBORA" />
+    <meta name="og:sitename" content="Barbora" />
+
+
+
+    <meta name="facebook-domain-verification" content="-" />
+
+
+
+
+
+
+
+    <link rel="image_src" href="/Assets/Images/logo-square.png" />
+
+    <meta name="og:image" content="/Assets/Images/logo-square.png" />
+
+    <link rel="shortcut icon" href="/Assets/Images/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+
+
+
+    <link rel="stylesheet" type="text/css" href="/Assets/Styles/main.css?v=1.9.1" />
+
+    <title>s2M | BARBORA</title>
+
+    <script type="text/javascript">
+        window.currentPage = "allPages";
+    </script>
+
+    <script type="text/javascript">
+        function showNetworkErrorAlert() {
+            alert('Pēdējā darbība neizdevās, lūdzu, mēģiniet vēlreiz vai atjaunojiet lapu.');
+        }
+    </script>
+
+    <script type="text/javascript" onerror="showNetworkErrorAlert()" src="/shared/translationsasscript?languageShortname=LV"></script>
+
+
+
+
+
+
+    <script type="text/javascript">
+        if (!document.location.origin) {
+            document.location.origin = document.location.protocol + "//" + document.location.hostname + (document.location.port ? ':' + document.location.port : '');
+        }
+        // these are needed in order not to have to hardcode urls in JavaScript
+        // and to be able to change route names and not to break links
+
+        window.b_urls = {
+            home: "/",
+            cart: "/grozs",
+            search: "/meklet",
+            searchSuggestions: "/meklet-ieteikumus",
+            product: "/produkti",
+            timeslots: "/piegade",
+            payment: "/apmaksa",
+            userInfoNew: "/jaunie-mani-dati",
+            eShopApiBaseUrl: document.location.origin + "/api/eshop/v1/",
+            popUpCampaignImageUrlTemplate: document.location.origin + "/api/images/GetPopUpCampaignImage?id=",
+            recommendations: "/ieteikumi",
+            recipes: "receptes",
+            cookieConsent: "javascript: CookieConsent.renew()",
+            login: "/ienakt",
+            register: "/registreties",
+            remindPassword: "/atgadinat-paroli",
+            paymentSuccess: "/payment/paymentsuccess",
+            paymentFailure: "/payment/paymentfailure",
+            paymentPartialSuccess: "/payment/paymentpartialsuccess",
+            paymentReturnUrl: "/payment/paymentreturnurl",
+            paymentsServiceBaseUrl: "https://production-elb.barbora.lv/api" + "/v1/payments/adyen",
+            addressesServiceBaseUrl: " https://production-elb.barbora.lt/advanced-addresses/api/v1",
+            expressDeliveryCardsBaseUrl: "#{ExpressDeliveryCardsBaseUrl}",
+            goodPriceShopInShopUrl: "veikali/cenu-cempioni",
+            drugstore: "veikali/NO_TRANSLATION_FOUND_b7f1d14e-88de-4be9-af1e-dd64900382fc",
+            categoriesServiceUrl: "https://production-elb.barbora.lt/api/cache/v1/country/LV",
+            shopInShop: "veikali/",
+            kevinServiceBaseUrl: "https://production-elb.barbora.lv/api" + "/v1/payments/kevin",
+            inventoryGroup: "/prekiu-grupe",
+            specialOffers: "/akcijas",
+            myItems: "/mani-dati/favourites",
+        };
+
+        window.b_data = {
+            clientHostId: "30",
+            versionNumber: "v1.9.1",
+            clientVersion: "1.9.1",
+            companyNameFull: "SIA „Patrika“",
+            companyName: "Barbora",
+            enviromentLocation: "LV",
+            enviroment: "PRD",
+            loyaltyCardInfoLink: "https://www.maxima.lv/paldies/paldies-konts",
+            customerSupportEmail: "info@barbora.lv",
+            customerSupportPhone: "+371 29712886",
+            androidAppDownloadLink: "https://play.google.com/store/apps/details?id=lv.barbora",
+            iOsAppDownloadLink: "https://itunes.apple.com/us/app/appname/id1339130111?ls=1&amp;mt=8",
+            socialLinks: [{"name":"fb-badge","link":"https://www.facebook.com/BarboraLatvia"},{"name":"inst-badge","link":"https://www.instagram.com/barbora.lv"},{"name":"linkedin-badge","link":"https://www.linkedin.com/company/barbora-latvia"},{"name":"yt-badge","link":""}] || [],
+            customerDataRouteName: "jaunie-mani-dati",
+            TranslationsPlaceholderMatchingRegex: "{([0-9])+:(.+?)}",
+            authCookieName: ".BRBAUTH",
+            javaScriptTimeoutMilliseconds: 30000,
+            urlMainDomain: "barbora.lv",
+            mainDonationsCategoryId: "c67f19a2-be77-4e6e-a785-aa2b00994905",
+            donationsUrlFragment: "ziedot preci",
+            deliveryMethodType: {"Address":1,"PickupPoint":3,"DriveIn":4},
+            couponTypes: {"FlatDiscount":1,"FreeDelivery":2,"PercentageDiscount":3,"GiftCoupon":4},
+            enviromentLocations: {"Lithuania":"LT","Latvia":"LV","Estonia":"EE","Poland":"PL"},
+            recipesRecommendationsCategoryId: "9daad16a-8e7f-4b24-9e79-faf8af9055c9",
+            recipesSlugToIgnore: "kategorija",
+            shouldShowRecipes: "True",
+            shouldShowDriveInCameraPartial: false,
+            regionShortId: "LV_MAIN_WEB",
+            isCentralEshopClientUrl: true,
+            showCustomerCouponsModal: "False".toLowerCase() == "true",
+            shouldShowRefactoredCoupons: "False".toLowerCase() == "true",
+            currencySymbol: "€",
+            isInfoPageStandalone: "False".toLowerCase() === "true",
+            selectedLanguageData: {
+                id: "a1113543-fb34-45c8-ad94-7a1d823cef57".toLowerCase(),
+                name: "Latviešu",
+                shortName: "LV",
+                translationFilePath: "/Assets/Translations/lv.json?v=v1.9.1"
+            },
+            availableLanguages: [{"Id":"a1113543-fb34-45c8-ad94-7a1d823cef57","Name":"Latviešu","CultureName":"lv-LV","IsDefault":true,"PositionNumber":1,"ShortName":"LV","AvailableForAdmin":true,"AvailableForWeb":true},{"Id":"1595dc26-9ecc-4c7d-b26e-badffc19c6b5","Name":"English","CultureName":"en","IsDefault":false,"PositionNumber":2,"ShortName":"EN","AvailableForAdmin":true,"AvailableForWeb":true},{"Id":"909b6b59-bf29-497c-80e4-1c844f1849c7","Name":"Русский","CultureName":"ru","IsDefault":false,"PositionNumber":3,"ShortName":"RU","AvailableForAdmin":true,"AvailableForWeb":true}],
+            featureFlagRegistrationConfirmation: "true",
+            emailRegex: "^[a-zA-Z0-9_.+-]+@(?!\\.)(?!.*?\\.\\.)(?!.*\\.$)[a-zA-Z0-9-]+\\.(?!\\.)(?!.*?\\.\\.)(?!.*\\.$)[a-zA-Z0-9-.]+$",
+            phoneNumberRegex: "^(\\+(43|32|357|420|45|372|358|33|49|30|36|353|39|371|370|352|356|31|48|351|421|386|34|46|44|47|41|380))(\\d{7,15})$",
+            isAnalyticSearchEnabled: "True".toLowerCase() === "true",
+            featureFlagAciuCard: "true",
+            featureFlagHideDonationsBlock: "false",
+            featureFlagHideDepositPriceIfZero: "false",
+            featureFlagJitsu: "true",
+            shouldShowEkoMenuItem: "True".toLowerCase() === "true",
+            shouldShowDrugStoreMenuItem: "False".toLowerCase() === "true",
+            isSocialLoginRegistrationEnabled: "True".toLowerCase() === "true",
+            cardPaymentClientKey: "live_KOTARO7SLNAAVDF53C2JB7OFH4VO62QA",
+            isBlueAciuCardSplitEnabled: "True".toLowerCase() === "true",
+            isPopularCategoriesEnabled: "False".toLowerCase() === "true",
+            isShowAlcohol: "true",
+            isNewLoyaltyPromoActive: "true" === "True",
+            jitsuWebKey: "js.31djxulhz1grvselnyy3km.bl10btjyw3bjdxu1qsdyr",
+            jitsuTrackingHostUrl: "https://production-elb.barbora.lt/",
+            areAdyenCardsEnabled: "True".toLowerCase() === "true",
+            liveChatEnabled: "True".toLowerCase() === "true",
+            is1EurOfferMenuItemEnabled: "True".toLowerCase() === "true",
+            isEmailSubscriptionBarEnabled: "True".toLowerCase() === "true",
+            isBarboraNextEnabled: "True".toLowerCase() === "true",
+            availablePaymentSources: "[{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-seb.png&quot;,&quot;id&quot;:&quot;1&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-luminor.png&quot;,&quot;id&quot;:&quot;2&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-citadele.png&quot;,&quot;id&quot;:&quot;3&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-swed.png&quot;,&quot;id&quot;:&quot;4&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-card-on-delivery-LT.png&quot;,&quot;id&quot;:&quot;5&quot;,&quot;translation&quot;:&quot;Common.RegisterANewCard&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-mastercard.png&quot;,&quot;id&quot;:&quot;6&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-visa.png&quot;,&quot;id&quot;:&quot;7&quot;}]",
+            isBannerBlurredWithoutAgeConfirmation: "False".toLowerCase() === "true",
+        };
+
+        window.b_user_info = null;
+
+        window.b_js_routes = [{"RouteName":"customerDataChangePhone","Url":"NO_TRANSLATION_FOUND_c31d2379-124a-4b2b-8b35-6abb9a27a4ce","ControllerName":null,"ActionName":null,"SequenceInRouting":0,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataPagesList","Url":"/","ControllerName":null,"ActionName":null,"SequenceInRouting":40,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAddressList","Url":"/precu-piegades-adrese","ControllerName":null,"ActionName":null,"SequenceInRouting":41,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAddressEdit","Url":"/precu-piegades-adrese/:id","ControllerName":null,"ActionName":null,"SequenceInRouting":42,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAddressAdd","Url":"/precu-piegades-adrese/pievienot-adresi","ControllerName":null,"ActionName":null,"SequenceInRouting":43,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataOrderHistory","Url":"/pirkumu-vesture","ControllerName":null,"ActionName":null,"SequenceInRouting":44,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAciuCard","Url":"/mana-paldies-karte","ControllerName":null,"ActionName":null,"SequenceInRouting":45,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataUserSettings","Url":"/lietotaja-iestatijumi","ControllerName":null,"ActionName":null,"SequenceInRouting":46,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataChangePassword","Url":"/lietotaja-iestatijumi/mainit-paroli","ControllerName":null,"ActionName":null,"SequenceInRouting":48,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataOrderHistoryDetails","Url":"/pirkumu-vesture/:id","ControllerName":null,"ActionName":null,"SequenceInRouting":49,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataSavedBaskets","Url":"/sagatave","ControllerName":null,"ActionName":null,"SequenceInRouting":50,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataPaymentCards","Url":"/maksajumu-kartes","ControllerName":null,"ActionName":null,"SequenceInRouting":51,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataSavedBasketsItem","Url":"/sagatave/:id","ControllerName":null,"ActionName":null,"SequenceInRouting":52,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataCoupons","Url":"/kuponi","ControllerName":null,"ActionName":null,"SequenceInRouting":58,"Active":true,"IsReactRoute":false}];
+
+        window.b_js_urls = {};
+        window.b_js_routes.forEach(function(route) {
+        window.b_js_urls[route.RouteName] = window.b_urls.userInfoNew + route.Url;
+        });
+
+        window.b_react_routes = [{"RouteName":"recipesRecipe","Url":"/kategorija/:categoryUrlSlug/:recipeUrlSlug","ControllerName":null,"ActionName":null,"SequenceInRouting":67,"Active":true,"IsReactRoute":true},{"RouteName":"recipesCategory","Url":"/kategorija/:categoryUrlSlug","ControllerName":null,"ActionName":null,"SequenceInRouting":68,"Active":true,"IsReactRoute":true},{"RouteName":"recipesSavedRecipe","Url":"/saglabāt-receptes/:recipeUrlSlug","ControllerName":null,"ActionName":null,"SequenceInRouting":69,"Active":true,"IsReactRoute":true},{"RouteName":"recipesSaved","Url":"/saglabatas-receptes","ControllerName":null,"ActionName":null,"SequenceInRouting":70,"Active":true,"IsReactRoute":true},{"RouteName":"recipesSearch","Url":"/meklesanas-rezultati","ControllerName":null,"ActionName":null,"SequenceInRouting":71,"Active":true,"IsReactRoute":true}];
+
+        window.b_primary_routes = [{"RouteName":"OffersByCategoryThirdLevel","Url":"akcijas/{rootCategoryUrl}/{childCategoryUrl}/{grandChildCategoryUrl}","ControllerName":"OffersByCategory","ActionName":"Index","SequenceInRouting":26,"Active":true,"IsReactRoute":false},{"RouteName":"TagedProductsByCategoryThirdLevel","Url":"eko/{rootCategoryUrl}/{childCategoryUrl}/{grandChildCategoryUrl}","ControllerName":"TagedProductsByCategory","ActionName":"Index","SequenceInRouting":30,"Active":true,"IsReactRoute":false},{"RouteName":"Favourites","Url":"manas-preces","ControllerName":"User","ActionName":"Favourites","SequenceInRouting":31,"Active":true,"IsReactRoute":false},{"RouteName":"NewsProductsByCategoryThirdLevel","Url":"jaunumi/{rootCategoryUrl}/{childCategoryUrl}/{grandChildCategoryUrl}","ControllerName":"NewsProductsByCategory","ActionName":"Index","SequenceInRouting":54,"Active":true,"IsReactRoute":false},{"RouteName":"ShopInShop","Url":"veikali/{shopName}/{categoryName}","ControllerName":"ShopInShop","ActionName":"Index","SequenceInRouting":55,"Active":true,"IsReactRoute":false},{"RouteName":"recipes","Url":"receptes/{*url}","ControllerName":"Recipes","ActionName":"Index","SequenceInRouting":65,"Active":true,"IsReactRoute":false}];
+
+        window.b_info_pages = [{"Id":1,"Title":"Pirkt","InfoPages":[{"Id":"c3f88428-2e51-4530-8f0a-0256ba2f3d5d","Title":"Interneta veikala BARBORA lietošanas noteikumi","Url":"interneta-veikala-lietosanas-noteikumi","AltUrl":null,"InfoPageCategoryId":1},{"Id":"ce0009e1-ba4f-4815-b2dc-7287f4b54c0e","Title":"Maksājumi","Url":"maksajums","AltUrl":null,"InfoPageCategoryId":1},{"Id":"e0e7a022-d2e0-4510-9e49-3c7e6ebd71f8","Title":"Kas ir alternatīvas preces?","Url":"alternativas-preces","AltUrl":null,"InfoPageCategoryId":1},{"Id":"e598b66c-1855-4df1-9a0c-21867d067913","Title":"Manas preces","Url":"manas-preces","AltUrl":null,"InfoPageCategoryId":1},{"Id":"d9402471-4679-4d00-b2f8-6c9dbdba98cd","Title":"Kuponu noteikumi","Url":"barbora-kuponu-noteikumi","AltUrl":null,"InfoPageCategoryId":1}]},{"Id":2,"Title":"Piegāde","InfoPages":[{"Id":"62c20a91-563a-432b-84c1-688724669add","Title":"DRIVE IN saņemšanas vietas","Url":"drive-in-30-min-sanemsanas-vietas","AltUrl":null,"InfoPageCategoryId":2},{"Id":"ba0aeed7-4393-4e50-87fe-e5d0f1efa3ab","Title":"Dāvanu kampaņas","Url":"davanu-kampanas","AltUrl":null,"InfoPageCategoryId":2},{"Id":"4bb5875d-fa0f-4da8-b6d7-86ec8ed1857f","Title":" Preču piegāde un atgriešana","Url":"precu-piegade-un-atgriesana","AltUrl":null,"InfoPageCategoryId":2},{"Id":"00390156-97b6-4df9-bd67-e3df2e2f211a","Title":"Apkalpošanas zonas","Url":"piegades-zonas","AltUrl":null,"InfoPageCategoryId":2},{"Id":"601cabad-87c0-4f78-b01d-82f55614f29b","Title":"Svarīga informācija","Url":"svariga-informacija","AltUrl":null,"InfoPageCategoryId":2}]},{"Id":3,"Title":"Vispārīga info","InfoPages":[{"Id":"212bcc89-e77b-4ead-b7ef-7feb526eaf93","Title":"Produktu izkārtojums","Url":"produktu-izkartojums","AltUrl":null,"InfoPageCategoryId":3},{"Id":"e9ba8932-22e9-4e97-91de-060d503cecb6","Title":"Atgriešanas nosacījumi","Url":"precu-atgriesana","AltUrl":null,"InfoPageCategoryId":3},{"Id":"d18764ba-094a-4c9f-95ce-9a800f142f5c","Title":"Preču  iepakošana","Url":"precu-iepakosana","AltUrl":null,"InfoPageCategoryId":3},{"Id":"1e9df8b4-70f3-438c-b2ea-ae8eb01b93cf","Title":"Biežāk uzdotie jautājumi","Url":"jautajumi-un-atbildes","AltUrl":null,"InfoPageCategoryId":3},{"Id":"c9b39b69-136d-449a-8199-b033b4b2f323","Title":"PALDIES kartes noteikumi","Url":"paldies-kartes-un-uznemumu-kartes-noteikumi","AltUrl":null,"InfoPageCategoryId":3},{"Id":"6eb2d217-2b35-43d3-ab0b-9b4d855dd7b6","Title":"Akciju noteikumi","Url":"akciju-noteikumi","AltUrl":null,"InfoPageCategoryId":3}]},{"Id":4,"Title":"BARBORA","InfoPages":[{"Id":"2c09e2de-8e1b-4e6e-88f4-118af5f9a415","Title":"Sociālā atbildība","Url":"sociala-atbildiba","AltUrl":null,"InfoPageCategoryId":4},{"Id":"f3ef0d75-b2f1-4681-98df-506b8d4cd4c2","Title":"Karjera","Url":"karjera","AltUrl":"https://karjera.barbora.lv/","InfoPageCategoryId":4},{"Id":"25d98742-6ae6-4fb4-ad56-8f736d760a41","Title":"Mobilā lietotne","Url":"mobila-aplikacija","AltUrl":null,"InfoPageCategoryId":4},{"Id":"7a0a3486-bca4-40e9-8db2-5bfe8d62952b","Title":"Privātuma politika","Url":"privatuma-politika","AltUrl":null,"InfoPageCategoryId":4}]}] || [];
+        if (window.b_info_pages.length > 0)
+        {
+        window.b_info_pages.map(function(cols) {
+        return cols.InfoPages.map(function(page) {
+        var urlString = "/info/urltoreplace";
+        return Object.assign(page, { FullUrl: urlString.replace("urltoreplace", page.Url)})
+        });
+        });
+        }
+    </script>
+
+    <script type="text/javascript">
+        // google analytics
+        (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+        (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga("create", "UA-45214439-5", "auto", { allowLinker: true });
+
+        ga("require", "ec");
+
+
+        var customerId = '';
+        if (customerId !== null && customerId !== undefined && customerId !== "") {
+            ga('set', 'userId', customerId);
+        }
+        ga('send', 'pageview');
+    </script>
+
+
+    <script type="text/javascript">
+        //Facebook Pixel init
+        !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        }; if (!f._fbq) f._fbq = n;
+        n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+        t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+        document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '187804598685425');
+        fbq('track', "PageView");
+    </script>
+
+    <script type="text/javascript">
+
+        function Deferred() {
+            var self = this;
+            this.promise = new Promise(function(resolve, reject) {
+              self.reject = reject
+              self.resolve = resolve
+            })
+        }
+        window.fbLoaded = (new Deferred());
+
+        //Facebook SDK init
+        window.fbAsyncInit = function () {
+            FB.init({
+                appId: '520596929350736',
+                xfbml: true,
+                version: "v8.0",
+            });
+            fbLoaded.resolve()
+        };
+
+        (function (d, s, id) {
+            var js,
+                fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) {
+                return;
+            }
+            js = d.createElement(s);
+            js.id = id;
+            js.src = "https://connect.facebook.net/en_US/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        })(document, "script", "facebook-jssdk");
+    </script>
+
+    <script type="text/javascript">
+        var userActions = {
+            click: "click",
+            elementClick: "elementClick",
+            detail: "detail",
+            addToCart: "addToCart",
+            removeFromCart: "removeFromCart",
+            checkoutStepRecommendations: "checkout-step-recommendations",
+            checkoutStepViewBasket: "checkout-step-view-basket",
+            checkoutStepShipping: "checkout-step-shipping",
+            checkoutStepPayment: "checkout-step-payment",
+            checkoutStepReceipt: "checkout-step-receipt",
+            purchase: "purchase",
+            completeRegistration: "CompleteRegistration",
+            impression: "impression",
+            internalPromotionClick: "internalPromotionClick",
+            promotionView: "promotionView",
+            promotionClick: "promotionClick",
+            checkoutStep: "checkoutStep",
+            login: "login",
+            register: "register",
+            adyenPayments: "adyenPayments",
+            couponProgramActivation: "couponProgramActivation"
+        };
+
+        var gaEventCategories = {
+            product: "product",
+            cart: "cart",
+            checkout: "checkout",
+            customer: "customer",
+            promotions: "promotions"
+        };
+
+        var reportToFacebook = function (action, data) {
+             if (typeof fbq === 'undefined') {
+                console.info("fbq is undefined");
+                return;
+            }
+            if (data === undefined) {
+                fbq('track', action);
+            }
+            else {
+                fbq('track', action, data);
+            }
+        };
+
+        var getInfoForFacebookFromProductList = function(products) {
+            return {
+                "content_ids": products.map(function(inv) { return inv.id; }),
+                "content_type": "product",
+                "contents": products.map(function(inv) {
+                    var sUnit = inv.units ? inv.units.find(function(obj) { return obj.unit === 'kg' }) : undefined;
+                    if (sUnit === undefined) {
+                        sUnit = inv.unit;
+                    }
+                    return {
+                        "id": inv.id,
+                        "quantity": inv.quantity_unit_independent ? inv.quantity_unit_independent : inv.quantity,
+                        "item_price": sUnit ? sUnit.price : inv.price
+                    }
+                })
+            };
+        }
+
+        var getInfoForFacebookFromProduct = function(product, value, currency) {
+            return {
+                "content_ids": product.id,
+                "content_type": "product",
+                "value": value,
+                "currency": currency
+            }
+        }
+
+        var getInfoForGoogleAnalyticsFromProductInfo = function (product, isImpression) {
+            if (isImpression !== true) {
+                isImpression = false;
+            }
+
+
+
+            var productData = {};
+            var missingFields = [];
+            if (product.id !== null && product.id !== undefined) {
+                productData.id = product.id;
+            } else {
+                missingFields.push("id");
+            }
+
+            if (product.title !== null && product.title !== undefined) {
+                productData.name = product.title;
+            } else {
+                missingFields.push("title");
+            }
+
+            if (product.brand_name !== null && product.brand_name !== undefined) {
+                productData.brand = product.brand_name;
+            }
+
+            if (product.category_name_full_path !== null && product.category_name_full_path !== undefined) {
+                productData.category = product.category_name_full_path;
+            } else {
+                missingFields.push("category_name_full_path");
+            }
+
+            if (
+                (
+                        product.unit !== null &&
+                            product.unit !== undefined &&
+                            product.unit.price !== null &&
+                            product.unit.price !== undefined
+                    ) ||
+                    (
+                        product.price !== null &&
+                            product.price !== undefined
+                    )
+            ) {
+                try {
+                    productData.price = product.unit.price;
+                } catch (e) {
+                    productData.price = product.price;
+                }
+            } else {
+                missingFields.push("price");
+            }
+
+            if (product.product_position_in_list !== null && product.product_position_in_list !== undefined) {
+                productData.position = product.product_position_in_list;
+            }
+
+            if (isImpression === false) {
+                if (product.quantity_unit_independent !== null && product.quantity_unit_independent !== undefined) {
+                    productData.quantity = product.quantity_unit_independent < 1 ? 1 : product.quantity_unit_independent;
+                } else if (product.quantity !== null && product.quantity !== undefined) {
+                    productData.quantity = product.quantity < 1 ? 1 : product.quantity;
+                }
+            }
+
+            if (isImpression === true) {
+                if (product.list !== null && product.list !== undefined) {
+                    productData.list = `${product.list} - ${product.sectionName}`;
+                } else {
+                    missingFields.push("list");
+                }
+            }
+
+            if (missingFields.length > 0) {
+                console.warn("missing fields: " + missingFields.join(", "));
+            }
+            return productData;
+        };
+
+        var gaIntercept = function () {
+            if (typeof ga === 'undefined') {
+                console.info('ga is undefined');
+                return;
+            }
+            var argumentsExcludingFirst = Array.prototype.slice.call(arguments, 1);
+
+            ga.apply(this, argumentsExcludingFirst);
+        };
+
+        var reportUserActionToThirdParty = function (action, data) {
+            var defaultCurrency = "EUR";
+            var dataForFb = null;
+            switch (action) {
+            case userActions.click:
+                gaIntercept(userActions.click, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                gaIntercept(userActions.click, "ec:setAction", "click", {
+                    list: data.list
+                });
+                gaIntercept(userActions.click, "send", "event", gaEventCategories.product, action);
+                break;
+
+            case userActions.detail:
+                //gaIntercept(userActions.detail, "ec:addImpression", getInfoForGoogleAnalyticsFromProductInfo(data, true));
+                gaIntercept(userActions.detail, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                gaIntercept(userActions.detail, "ec:setAction", "detail");
+                gaIntercept(userActions.detail, "send", "event", gaEventCategories.product, action);
+                dataForFb = getInfoForFacebookFromProduct(data, data.price, defaultCurrency);
+                reportToFacebook("ViewContent", dataForFb);
+                break;
+
+            case userActions.addToCart:
+                gaIntercept(userActions.addToCart, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                gaIntercept(userActions.addToCart, "ec:setAction", "add", {
+                    list: `${data.list} - ${data.sectionName}`
+                });
+                gaIntercept(userActions.addToCart, "send", "event", gaEventCategories.cart, action);
+                dataForFb = getInfoForFacebookFromProductList([data]);
+                reportToFacebook("AddToCart", dataForFb);
+                break;
+
+            case userActions.removeFromCart:
+                gaIntercept(userActions.removeFromCart, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                gaIntercept(userActions.removeFromCart, "ec:setAction", "remove");
+                gaIntercept(userActions.removeFromCart, "send", "event", gaEventCategories.cart, action);
+                break;
+
+            case userActions.checkoutStepRecommendations:
+                data.forEach(function (product) {
+                    gaIntercept(userActions.checkoutStepRecommendations, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                });
+                gaIntercept(userActions.checkoutStepRecommendations, "ec:setAction", "checkout", {
+                    "step": 1
+                });
+                gaIntercept(userActions.checkoutStepRecommendations, "send", "event", gaEventCategories.checkout, action);
+                break;
+
+            case userActions.checkoutStepViewBasket:
+                data.forEach(function (product) {
+                    gaIntercept(userActions.checkoutStepViewBasket, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                });
+                gaIntercept(userActions.checkoutStepViewBasket, "ec:setAction", "checkout", {
+                    "step": 2
+                });
+                gaIntercept(userActions.checkoutStepViewBasket, "send", "event", gaEventCategories.checkout, action);
+                break;
+
+            case userActions.checkoutStepShipping:
+                data.forEach(function (product) {
+                    gaIntercept(userActions.checkoutStepShipping, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                });
+                gaIntercept(userActions.checkoutStepShipping, "ec:setAction", "checkout", {
+                    "step": 3
+                });
+                gaIntercept(userActions.checkoutStepShipping, "send", "event", gaEventCategories.checkout, action);
+                break;
+
+            case userActions.checkoutStepPayment:
+                data.forEach(function (product) {
+                    gaIntercept(userActions.checkoutStepPayment, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                });
+                gaIntercept(userActions.checkoutStepPayment, "ec:setAction", "checkout", {
+                    "step": 4
+                });
+                gaIntercept(userActions.checkoutStepPayment, "send", "event", gaEventCategories.checkout, action);
+                break;
+
+            case userActions.checkoutStepReceipt:
+                try {
+                    data.inventoryInfo.forEach(function (product) {
+                        gaIntercept(userActions.checkoutStepReceipt, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                    });
+                    gaIntercept(userActions.checkoutStepReceipt, "ec:setAction", "checkout", {
+                        "step": 5,
+                        "option": data.paymentSource
+                    });
+                    gaIntercept(userActions.checkoutStepReceipt, "send", "event", gaEventCategories.checkout, action);
+
+                } catch (e) {
+                    globalThis.report.error(err, {
+                        data: JSON.stringify(data),
+                    })
+                    console.log(e);
+                }
+                break;
+
+            case userActions.purchase:
+                dataForFb = getInfoForFacebookFromProductList(data.products);
+                dataForFb["value"] = data.orderPrice;
+                dataForFb["currency"] = defaultCurrency;
+                reportToFacebook("Purchase", dataForFb);
+
+                // report to ga
+
+                if (data.products !== null && data.products !== undefined && Array.isArray(data.products)) {
+                    data.products.forEach(function (product) {
+                        gaIntercept(userActions.purchase, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                    });
+
+                    var purchaseData = {
+                        "id": data.orderId,
+                        "affiliation": data.shopCode,
+                        "revenue": data.orderPrice,
+                        "shipping": data.deliveryPrice,
+                    };
+
+                    if (data.coupon !== undefined && data.coupon !== null) {
+                        purchaseData.coupon = data.coupon;
+                    }
+
+                    gaIntercept(userActions.purchase, "ec:setAction", "purchase", purchaseData);
+
+                    gaIntercept(userActions.purchase, "send", "event", gaEventCategories.checkout, action);
+                }
+
+                break;
+
+            case userActions.internalPromotionClick:
+
+                gaIntercept(userActions.internalPromotionClick, "ec:addPromo", {
+                    "id": data.id,
+                    "name": data.name,
+                    "position": data.position
+                });
+                gaIntercept(userActions.internalPromotionClick, "ec:setAction", "promo_click");
+                gaIntercept(userActions.internalPromotionClick, "send", "event", "Internal Promotions", "click", data.name);
+                break;
+
+            case userActions.impression:
+                data.forEach(function (product) {
+                    gaIntercept(userActions.impression, "ec:addImpression", getInfoForGoogleAnalyticsFromProductInfo(product, true));
+                });
+                gaIntercept(userActions.impression, "send", "event", gaEventCategories.product, action);
+                break;
+
+            case userActions.completeRegistration:
+                gaIntercept(userActions.completeRegistration, "send", "event", gaEventCategories.customer, action);
+                reportToFacebook(action, data);
+                break;
+
+            default:
+                reportToFacebook(action, data);
+            }
+        };
+
+
+        var reportUserActionToGtm = function (action, data, sectionTitle = null) {
+            window.dataLayer = window.dataLayer || [];
+            switch (action) {
+            case userActions.click:
+                window.dataLayer.push({
+                    event: "click",
+                    elementName: data
+                });
+                break;
+            case userActions.elementClick:
+                window.dataLayer.push({
+                    event: "elementClick",
+                    elementName: data,
+                    sectionName: sectionTitle
+                });
+                break;
+
+            case userActions.addToCart:
+                window.dataLayer.push({
+                    event: "eec.add",
+                    ecommerce: data,
+                });
+                break;
+
+            case userActions.promotionView:
+                try {
+                    window.dataLayer.push({
+                        event: "eec.promotionView",
+                        ecommerce: data,
+                    });
+                } catch (err) {
+                    const { id, name, creative} = data;
+                    globalThis.report.error(err, {
+                        id,
+                        name,
+                        creative
+                    })
+                }
+                break;
+
+            case userActions.promotionClick:
+                window.dataLayer.push({
+                    event: "eec.promotionClick",
+                    ecommerce: data,
+                });
+                break;
+
+            case userActions.checkoutStep:
+                window.dataLayer.push({
+                    event: "eec.ecommerce",
+                    ecommerce: data,
+                });
+                break;
+
+            case userActions.login:
+                window.dataLayer.push({
+                    event: "eec.login",
+                    login: data,
+                });
+                break;
+
+            case userActions.register:
+                window.dataLayer.push({
+                    event: "register",
+                    register: data
+                });
+
+            case userActions.adyenPayments:
+                window.dataLayer.push({
+                    event: "adyenPayments",
+                    adyenPayments: data
+                });
+            case userActions.couponProgramActivation:
+                window.dataLayer.push({
+                    event: "couponProgramActivation",
+                    couponProgram: data
+                });
+
+            default:
+                break;
+            }
+        };
+    </script>
+
+    <script>
+        var ga4EventTypes = {
+            viewItemList: "view_item_list",
+            viewItem: "view_item",
+            viewPromotion: "view_promotion",
+            selectPromotion: "select_promotion",
+            addToCart: "add_to_cart",
+            removeFromCart: "remove_from_cart",
+            beginCheckout: "begin_checkout",
+            purchase: "purchase",
+            socialRegisterStart: "social_register_start",
+            socialRegisterEnd: "social_register_end",
+            socialLogin: "social_login",
+            viewCategory: "view_category",
+            clickCategory: "click_category"
+        };
+
+        var reportUserActionToGa4 = function(eventType, eCommerceObj) {
+            window.dataLayer = window.dataLayer || []
+
+            window.dataLayer.push({ecommerce: null}); // Clear ecommerce obj as recommended
+
+            dataLayerObj = {
+                event: eventType,
+                ecommerce: eCommerceObj,
+            };
+
+            window.dataLayer.push(dataLayerObj);
+        };
+    </script>
+
+
+
+
+    <script type="text/javascript">
+        (function(w,d,s,l,i) {
+        w[l]=w[l]||[];
+        w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+        f.parentNode.insertBefore(j,f);
+        })(window, document, 'script', 'dataLayer', 'GTM-M66WQ2N');
+
+        window.dataLayer = window.dataLayer || [];
+        var customerId = "";
+        if (customerId !== null && customerId !== undefined) {
+        window.dataLayer.push({
+        'userID': customerId
+        })
+        }
+    </script>
+
+
+
+</head>
+
+
+
+<body class="">
+<script type="text/javascript">
+    // load svg icons, cached by browser
+    var ajax = new XMLHttpRequest();
+    ajax.open("GET", "/Assets/Images/svg-compiled/symbol/svg/sprite.symbol.svg" + "?v=1.9.1", true);
+    ajax.setRequestHeader("Cache-Control", "max-age=" + "2592000");
+    ajax.send();
+    ajax.onload = function () {
+    var div = document.createElement("div");
+    div.style.display = "none";
+    div.innerHTML = ajax.responseText;
+    document.body.insertBefore(div, document.body.childNodes[0]);
+    }
+</script>
+
+
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M66WQ2N" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+
+<div class="b-app" style="visibility: hidden;">
+    <div class="b-app-bg tw-bg-next-neutral-100">
+        <div style="display:none;" class="b-alert--warning b-ie-warning">
+            Jūs izmantojat novecojušu tīmekļa pārlūkprogrammu. Varēsiet iepirkties ātrāk un ērtāk, ja lejupielādēsiet jaunāko <a href="https://www.google.com/chrome/browser/desktop/index.html" target="blank">Google Chrome</a> vai <a href="https://www.mozilla.org/lt/firefox/new/" target="_blank">Mozilla Firefox</a> versiju.
+        </div>
+
+
+
+
+        <script type="text/javascript">
+            function sendLoginClickEvent() {
+                var login = {
+                    loginType: "email",
+                    clicked_login: true
+                };
+                window.reportUserActionToGtm("login", login);
+            }
+        </script>
+
+        <div class="b-header-mobile ">
+            <div id="b-mobile-sticky-menu" class="b-mobile-sticky-menu">
+                <div id="mobile-newsletter-subscription-placeholder"></div>
+                <ul class="b-top-menu b-top-menu-mobile">
+                    <div class="b-top-menu--shop-page-links">
+                        <li class="b-top-menu-item b-top-menu-item--container">
+                            <button id="fti-mobile-menu" class="b-top-menu-item-link b-trigger-mobile-menu"></button>
+
+                            <a href="/" class="b-logo--main">
+                                <svg
+                                        class="b-icon b-logo--eshop-main"
+
+                                        style=""
+                                >
+                                    <use xlink:href="#barbora-logo"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </div>
+                    <li class="b-top-menu-item b-help-btn--container">
+
+                        <button
+                                class="b-top-menu-item-link b-login-register--button b-login-register--key b-login-register--login"
+                                onclick="sendLoginClickEvent()"><svg
+                                class="b-icon"
+
+                                style=""
+                        >
+                            <use xlink:href="#login"></use>
+                        </svg></button>
+                    </li>
+                </ul>
+
+                <div class="b-search-mobile">
+                    <div class="b-search--placeholder"></div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <header class="b-header ">
+            <div id="desktop-newsletter-subscription-placeholder"></div>
+
+            <div class="b-header-top">
+                <div class="container-fluid">
+
+
+
+
+
+                    <script type="text/javascript">
+                        var sendLoginClickEvent = () => {
+                            const login = {
+                                loginType: "email/social",
+                                clicked_login: true
+                            };
+                            window.reportUserActionToGtm("login", login);
+                        }
+
+                        var sendRegisterClickEvent = () => {
+                            const register = {
+                                registrationType: "email/social",
+                                clicked_register: true
+                            };
+                            window.reportUserActionToGtm("register", register);
+                        }
+                    </script>
+
+                    <div class="b-header--links">
+                        <div class="b-header--links--items">
+                            <div class="b-header-language--placeholder"></div>
+                        </div>
+
+                        <div class="tw-flex tw-justify-center tw-items-center tw-gap-10">
+                            <div id="login-register-buttons-placeholder"></div>
+
+
+
+                            <div class="b-help-btn--placeholder"></div>
+                        </div>
+
+                    </div>
+
+                    <div style="display: flex;">
+                        <div class="b-social-login-google--placeholder"></div>
+                        <div class="b-social-register-google--placeholder"></div>
+                        <div class="b-social-login-fb--placeholder"></div>
+                        <div class="b-social-register-fb--placeholder"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="b-header-bottom">
+                <div class="container-fluid">
+                    <div class="b-header-bottom--wrapper">
+                        <div class="b-header-bottom--block">
+                            <a href="/" class="b-logo--main">
+                                <svg
+                                        class="b-icon"
+                                        style='width: 100%; height: 100%; top: -3px;'
+                                        style=""
+                                >
+                                    <use xlink:href="#barbora-logo"></use>
+                                </svg>
+                            </a>
+                            <div class="b-search--placeholder"></div>
+                        </div>
+                        <div class="b-header-bottom--side b-header-hidden">
+                            <div class="b-cart-and-delivery-in-header--placeholder"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="container-fluid">
+
+
+            <div class="b-main-content ">
+
+
+
+
+
+
+                <div id="desktop-menu-placeholder"></div>
+
+
+
+                <ol class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
+                    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+
+
+
+                        <a itemprop="item" href="https://www.barbora.lv/" title="Mājas lapa">
+    <span itemprop="name">
+        Mājas lapa
+    </span>
+                        </a>
+                    </li>
+                    <li class="active" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+
+
+
+                        <a itemprop="item" href="/meklet" title="Meklēt">
+    <span itemprop="name">
+        Meklēt
+    </span>
+                        </a>
+                    </li>
+                </ol>
+
+
+
+
+                <div class="b-sidebar">
+
+                    <div class="b-cart--placeholder"></div>
+
+                </div>
+
+
+                <div class="b-page-specific-content">
+
+
+                    <script>
+                        async function ResendEmail() {
+                            await fetch(`${window.b_urls.home}shared/ResendConfirmationEmail`);
+                        }
+                    </script>
+
+
+
+
+
+
+
+
+                    <script>
+                        window.cshtml = window.cshtml || {}
+                        window.cshtml['category-banner-data'] = `[{&quot;list&quot;:&quot;PromotionListingSource&quot;,&quot;link&quot;:&quot;/prekiu-grupe/fantasia&quot;,&quot;img&quot;:&quot;https://cdn.barbora.lv/banners/63d8b18f-f82d-47fd-a79e-799b9bd71d18.jpeg&quot;,&quot;name&quot;:&quot;fantasia_searchw14&quot;,&quot;externalResourceUrl&quot;:&quot;&quot;,&quot;id&quot;:&quot;37b4e7d6-7e3f-4c93-87f4-e945c7d7a306&quot;,&quot;locationId&quot;:&quot;search_results_page_banner&quot;,&quot;locationName&quot;:&quot;Banner in Search results page&quot;}]`
+                    </script>
+
+                    <div class="b-search--banner-wrap"></div>
+
+                    <div class="b-search-page--navigation" hidden>
+                        <div class="b-search--page-heading-wrap">
+                            <h1>Meklēšanas rezultāti "<strong style="color:#E22E39;">s2M</strong>"</h1>
+                        </div>
+
+                        <div class="b-pagination-wrapper b-pagination-wrapper--desktop-top">
+
+
+
+
+
+                            <ul class="pagination">
+
+                                <li><a href="/meklet?q=s2M">&laquo;</a></li>
+                                <li class=active>
+                                    <a href="/meklet?q=s2M">1</a>
+                                </li>
+                                <li><a href="/meklet?q=s2M">&raquo;</a></li>
+
+                            </ul>
+
+
+
+
+                        </div>
+
+
+
+                        <div class="b-filter-order ">
+
+                            <div class="row">
+
+                                <div class="col-xs-6 col-md-4" style="padding-right:0;">
+                                    <button id="fti-filter-toggle" class="b-filter-order--filter-toggle">Filtrs</button>
+                                </div>
+
+                                <div class="col-xs-6 col-md-3 col-md-push-5">
+                                    <select class="b-orderby form-control">
+                                        <option value="default">Kārtot pēc:</option>
+                                        <option value="name" >Alfabētiskā secībā (A-Z)</option>
+                                        <option value="nameDesc" >Alfabētiskā secība (Z-A)</option>
+                                        <option value="priceAsc" >Cena (pieaugoši)</option>
+                                        <option value="priceDesc" >Cena (dilstošā secībā)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="clearfix b-filter-order--filter"></div>
+
+                        </div>
+
+
+
+                        <div class="b-search--page-heading-wrap--responsive">
+                            <h1>Meklēšanas rezultāti "<strong style="color:#E22E39;">s2M</strong>"</h1>
+                        </div>
+                    </div>
+
+                    <script>
+                        window.b_productList = [{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":4.5900,"retail_price":6.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001146599","title":"Vīns AZZURRO SEMI SWEET 11,5% 0,75L","category_id":"106c9e5d-a6c1-4847-904c-6b5c9d65e34e","category_name_full_path":"Dzērieni/Vīni/Dzirkstošais vīns","category_path_url":"dzerieni/vini/dzirkstosais-vins","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"AZZURRO","brand_id":2823,"shopcode":"R600","price":4.5900,"retail_price":6.9900,"image":"https://cdn.barbora.lv/products/de1d5cd3-e5f5-4299-8037-0addbc18cd51_s.png","big_image":"https://cdn.barbora.lv/products/de1d5cd3-e5f5-4299-8037-0addbc18cd51_m.png","comparative_unit":"l","comparative_unit_price":6.12,"comparative_unit_price_brutto":9.32,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-07-29T00:00:00","Url":"vins-azzurro-semi-sweet-11-5-proc-0-75-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":5.9000,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001074924","title":"Dz.Vīns GRANTINI SEMI SWEET 10% 0,75l","category_id":"106c9e5d-a6c1-4847-904c-6b5c9d65e34e","category_name_full_path":"Dzērieni/Vīni/Dzirkstošais vīns","category_path_url":"dzerieni/vini/dzirkstosais-vins","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"GRANTINI","brand_id":2590,"shopcode":"R600","price":5.9000,"image":"https://cdn.barbora.lv/products/42a59a7d-f269-4193-a720-be3cd4051d80_s.png","big_image":"https://cdn.barbora.lv/products/42a59a7d-f269-4193-a720-be3cd4051d80_m.png","comparative_unit":"l","comparative_unit_price":7.87,"comparative_unit_price_brutto":7.87,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"dz-vins-grantini-semi-sweet-10-proc-0-75-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":8.0300,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001031021","title":"Dzirkst.v.JULES LAROSE SEM.DRY 11% 0,75l","category_id":"106c9e5d-a6c1-4847-904c-6b5c9d65e34e","category_name_full_path":"Dzērieni/Vīni/Dzirkstošais vīns","category_path_url":"dzerieni/vini/dzirkstosais-vins","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"Jules","brand_id":3868,"shopcode":"R600","price":8.0300,"image":"https://cdn.barbora.lv/products/34f4b83b-c6dd-4c7c-ae60-a7f78ef1f9cb_s.png","big_image":"https://cdn.barbora.lv/products/34f4b83b-c6dd-4c7c-ae60-a7f78ef1f9cb_m.png","comparative_unit":"l","comparative_unit_price":10.71,"comparative_unit_price_brutto":10.71,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"dzirkst-v-jules-larose-sem-dry-11-proc-0-75-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":6.3900,"retail_price":9.8900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001107013","title":"Šam.NATURA SIBERICA Frozen Berries 400ml","category_id":"d82f6cac-bc1c-4a25-8970-a8ca17d7b86b","category_name_full_path":"Kosmētika un higiēna/Matu kopšanas līdzekļi/Šampūni ","category_path_url":"kosmetika-un-higiena/matu-kopsanas-lidzekli/sampuni","root_category_id":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","brand_name":"Natura Siberica","brand_id":1001,"shopcode":"R600","price":6.3900,"retail_price":9.8900,"image":"https://cdn.barbora.lv/products/aaf34f39-9e8a-4e72-8916-b3b44af73deb_s.png","big_image":"https://cdn.barbora.lv/products/aaf34f39-9e8a-4e72-8916-b3b44af73deb_m.png","comparative_unit":"l","comparative_unit_price":15.98,"comparative_unit_price_brutto":24.73,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-24T00:00:00","Url":"sam-natura-siberica-frozen-berries-400-ml","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":10.6500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000014586","title":"Dz.vīns FREIXENET Semi Seco 11,5% 750ml","category_id":"106c9e5d-a6c1-4847-904c-6b5c9d65e34e","category_name_full_path":"Dzērieni/Vīni/Dzirkstošais vīns","category_path_url":"dzerieni/vini/dzirkstosais-vins","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"FREIXENET","brand_id":2751,"shopcode":"R600","price":10.6500,"image":"https://cdn.barbora.lv/products/066ff3a8-f00a-4c70-b074-109193157040_s.png","big_image":"https://cdn.barbora.lv/products/066ff3a8-f00a-4c70-b074-109193157040_m.png","comparative_unit":"l","comparative_unit_price":14.20,"comparative_unit_price_brutto":14.20,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"dz-vins-freixenet-semi-seco-11-5-proc-750-ml","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.9900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000014167","title":"Piedeva makaroniem spagetti SM 22g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":0.9900,"image":"https://cdn.barbora.lv/products/ea0b87e7-a84b-48be-a44f-181143d07ca2_s.png","big_image":"https://cdn.barbora.lv/products/ea0b87e7-a84b-48be-a44f-181143d07ca2_m.png","comparative_unit":"kg","comparative_unit_price":45.00,"comparative_unit_price_brutto":45.00,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"piedeva-makaroniem-spagetti-sm-22-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":3.5500,"retail_price":4.1900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000477106","title":"Dzirnaviņas Čili eksplozija SM 70g","category_id":"3bd3e2e2-2e49-49c1-9a39-6b140b7bcc6d","category_name_full_path":"Bakaleja/Garšvielas/Garšvielas un žāvēti garšaugi","category_path_url":"bakaleja/garsvielas/garsvielas-un-zaveti-garsaugi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":3.5500,"retail_price":4.1900,"image":"https://cdn.barbora.lv/products/5a08c061-688a-4e10-b7e9-d76b65231858_s.png","big_image":"https://cdn.barbora.lv/products/5a08c061-688a-4e10-b7e9-d76b65231858_m.png","comparative_unit":"kg","comparative_unit_price":50.72,"comparative_unit_price_brutto":59.86,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"dzirnavinas-cili-eksplozija-sm-70-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.8500,"retail_price":3.3500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001171710","title":"Garšv.mais. JAPANESE TERIYAKI SM 44g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":2.8500,"retail_price":3.3500,"image":"https://cdn.barbora.lv/products/2e403667-4fd0-42ca-be24-fc372b3581c2_s.png","big_image":"https://cdn.barbora.lv/products/2e403667-4fd0-42ca-be24-fc372b3581c2_m.png","comparative_unit":"kg","comparative_unit_price":64.78,"comparative_unit_price_brutto":76.14,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"garsv-mais-japanese-teriyaki-sm-44-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":30.7600,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001190960","title":"Viskijs LOCH LOMOND ORIGINAL SM 40% 0,7L","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"","brand_id":null,"shopcode":"R600","price":30.7600,"image":"https://cdn.barbora.lv/products/301a9155-298f-49c9-a1d8-654f0af3a693_s.png","big_image":"https://cdn.barbora.lv/products/301a9155-298f-49c9-a1d8-654f0af3a693_m.png","comparative_unit":"l","comparative_unit_price":43.94,"comparative_unit_price_brutto":43.94,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"viskijs-loch-lomond-original-sm-40-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.2500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000014176","title":"Zivju garšviela ar citronu SM 23g","category_id":"0f178daf-87ff-46ea-b24d-79e4e324b7bd","category_name_full_path":"Bakaleja/Garšvielas/Garšvielas zivīm","category_path_url":"bakaleja/garsvielas/garsvielas-zivim","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.2500,"image":"https://cdn.barbora.lv/products/55078b7a-7066-43e0-8fa4-ef3f5fa5f722_s.png","big_image":"https://cdn.barbora.lv/products/55078b7a-7066-43e0-8fa4-ef3f5fa5f722_m.png","comparative_unit":"kg","comparative_unit_price":54.35,"comparative_unit_price_brutto":54.35,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"zivju-garsviela-ar-citronu-sm-23-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.5900,"unit":"gab.","min":1.0,"max":4.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001068184","title":"Indijas garšv.TIKKA MASALA SM 35G","category_id":"afa2556d-3189-4383-8211-1e8d6d93a46b","category_name_full_path":"Bakaleja/Pasaules virtuve/Cita virtuve","category_path_url":"bakaleja/pasaules-virtuve/cita-virtuve","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.5900,"image":"https://cdn.barbora.lv/products/1a943f97-e9cb-4acd-b217-d9757b7c09e1_s.png","big_image":"https://cdn.barbora.lv/products/1a943f97-e9cb-4acd-b217-d9757b7c09e1_m.png","comparative_unit":"kg","comparative_unit_price":45.43,"comparative_unit_price_brutto":45.43,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"indijas-garsv-tikka-masala-sm-35-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.2900,"retail_price":1.6200,"unit":"gab.","min":1.0,"max":4.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001068187","title":"Indijas garšv. GARAM MASALA SM 25G","category_id":"afa2556d-3189-4383-8211-1e8d6d93a46b","category_name_full_path":"Bakaleja/Pasaules virtuve/Cita virtuve","category_path_url":"bakaleja/pasaules-virtuve/cita-virtuve","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.2900,"retail_price":1.6200,"image":"https://cdn.barbora.lv/products/8a23350b-5cf5-41ab-a107-7557ecb34307_s.png","big_image":"https://cdn.barbora.lv/products/8a23350b-5cf5-41ab-a107-7557ecb34307_m.png","comparative_unit":"kg","comparative_unit_price":39.09,"comparative_unit_price_brutto":49.09,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"indijas-garsv-garam-masala-sm-25-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.8500,"retail_price":3.3500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001171706","title":"Garšv.mais.AMERICAN CAJUN SM 34g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":2.8500,"retail_price":3.3500,"image":"https://cdn.barbora.lv/products/d404c4d3-61d8-4364-9951-1f42c451434f_s.png","big_image":"https://cdn.barbora.lv/products/d404c4d3-61d8-4364-9951-1f42c451434f_m.png","comparative_unit":"kg","comparative_unit_price":83.82,"comparative_unit_price_brutto":98.53,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"garsv-mais-american-cajun-sm-34-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.7900,"retail_price":3.3500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001171708","title":"Garšv.mais.ITALIAN BASILICO SM 41g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":2.7900,"retail_price":3.3500,"image":"https://cdn.barbora.lv/products/2e3df5c9-5fe3-4029-9c75-fafdd96589fc_s.png","big_image":"https://cdn.barbora.lv/products/2e3df5c9-5fe3-4029-9c75-fafdd96589fc_m.png","comparative_unit":"kg","comparative_unit_price":68.05,"comparative_unit_price_brutto":81.71,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"garsv-mais-italian-basilico-sm-41-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.7900,"retail_price":3.3500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001171709","title":"Garšv.m.JAPANESE WASABI & SESAME SM 44g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":2.7900,"retail_price":3.3500,"image":"https://cdn.barbora.lv/products/9ae58087-bc3f-4497-b3e3-dc95b963fb57_s.png","big_image":"https://cdn.barbora.lv/products/9ae58087-bc3f-4497-b3e3-dc95b963fb57_m.png","comparative_unit":"kg","comparative_unit_price":63.41,"comparative_unit_price_brutto":76.14,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"garsv-m-japanese-wasabi-sesame-sm-44-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":63.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000802511","title":"Viskijs CAOL ILA SM 12YO kārbā 43% 0,7L","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"CAOL ILA","brand_id":2455,"shopcode":"R600","price":63.9900,"image":"https://cdn.barbora.lv/products/d383a158-bad9-4ffb-b566-df41a2378ce9_s.png","big_image":"https://cdn.barbora.lv/products/d383a158-bad9-4ffb-b566-df41a2378ce9_m.png","comparative_unit":"l","comparative_unit_price":91.41,"comparative_unit_price_brutto":91.41,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"viskijs-caol-ila-sm-12-yo-karba-43-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.7900,"retail_price":0.9300,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000544009","title":"Piedeva gaļai SM garšaugi un ķiploki 20g","category_id":"e5ea5132-7c0c-4372-b053-362bd7dcf4a8","category_name_full_path":"Bakaleja/Garšvielas/Garšvielas gaļai","category_path_url":"bakaleja/garsvielas/garsvielas-galai","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":0.7900,"retail_price":0.9300,"image":"https://cdn.barbora.lv/products/022fed5d-eefe-4d6e-b13e-d2eca9e01d7f_s.png","big_image":"https://cdn.barbora.lv/products/022fed5d-eefe-4d6e-b13e-d2eca9e01d7f_m.png","comparative_unit":"kg","comparative_unit_price":39.50,"comparative_unit_price_brutto":46.50,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"piedeva-galai-sm-garsaugi-un-kiploki-20-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":6.1500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000574513","title":"Apceptu ķiploku un piparu maisīj. SM 80g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":6.1500,"image":"https://cdn.barbora.lv/products/5693f6ff-0665-4464-93b8-a31b30eb9804_s.png","big_image":"https://cdn.barbora.lv/products/5693f6ff-0665-4464-93b8-a31b30eb9804_m.png","comparative_unit":"kg","comparative_unit_price":76.88,"comparative_unit_price_brutto":76.88,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"apceptu-kiploku-un-piparu-maisij-sm-80-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.4800,"unit":"gab.","min":1.0,"max":20.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001037094","title":"Garšvielu mais.SM CHILI CON CARNE 28g","category_id":"e1750585-7663-4fd4-a462-8af91b0929fd","category_name_full_path":"Bakaleja/Pasaules virtuve/Meksikāņu virtuve","category_path_url":"bakaleja/pasaules-virtuve/meksikanu-virtuve","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.4800,"image":"https://cdn.barbora.lv/products/87953838-e89d-4882-b5e6-3610c6194a0f_s.png","big_image":"https://cdn.barbora.lv/products/87953838-e89d-4882-b5e6-3610c6194a0f_m.png","comparative_unit":"kg","comparative_unit_price":52.86,"comparative_unit_price_brutto":52.86,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"garsvielu-mais-sm-chili-con-carne-28-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.1900,"retail_price":1.3500,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001081763","title":"Piedeva gril.gaļai ar citronu SM 35g","category_id":"e5ea5132-7c0c-4372-b053-362bd7dcf4a8","category_name_full_path":"Bakaleja/Garšvielas/Garšvielas gaļai","category_path_url":"bakaleja/garsvielas/garsvielas-galai","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.1900,"retail_price":1.3500,"image":"https://cdn.barbora.lv/products/3bf5be67-159b-430d-b2ce-b451b53c68d7_s.png","big_image":"https://cdn.barbora.lv/products/3bf5be67-159b-430d-b2ce-b451b53c68d7_m.png","comparative_unit":"kg","comparative_unit_price":34.00,"comparative_unit_price_brutto":38.57,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"piedeva-gril-galai-ar-citronu-sm-35-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":3.4900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001171707","title":"Garšv.mais.INDIAN MANGO CURRY SM 41g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":3.4900,"image":"https://cdn.barbora.lv/products/14a61491-55d4-44c3-8e2f-88e4d04daf76_s.png","big_image":"https://cdn.barbora.lv/products/14a61491-55d4-44c3-8e2f-88e4d04daf76_m.png","comparative_unit":"kg","comparative_unit_price":85.12,"comparative_unit_price_brutto":85.12,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"garsv-mais-indian-mango-curry-sm-41-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":28.7600,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001259627","title":"Viskijs AERSTONE LAND CASK SM 10YO 40%0,7","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"Aerstone","brand_id":4040,"shopcode":"R600","price":28.7600,"image":"https://cdn.barbora.lv/products/cbdfc980-91f9-4aed-9c67-f0128e29bc34_s.png","big_image":"https://cdn.barbora.lv/products/cbdfc980-91f9-4aed-9c67-f0128e29bc34_m.png","comparative_unit":"l","comparative_unit_price":41.09,"comparative_unit_price_brutto":41.09,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"viskijs-aerstone-land-c-sm-10-yo-40-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":28.7600,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001271274","title":"Viskijs AERSTONE SEA CASK SM 10YO 40% 0,7","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"Aerstone","brand_id":4040,"shopcode":"R600","price":28.7600,"image":"https://cdn.barbora.lv/products/802932a6-a9c3-40f8-b5db-84e24d1da768_s.png","big_image":"https://cdn.barbora.lv/products/802932a6-a9c3-40f8-b5db-84e24d1da768_m.png","comparative_unit":"l","comparative_unit_price":41.09,"comparative_unit_price_brutto":41.09,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"viskijs-aerstone-sea-c-sm-10-yo-40-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":21.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001276396","title":"Rotaļlieta Soma ar mājdzīvnieku CUTEKINS","category_id":"ec39051e-3ef2-48af-b692-4627619db07e","category_name_full_path":"Zīdaiņu un bērnu preces/Rotaļlietas/Lelles un aksesuāri","category_path_url":"zidainu-un-bernu-preces/rotallietas/lelles-un-aksesuari","root_category_id":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","brand_name":"","brand_id":null,"shopcode":"R600","price":21.9900,"image":"https://cdn.barbora.lv/products/6fbdbafe-d403-4c92-895b-f8dd3cc112a7_s.png","big_image":"https://cdn.barbora.lv/products/6fbdbafe-d403-4c92-895b-f8dd3cc112a7_m.png","comparative_unit":"gab.","comparative_unit_price":21.99,"comparative_unit_price_brutto":21.99,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Uzmanību! Precei ir dažādi dizaini! Pasūtot šo preci tā var būt citā dizainā.","ShowInOffersTo":null,"Url":"rotallieta-soma-ar-majdzivnieku-cutekins","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":46.9900,"retail_price":71.6900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001121345","title":"Viskijs AULTMORE 12YO SM kārbā 46% 0,7l","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"AULTMORE","brand_id":2572,"shopcode":"R600","price":46.9900,"retail_price":71.6900,"image":"https://cdn.barbora.lv/products/6bd295b7-3e3a-496f-a192-9488a3c48848_s.png","big_image":"https://cdn.barbora.lv/products/6bd295b7-3e3a-496f-a192-9488a3c48848_m.png","comparative_unit":"l","comparative_unit_price":67.13,"comparative_unit_price_brutto":102.41,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-07-29T00:00:00","Url":"viskijs-aultmore-12-yo-sm-karba-46-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":30.9900,"retail_price":39.1900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001251973","title":"Viskijs ARRAN SM BARREL RESERVE 43% 0,7L","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"","brand_id":null,"shopcode":"R600","price":30.9900,"retail_price":39.1900,"image":"https://cdn.barbora.lv/products/7105311d-5048-4673-b927-e71f6fdc7c91_s.png","big_image":"https://cdn.barbora.lv/products/7105311d-5048-4673-b927-e71f6fdc7c91_m.png","comparative_unit":"l","comparative_unit_price":44.27,"comparative_unit_price_brutto":55.99,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-07-29T00:00:00","Url":"viskijs-arran-sm-barrel-reserve-43-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.6900,"retail_price":1.9900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001081775","title":"Garšv.maisījums ar dārzeņiem SM 160g","category_id":"a23e2b17-02a5-4f74-8585-f00fc2eb9bf5","category_name_full_path":"Bakaleja/Garšvielas/Garšvielu maisījumi","category_path_url":"bakaleja/garsvielas/garsvielu-maisijumi","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.6900,"retail_price":1.9900,"image":"https://cdn.barbora.lv/products/295838ce-3d3c-4fbd-a8f0-44fbd6291afb_s.png","big_image":"https://cdn.barbora.lv/products/295838ce-3d3c-4fbd-a8f0-44fbd6291afb_m.png","comparative_unit":"kg","comparative_unit_price":10.56,"comparative_unit_price_brutto":12.44,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"garsv-maisijums-ar-darzeniem-sm-160-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":29.9900,"retail_price":43.2700,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000396365","title":"Viskijs CONNEMARA IRISH SM PT 40% 0.7L","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"","brand_id":null,"shopcode":"R600","price":29.9900,"retail_price":43.2700,"image":"https://cdn.barbora.lv/products/7d7ac8ae-5386-4335-8216-ce7fa91fb75e_s.png","big_image":"https://cdn.barbora.lv/products/7d7ac8ae-5386-4335-8216-ce7fa91fb75e_m.png","comparative_unit":"l","comparative_unit_price":42.84,"comparative_unit_price_brutto":61.81,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-07-29T00:00:00","Url":"viskijs-connemara-irish-sm-pt-40-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":20.9900,"retail_price":26.4600,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001305163","title":"Visk.GLEN TURNER HERRITAGE SM 40% 0,7L","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"","brand_id":null,"shopcode":"R600","price":20.9900,"retail_price":26.4600,"image":"https://cdn.barbora.lv/products/45c7b90c-8e3f-42ed-aa3e-77770be4cb4b_s.png","big_image":"https://cdn.barbora.lv/products/45c7b90c-8e3f-42ed-aa3e-77770be4cb4b_m.png","comparative_unit":"l","comparative_unit_price":29.99,"comparative_unit_price_brutto":37.80,"status":"active","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-07-29T00:00:00","Url":"visk-glen-turner-herritage-sm-40-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.8500,"retail_price":1.9900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001037083","title":"Čipsi tortiļu SM ar sieru/halap.gar.185g","category_id":"e1750585-7663-4fd4-a462-8af91b0929fd","category_name_full_path":"Bakaleja/Pasaules virtuve/Meksikāņu virtuve","category_path_url":"bakaleja/pasaules-virtuve/meksikanu-virtuve","root_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","brand_name":"Santa Maria","brand_id":1252,"shopcode":"R600","price":1.8500,"retail_price":1.9900,"image":"https://cdn.barbora.lv/products/56467b0f-b01d-47ce-a678-fb57a17ff32c_s.png","big_image":"https://cdn.barbora.lv/products/56467b0f-b01d-47ce-a678-fb57a17ff32c_m.png","comparative_unit":"kg","comparative_unit_price":10.00,"comparative_unit_price_brutto":10.76,"status":"suspended","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"cipsi-tortilu-sm-ar-sieru-halap-gar-185-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":8.9900,"retail_price":13.9900,"unit":"gab.","min":1.0,"max":10.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":true},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001354294","title":"Šam.SCHWARZKOPF BC BONACURE Repair 250ml","category_id":"d82f6cac-bc1c-4a25-8970-a8ca17d7b86b","category_name_full_path":"Kosmētika un higiēna/Matu kopšanas līdzekļi/Šampūni ","category_path_url":"kosmetika-un-higiena/matu-kopsanas-lidzekli/sampuni","root_category_id":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","brand_name":"Schwarzkopf","brand_id":1263,"shopcode":"R600","price":8.9900,"retail_price":13.9900,"image":"https://cdn.barbora.lv/products/254278a3-8754-4c45-ac68-38ecf1dbd02e_s.png","big_image":"https://cdn.barbora.lv/products/254278a3-8754-4c45-ac68-38ecf1dbd02e_m.png","comparative_unit":"l","comparative_unit_price":35.96,"comparative_unit_price_brutto":55.96,"status":"suspended","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-24T00:00:00","Url":"samp-schwarzkopf-bc-bonacure-rep-250-ml","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":8.9000,"unit":"kg","min":1.5,"max":3.0,"step":1.5,"defaultValue":1.5}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001150178","title":"Sams bez galvas ķidāts atdzesēts kg","category_id":"a3513a0e-cd74-4602-a04a-bfa94675974f","category_name_full_path":"Gaļa, zivs un gatavā kulinārija/Svaigās zivis un jūras veltes/Baltā zivs","category_path_url":"gala-zivs-un-gatava-kulinarija/svaigas-zivis-un-juras-veltes/balta-zivs","root_category_id":"1271e464-f471-4dc6-b286-7ea771a218a8","brand_name":"","brand_id":null,"shopcode":"R600","price":8.9000,"image":"https://cdn.barbora.lv/products/178eeda7-235d-4d31-9662-74e9379b0a9a_s.png","big_image":"https://cdn.barbora.lv/products/178eeda7-235d-4d31-9662-74e9379b0a9a_m.png","comparative_unit":"kg","comparative_unit_price":8.90,"comparative_unit_price_brutto":8.90,"status":"suspended","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"sams-bez-galvas-kidats-atdzesets-kg","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":45.9900,"retail_price":57.4500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":true,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":2,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001121346","title":"Viskijs ABERFELDY 12YO SM kārbā 40% 0,7l","category_id":"36e01cd1-572c-4d4b-b652-ed3514867795","category_name_full_path":"Dzērieni/Stiprie alkoholiskie dzērieni /Viskijs","category_path_url":"dzerieni/stiprie-alkoholiskie-dzerieni-/viskijs","root_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","brand_name":"Aberfeldy","brand_id":2573,"shopcode":"R600","price":45.9900,"retail_price":57.4500,"image":"https://cdn.barbora.lv/products/74618fa5-dc86-405e-9b10-22b7bdaf73b6_s.png","big_image":"https://cdn.barbora.lv/products/74618fa5-dc86-405e-9b10-22b7bdaf73b6_m.png","comparative_unit":"l","comparative_unit_price":65.70,"comparative_unit_price_brutto":82.07,"status":"suspended","age_limitation":18,"GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-08T00:00:00","Url":"viskijs-aberfeldy-12-yo-sm-karba-40-proc-0-7-l","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false}];
+                    </script>
+                    <div id="search-results-placeholder"></div>
+                    <div class="b-search-page--navigation b-pagination-wrapper" hidden>
+
+
+
+
+
+                        <ul class="pagination">
+
+                            <li><a href="/meklet?q=s2M">&laquo;</a></li>
+                            <li class=active>
+                                <a href="/meklet?q=s2M">1</a>
+                            </li>
+                            <li><a href="/meklet?q=s2M">&raquo;</a></li>
+
+                        </ul>
+
+
+
+
+                    </div>
+
+                    <div class="content-block white-bg" style="visibility: hidden">
+                        <div class="b-search--suggestions--products-wrap">
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class='tw-pt-8' id="b-footer--placeholder"></div>
+    </div>
+</div>
+
+<div class="mobile-side-menu-placeholder"></div>
+
+<div id="modal-placeholder"></div>
+<div id="sub-modal-placeholder"></div>
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    //Check if user uses IE browser
+    var isIE = /MSIE|Trident/.test(window.navigator.userAgent);
+    if (isIE) {
+        document.querySelector(".b-ie-warning").style.display = "block";
+    }
+</script>
+
+
+
+
+<script type="text/javascript" onerror="showNetworkErrorAlert()">
+    function initSentry() {
+    var isDebug = "True".toLowerCase() === "true";
+
+    Sentry.init({
+    dsn: "https://65b4c1d2d753450c80d1112dad7f5218@sentry.barbora.lt/52",
+    release: "1.9.1",
+    environment: "PRD",
+    logger: "EShop.Client-JavaScript",
+    ignoreUrls: [],
+    captureUnhandledRejections: false, //ignore UnhandledRejection errors
+    debug: isDebug
+    });
+
+    var userId = "";
+    if (userId.length > 0) {
+    Sentry.configureScope(function (scope) {
+    scope.setUser({ "id": userId });
+    });
+    }
+
+    //Sentry.captureException(new Error("Test error to catch"));
+    }
+</script>
+<script src="https://browser.sentry-cdn.com/7.16.0/bundle.min.js" integrity="sha384-70hBom53vQV6XVoqnEzSlfP8AYzEm6CSuti85YyRLtmm/jbx0GryCQ1z5StcQwsz" crossorigin="anonymous" onload="initSentry()" onerror="shownetworkerroralert()"></script>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    window.b_categories = {"categories":[{"id":"4285f7d7-5d92-4eb2-a85c-4772fed50091","title":"Piena produkti un olas","product_count":837,"children_count":10,"banner":"https://cdn.barbora.lv/banners/748b8f24-e7b8-47a0-80a1-bc225b4bc124.jpeg","bannerUrl":"piena-kat14","externalResourceUrl":"","BannerModel":{"id":"11233cd0-295a-4012-a10b-3b2c0cdcae35","imgId":"dfd2348e-9d83-48a6-ba27-fea1fa72a888","banner_category_id":"4285f7d7-5d92-4eb2-a85c-4772fed50091","no_action":false,"name":"Piena kat14","title":"Piena kat14","img":"https://cdn.barbora.lv/banners/748b8f24-e7b8-47a0-80a1-bc225b4bc124.jpeg","product_url":"","url":"piena-kat14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"piena-kat14","sequenceNo":1},"category_code":"4285f7d7-5d92-4eb2-a85c-4772fed50091","rootCategory":"4285f7d7-5d92-4eb2-a85c-4772fed50091","products":[],"url":"piena-produkti-un-olas","url_parent":"","url_root":"","icon_name":"cheese2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"2456a910-eacb-4537-b214-17ed21682888","title":"Augļi un dārzeņi","product_count":298,"children_count":3,"banner":"https://cdn.barbora.lv/banners/aca35365-86c1-47cc-b8f8-7a176dbf8000.jpeg","bannerUrl":"augli-darzeni14","externalResourceUrl":"","BannerModel":{"id":"a24b89de-d8a5-48fb-bc0f-a3652a010dfc","imgId":"a8a66d94-8362-4018-a45c-25d45b517d85","banner_category_id":"2456a910-eacb-4537-b214-17ed21682888","no_action":false,"name":"Augļi/dārzeņi w14","title":"Augļi/dārzeņi w14","img":"https://cdn.barbora.lv/banners/aca35365-86c1-47cc-b8f8-7a176dbf8000.jpeg","product_url":"","url":"augli-darzeni14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"augli-darzeni14","sequenceNo":1},"category_code":"1. Daržovės, vaisiai","rootCategory":"2456a910-eacb-4537-b214-17ed21682888","products":[],"url":"augli-un-darzeni","url_parent":"","url_root":"","icon_name":"tomato","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"770818ff-4c23-42f6-a00a-e7f58add4a10","title":"Maize un konditorejas izstrādājumi","product_count":480,"children_count":4,"BannerModel":null,"category_code":"770818ff-4c23-42f6-a00a-e7f58add4a10","rootCategory":"770818ff-4c23-42f6-a00a-e7f58add4a10","products":[],"url":"maize-un-konditorejas-izstradajumi","url_parent":"","url_root":"","icon_name":"bread2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"1271e464-f471-4dc6-b286-7ea771a218a8","title":"Gaļa, zivs un gatavā kulinārija","product_count":1175,"children_count":7,"banner":"https://cdn.barbora.lv/banners/790f926e-ac9f-4b10-a331-907485610573.jpeg","bannerUrl":"adazigalas","externalResourceUrl":"","BannerModel":{"id":"c6cf85ce-7c66-431f-8fc5-f51d3fcbeb07","imgId":"2f550d78-f093-4eb4-8fed-27f7a4477e66","banner_category_id":"1271e464-f471-4dc6-b286-7ea771a218a8","no_action":false,"name":"galas_adazi_kateg","title":"adazi","img":"https://cdn.barbora.lv/banners/790f926e-ac9f-4b10-a331-907485610573.jpeg","product_url":"","url":"adazigalas","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"adazigalas","sequenceNo":1},"category_code":"1271e464-f471-4dc6-b286-7ea771a218a8","rootCategory":"1271e464-f471-4dc6-b286-7ea771a218a8","products":[],"url":"gala-zivs-un-gatava-kulinarija","url_parent":"","url_root":"","icon_name":"steakMeat2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"acb55842-a24c-44d1-b948-082e2cdb596b","title":"Bakaleja","product_count":3997,"children_count":19,"banner":"https://cdn.barbora.lv/banners/571f05f6-8708-4847-be43-19585f6e1db0.jpeg","bannerUrl":"bakaleja14","externalResourceUrl":"","BannerModel":{"id":"35dfc40e-8280-4629-bd72-bf2118210d50","imgId":"dfafee90-0c03-43e1-9f88-615fc717cbf0","banner_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","no_action":false,"name":"Bakalejas kat14","title":"Bakalejas kat14","img":"https://cdn.barbora.lv/banners/571f05f6-8708-4847-be43-19585f6e1db0.jpeg","product_url":"","url":"bakaleja14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"bakaleja14","sequenceNo":1},"category_code":"acb55842-a24c-44d1-b948-082e2cdb596b","rootCategory":"acb55842-a24c-44d1-b948-082e2cdb596b","products":[],"url":"bakaleja","url_parent":"","url_root":"","icon_name":"bowlAndChopstick","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","title":"Saldētā pārtika","product_count":467,"children_count":4,"banner":"https://cdn.barbora.lv/banners/94bae81e-1e72-48e4-a620-cc07c2a96fb7.jpeg","bannerUrl":"saldeta-partika14","externalResourceUrl":"","BannerModel":{"id":"c8734d7d-7b22-470b-81fd-fb5bcd26b19c","imgId":"a75153f1-98ec-4bc8-b4e1-c0a0404eb7d4","banner_category_id":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","no_action":false,"name":"Saldēta pārtika14","title":"Saldēta pārtika14","img":"https://cdn.barbora.lv/banners/94bae81e-1e72-48e4-a620-cc07c2a96fb7.jpeg","product_url":"","url":"saldeta-partika14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"saldeta-partika14","sequenceNo":1},"category_code":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","rootCategory":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","products":[],"url":"saldeta-partika","url_parent":"","url_root":"","icon_name":"iceCream2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","title":"Dzērieni","product_count":2015,"children_count":8,"banner":"https://cdn.barbora.lv/banners/e8d57dc0-58aa-4c88-af53-deb2f55cc707.jpeg","bannerUrl":"dzerienu-kat14","externalResourceUrl":"","BannerModel":{"id":"5e2f3880-e999-45a7-adaf-9b95401f426a","imgId":"8782bec7-9456-4643-aac9-854051902264","banner_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","no_action":false,"name":"Dzērienu kat14","title":"Dzērienu kat14","img":"https://cdn.barbora.lv/banners/e8d57dc0-58aa-4c88-af53-deb2f55cc707.jpeg","product_url":"","url":"dzerienu-kat14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"dzerienu-kat14","sequenceNo":1},"category_code":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","rootCategory":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","products":[],"url":"dzerieni","url_parent":"","url_root":"","icon_name":"plasticBottle","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","title":"Zīdaiņu un bērnu preces","product_count":787,"children_count":9,"banner":"https://cdn.barbora.lv/banners/06549d67-f59e-4a73-8108-156b82f210ce.jpeg","bannerUrl":"bambo1","externalResourceUrl":"","BannerModel":{"id":"39a44b16-5d0f-4fc0-bcbb-df8f1e75fb4e","imgId":"104a31ca-11b4-41af-b936-1c647b05a6f0","banner_category_id":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","no_action":false,"name":"bambo_category","title":"bambo","img":"https://cdn.barbora.lv/banners/06549d67-f59e-4a73-8108-156b82f210ce.jpeg","product_url":"","url":"bambo1","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"bambo1","sequenceNo":1},"category_code":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","rootCategory":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","products":[],"url":"zidainu-un-bernu-preces","url_parent":"","url_root":"","icon_name":"babyHead","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","title":"Kosmētika un higiēna","product_count":2472,"children_count":10,"BannerModel":null,"category_code":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","rootCategory":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","products":[],"url":"kosmetika-un-higiena","url_parent":"","url_root":"","icon_name":"toiletPaper","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"a70ae192-1bd4-435f-a809-b54f530b4415","title":"Viss tīrīšanai un mājdzīvniekiem","product_count":964,"children_count":7,"banner":"https://cdn.barbora.lv/banners/579a4ff5-1306-48ac-be94-24341c4e826c.jpeg","bannerUrl":"tirisanai-w14","externalResourceUrl":"","BannerModel":{"id":"7be223fa-005b-4911-aae6-cee9b3c1b694","imgId":"fa0ceb2d-306c-4ac3-8270-93497b7eafca","banner_category_id":"a70ae192-1bd4-435f-a809-b54f530b4415","no_action":false,"name":"Tīrīšanas kat14","title":"Tīrīšanas kat14","img":"https://cdn.barbora.lv/banners/579a4ff5-1306-48ac-be94-24341c4e826c.jpeg","product_url":"","url":"tirisanai-w14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"tirisanai-w14","sequenceNo":1},"category_code":"a70ae192-1bd4-435f-a809-b54f530b4415","rootCategory":"a70ae192-1bd4-435f-a809-b54f530b4415","products":[],"url":"viss-tirisanai-un-majdzivniekiem","url_parent":"","url_root":"","icon_name":"sprayBottle","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","title":"Mājai un atpūtai","product_count":1065,"children_count":10,"banner":"https://cdn.barbora.lv/banners/918ab021-7ce9-4d1f-b939-1930a31b520e.jpeg","bannerUrl":"majai14","externalResourceUrl":"","BannerModel":{"id":"cedc81ca-95a8-4e47-bf90-c5be42479d68","imgId":"e05865db-d655-4d08-9e70-98ca6cbf0f4d","banner_category_id":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","no_action":false,"name":"Mājai w14","title":"Mājai w14","img":"https://cdn.barbora.lv/banners/918ab021-7ce9-4d1f-b939-1930a31b520e.jpeg","product_url":"","url":"majai14","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"majai14","sequenceNo":1},"category_code":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","rootCategory":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","products":[],"url":"majai-un-atputai","url_parent":"","url_root":"","icon_name":null,"inventory_group_tag":null,"RootCategoryProducts":null}]};
+    window.b_cart = null;
+</script>
+
+
+
+
+<script type="text/javascript">
+    window.b_filters = [{"id":"discountType","title":"Atlaide","type":null,"values":[{"id":"1","value":"Ar atlaidi"},{"id":"2","value":"Bez atlaides"},{"id":"3","value":"nav PALDIES akcijas"}]},{"id":"country","title":"Izcelsmes valsts","type":null,"values":[{"id":"BE","value":"Beļģija"},{"id":"FR","value":"Francija"},{"id":"EE","value":"Igaunija"},{"id":"IR","value":"Irāna"},{"id":"CN","value":"Ķīna"},{"id":"GB","value":"Lielbritānija"},{"id":"LT","value":"Lietuva"},{"id":"ES","value":"Spānija"},{"id":"DE","value":"Vācija"},{"id":"SE","value":"Zviedrija"}]},{"id":"brand","title":"Zīmols","type":null,"values":[{"id":"2573","value":"Aberfeldy"},{"id":"4040","value":"Aerstone"},{"id":"2572","value":"AULTMORE"},{"id":"2823","value":"AZZURRO"},{"id":"2455","value":"CAOL ILA"},{"id":"2751","value":"FREIXENET"},{"id":"2590","value":"GRANTINI"},{"id":"3868","value":"Jules"},{"id":"1001","value":"Natura Siberica"},{"id":"1252","value":"Santa Maria"},{"id":"1263","value":"Schwarzkopf"}]}];
+</script>
+
+<script type="text/javascript" src="/build/main.concat.js?v=1.9.1" onerror="showNetworkErrorAlert()"></script>
+
+
+<script type="text/javascript">
+    window.reportUserActionToThirdParty("Search");
+</script>
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    const omnisendLongKeyStr = "5fce32338a48f7337bc171ec-u2OhAEFncA3fBWLLEgJZsSiaubGNkyzl7oOM1UpKVmqb5K6iua";
+    if (omnisendLongKeyStr !== "")
+    {
+        var omnisendShortKeyStr = omnisendLongKeyStr.split('-')[0];
+        window.omnisend = window.omnisend || [];
+        omnisend.push(["accountID", omnisendShortKeyStr]);
+        omnisend.push(["track", "$pageViewed"]);
+        !function () { var e = document.createElement("script"); e.type = "text/javascript", e.async = !0, e.src = "https://omnisrc.com/inshop/launcher-v2.js"; var t = document.getElementsByTagName("script")[0]; t.parentNode.insertBefore(e, t) }();
+    }
+</script>
+
+</body>
+</html>

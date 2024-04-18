@@ -1,14 +1,14 @@
 package com.storemanager.storemanager.tag;
 
+import java.util.List;
+import java.util.UUID;
+
+import org.springframework.stereotype.Component;
+
 import com.storemanager.storemanager.product.ProductRepository;
 import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.tag.model.ProductTag;
 import com.storemanager.storemanager.tag.model.ProductTagDto;
-import org.springframework.stereotype.Component;
-
-import java.util.List;
-import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Component
 public class ProductTagService {
@@ -61,12 +61,6 @@ public class ProductTagService {
                 .filter(p -> !productRepository.existsById(p.getId()))
                 .forEach(productRepository::save);
     }
-
-    /*public void updateTag(ProductTagDto dto) {
-        ProductTag tag = productTagRepository.getById(dto.getId());
-        tag.setTags(getTags(dto));
-        tag.setProducts(dto.getProducts());
-    }*/
 
     public void removeTag(String id) {
         productTagRepository.deleteById(id);

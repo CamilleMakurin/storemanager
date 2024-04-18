@@ -1,0 +1,1246 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <script data-cookieconsent="ignore">
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag("consent", "default", {
+            ad_personalization: "denied",
+            ad_storage: "denied",
+            ad_user_data: "denied",
+            analytics_storage: "denied",
+            functionality_storage: "denied",
+            personalization_storage: "denied",
+            security_storage: "granted",
+            wait_for_update: 500,
+        });
+        gtag("set", "ads_data_redaction", true);
+        gtag("set", "url_passthrough", true);
+    </script>
+    <script>
+        (() => {
+            window.cshtml = window.cshtml || {}
+            window.cshtml.jsResources = window.cshtml.jsResources || {}
+            window.cshtml.resourceWaits = window.cshtml.resourceWaits || {}
+
+            const jsResources = window.cshtml.jsResources
+            const resourceWaits = window.cshtml.resourceWaits
+
+            window.cshtml.setJsResource = (resourceId, jsResource) => {
+                jsResources[resourceId] = jsResource
+
+                if (resourceWaits[resourceId]) {
+                    resourceWaits[resourceId].forEach(wait => wait.resolve(jsResource))
+                    delete resourceWaits[resourceId]
+                }
+            }
+
+            const makeDeferred = () => {
+                let result = {}
+
+                result.promise = new Promise((resolve, reject) => {
+                    result.resolve = resolve
+                    result.reject = reject
+                })
+
+                return result
+            }
+
+            window.cshtml.getJsResource = (resourceId) => {
+                if (jsResources[resourceId]) {
+                    return Promise.resolve(jsResources[resourceId])
+                } else {
+                    resourceWaits[resourceId] = resourceWaits[resourceId] || []
+                    const deferred = makeDeferred()
+                    resourceWaits[resourceId].push(deferred)
+                    return deferred.promise
+                }
+            }
+        })();
+
+    </script>
+
+    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid='bcfff896-2942-4596-a0b7-dd365683ba5a' type="text/javascript"></script>
+
+
+    <script type="text/javascript"
+            src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
+
+    <script type="text/javascript">
+        AppleID.auth.init({
+            clientId : 'lv.barbora.signin',
+            scope : 'name email',
+            redirectURI : 'https://barbora.lv',
+            state : 'origin:web',
+            usePopup : true
+        });
+    </script>
+
+
+
+
+    <meta charset="utf-8" />
+    <meta name="apple-itunes-app" content="app-id=1339130111">
+    <meta name="description" content="BARBORA pārtikas interneta veikals. Meklēšanas rezultāti &quot;maize&quot;" />
+    <meta name="og:description" content="BARBORA pārtikas interneta veikals. Meklēšanas rezultāti &quot;maize&quot;" />
+    <meta name="og:type" content="website" />
+    <meta name="og:title" content="maize | BARBORA" />
+    <meta name="og:sitename" content="Barbora" />
+
+
+
+    <meta name="facebook-domain-verification" content="-" />
+
+
+
+
+
+
+
+    <link rel="image_src" href="/Assets/Images/logo-square.png" />
+
+    <meta name="og:image" content="/Assets/Images/logo-square.png" />
+
+    <link rel="shortcut icon" href="/Assets/Images/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700&subset=latin,latin-ext" rel="stylesheet" type="text/css">
+
+
+
+    <link rel="stylesheet" type="text/css" href="/Assets/Styles/main.css?v=1.9.1" />
+
+    <title>maize | BARBORA</title>
+
+    <script type="text/javascript">
+        window.currentPage = "allPages";
+    </script>
+
+    <script type="text/javascript">
+        function showNetworkErrorAlert() {
+            alert('Pēdējā darbība neizdevās, lūdzu, mēģiniet vēlreiz vai atjaunojiet lapu.');
+        }
+    </script>
+
+    <script type="text/javascript" onerror="showNetworkErrorAlert()" src="/shared/translationsasscript?languageShortname=LV"></script>
+
+
+
+
+
+
+    <script type="text/javascript">
+        if (!document.location.origin) {
+            document.location.origin = document.location.protocol + "//" + document.location.hostname + (document.location.port ? ':' + document.location.port : '');
+        }
+        // these are needed in order not to have to hardcode urls in JavaScript
+        // and to be able to change route names and not to break links
+
+        window.b_urls = {
+            home: "/",
+            cart: "/grozs",
+            search: "/meklet",
+            searchSuggestions: "/meklet-ieteikumus",
+            product: "/produkti",
+            timeslots: "/piegade",
+            payment: "/apmaksa",
+            userInfoNew: "/jaunie-mani-dati",
+            eShopApiBaseUrl: document.location.origin + "/api/eshop/v1/",
+            popUpCampaignImageUrlTemplate: document.location.origin + "/api/images/GetPopUpCampaignImage?id=",
+            recommendations: "/ieteikumi",
+            recipes: "receptes",
+            cookieConsent: "javascript: CookieConsent.renew()",
+            login: "/ienakt",
+            register: "/registreties",
+            remindPassword: "/atgadinat-paroli",
+            paymentSuccess: "/payment/paymentsuccess",
+            paymentFailure: "/payment/paymentfailure",
+            paymentPartialSuccess: "/payment/paymentpartialsuccess",
+            paymentReturnUrl: "/payment/paymentreturnurl",
+            paymentsServiceBaseUrl: "https://production-elb.barbora.lv/api" + "/v1/payments/adyen",
+            addressesServiceBaseUrl: " https://production-elb.barbora.lt/advanced-addresses/api/v1",
+            expressDeliveryCardsBaseUrl: "#{ExpressDeliveryCardsBaseUrl}",
+            goodPriceShopInShopUrl: "veikali/cenu-cempioni",
+            drugstore: "veikali/NO_TRANSLATION_FOUND_b7f1d14e-88de-4be9-af1e-dd64900382fc",
+            categoriesServiceUrl: "https://production-elb.barbora.lt/api/cache/v1/country/LV",
+            shopInShop: "veikali/",
+            kevinServiceBaseUrl: "https://production-elb.barbora.lv/api" + "/v1/payments/kevin",
+            inventoryGroup: "/prekiu-grupe",
+            specialOffers: "/akcijas",
+            myItems: "/mani-dati/favourites",
+        };
+
+        window.b_data = {
+            clientHostId: "14",
+            versionNumber: "v1.9.1",
+            clientVersion: "1.9.1",
+            companyNameFull: "SIA „Patrika“",
+            companyName: "Barbora",
+            enviromentLocation: "LV",
+            enviroment: "PRD",
+            loyaltyCardInfoLink: "https://www.maxima.lv/paldies/paldies-konts",
+            customerSupportEmail: "info@barbora.lv",
+            customerSupportPhone: "+371 29712886",
+            androidAppDownloadLink: "https://play.google.com/store/apps/details?id=lv.barbora",
+            iOsAppDownloadLink: "https://itunes.apple.com/us/app/appname/id1339130111?ls=1&amp;mt=8",
+            socialLinks: [{"name":"fb-badge","link":"https://www.facebook.com/BarboraLatvia"},{"name":"inst-badge","link":"https://www.instagram.com/barbora.lv"},{"name":"linkedin-badge","link":"https://www.linkedin.com/company/barbora-latvia"},{"name":"yt-badge","link":""}] || [],
+            customerDataRouteName: "jaunie-mani-dati",
+            TranslationsPlaceholderMatchingRegex: "{([0-9])+:(.+?)}",
+            authCookieName: ".BRBAUTH",
+            javaScriptTimeoutMilliseconds: 30000,
+            urlMainDomain: "barbora.lv",
+            mainDonationsCategoryId: "c67f19a2-be77-4e6e-a785-aa2b00994905",
+            donationsUrlFragment: "ziedot preci",
+            deliveryMethodType: {"Address":1,"PickupPoint":3,"DriveIn":4},
+            couponTypes: {"FlatDiscount":1,"FreeDelivery":2,"PercentageDiscount":3,"GiftCoupon":4},
+            enviromentLocations: {"Lithuania":"LT","Latvia":"LV","Estonia":"EE","Poland":"PL"},
+            recipesRecommendationsCategoryId: "9daad16a-8e7f-4b24-9e79-faf8af9055c9",
+            recipesSlugToIgnore: "kategorija",
+            shouldShowRecipes: "True",
+            shouldShowDriveInCameraPartial: false,
+            regionShortId: "LV_MAIN_WEB",
+            isCentralEshopClientUrl: true,
+            showCustomerCouponsModal: "False".toLowerCase() == "true",
+            shouldShowRefactoredCoupons: "False".toLowerCase() == "true",
+            currencySymbol: "€",
+            isInfoPageStandalone: "False".toLowerCase() === "true",
+            selectedLanguageData: {
+                id: "a1113543-fb34-45c8-ad94-7a1d823cef57".toLowerCase(),
+                name: "Latviešu",
+                shortName: "LV",
+                translationFilePath: "/Assets/Translations/lv.json?v=v1.9.1"
+            },
+            availableLanguages: [{"Id":"a1113543-fb34-45c8-ad94-7a1d823cef57","Name":"Latviešu","CultureName":"lv-LV","IsDefault":true,"PositionNumber":1,"ShortName":"LV","AvailableForAdmin":true,"AvailableForWeb":true},{"Id":"1595dc26-9ecc-4c7d-b26e-badffc19c6b5","Name":"English","CultureName":"en","IsDefault":false,"PositionNumber":2,"ShortName":"EN","AvailableForAdmin":true,"AvailableForWeb":true},{"Id":"909b6b59-bf29-497c-80e4-1c844f1849c7","Name":"Русский","CultureName":"ru","IsDefault":false,"PositionNumber":3,"ShortName":"RU","AvailableForAdmin":true,"AvailableForWeb":true}],
+            featureFlagRegistrationConfirmation: "true",
+            emailRegex: "^[a-zA-Z0-9_.+-]+@(?!\\.)(?!.*?\\.\\.)(?!.*\\.$)[a-zA-Z0-9-]+\\.(?!\\.)(?!.*?\\.\\.)(?!.*\\.$)[a-zA-Z0-9-.]+$",
+            phoneNumberRegex: "^(\\+(43|32|357|420|45|372|358|33|49|30|36|353|39|371|370|352|356|31|48|351|421|386|34|46|44|47|41|380))(\\d{7,15})$",
+            isAnalyticSearchEnabled: "True".toLowerCase() === "true",
+            featureFlagAciuCard: "true",
+            featureFlagHideDonationsBlock: "false",
+            featureFlagHideDepositPriceIfZero: "false",
+            featureFlagJitsu: "true",
+            shouldShowEkoMenuItem: "True".toLowerCase() === "true",
+            shouldShowDrugStoreMenuItem: "False".toLowerCase() === "true",
+            isSocialLoginRegistrationEnabled: "True".toLowerCase() === "true",
+            cardPaymentClientKey: "live_KOTARO7SLNAAVDF53C2JB7OFH4VO62QA",
+            isBlueAciuCardSplitEnabled: "True".toLowerCase() === "true",
+            isPopularCategoriesEnabled: "False".toLowerCase() === "true",
+            isShowAlcohol: "true",
+            isNewLoyaltyPromoActive: "true" === "True",
+            jitsuWebKey: "js.31djxulhz1grvselnyy3km.bl10btjyw3bjdxu1qsdyr",
+            jitsuTrackingHostUrl: "https://production-elb.barbora.lt/",
+            areAdyenCardsEnabled: "True".toLowerCase() === "true",
+            liveChatEnabled: "True".toLowerCase() === "true",
+            is1EurOfferMenuItemEnabled: "True".toLowerCase() === "true",
+            isEmailSubscriptionBarEnabled: "True".toLowerCase() === "true",
+            isBarboraNextEnabled: "True".toLowerCase() === "true",
+            availablePaymentSources: "[{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-seb.png&quot;,&quot;id&quot;:&quot;1&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-luminor.png&quot;,&quot;id&quot;:&quot;2&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-citadele.png&quot;,&quot;id&quot;:&quot;3&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-swed.png&quot;,&quot;id&quot;:&quot;4&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-card-on-delivery-LT.png&quot;,&quot;id&quot;:&quot;5&quot;,&quot;translation&quot;:&quot;Common.RegisterANewCard&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-mastercard.png&quot;,&quot;id&quot;:&quot;6&quot;},{&quot;image&quot;:&quot;https://cdn.barbora.lt/payments/gray-visa.png&quot;,&quot;id&quot;:&quot;7&quot;}]",
+            isBannerBlurredWithoutAgeConfirmation: "False".toLowerCase() === "true",
+        };
+
+        window.b_user_info = null;
+
+        window.b_js_routes = [{"RouteName":"customerDataChangePhone","Url":"NO_TRANSLATION_FOUND_c31d2379-124a-4b2b-8b35-6abb9a27a4ce","ControllerName":null,"ActionName":null,"SequenceInRouting":0,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataPagesList","Url":"/","ControllerName":null,"ActionName":null,"SequenceInRouting":40,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAddressList","Url":"/precu-piegades-adrese","ControllerName":null,"ActionName":null,"SequenceInRouting":41,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAddressEdit","Url":"/precu-piegades-adrese/:id","ControllerName":null,"ActionName":null,"SequenceInRouting":42,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAddressAdd","Url":"/precu-piegades-adrese/pievienot-adresi","ControllerName":null,"ActionName":null,"SequenceInRouting":43,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataOrderHistory","Url":"/pirkumu-vesture","ControllerName":null,"ActionName":null,"SequenceInRouting":44,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataAciuCard","Url":"/mana-paldies-karte","ControllerName":null,"ActionName":null,"SequenceInRouting":45,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataUserSettings","Url":"/lietotaja-iestatijumi","ControllerName":null,"ActionName":null,"SequenceInRouting":46,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataChangePassword","Url":"/lietotaja-iestatijumi/mainit-paroli","ControllerName":null,"ActionName":null,"SequenceInRouting":48,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataOrderHistoryDetails","Url":"/pirkumu-vesture/:id","ControllerName":null,"ActionName":null,"SequenceInRouting":49,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataSavedBaskets","Url":"/sagatave","ControllerName":null,"ActionName":null,"SequenceInRouting":50,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataPaymentCards","Url":"/maksajumu-kartes","ControllerName":null,"ActionName":null,"SequenceInRouting":51,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataSavedBasketsItem","Url":"/sagatave/:id","ControllerName":null,"ActionName":null,"SequenceInRouting":52,"Active":true,"IsReactRoute":false},{"RouteName":"customerDataCoupons","Url":"/kuponi","ControllerName":null,"ActionName":null,"SequenceInRouting":58,"Active":true,"IsReactRoute":false}];
+
+        window.b_js_urls = {};
+        window.b_js_routes.forEach(function(route) {
+            window.b_js_urls[route.RouteName] = window.b_urls.userInfoNew + route.Url;
+        });
+
+        window.b_react_routes = [{"RouteName":"recipesRecipe","Url":"/kategorija/:categoryUrlSlug/:recipeUrlSlug","ControllerName":null,"ActionName":null,"SequenceInRouting":67,"Active":true,"IsReactRoute":true},{"RouteName":"recipesCategory","Url":"/kategorija/:categoryUrlSlug","ControllerName":null,"ActionName":null,"SequenceInRouting":68,"Active":true,"IsReactRoute":true},{"RouteName":"recipesSavedRecipe","Url":"/saglabāt-receptes/:recipeUrlSlug","ControllerName":null,"ActionName":null,"SequenceInRouting":69,"Active":true,"IsReactRoute":true},{"RouteName":"recipesSaved","Url":"/saglabatas-receptes","ControllerName":null,"ActionName":null,"SequenceInRouting":70,"Active":true,"IsReactRoute":true},{"RouteName":"recipesSearch","Url":"/meklesanas-rezultati","ControllerName":null,"ActionName":null,"SequenceInRouting":71,"Active":true,"IsReactRoute":true}];
+
+        window.b_primary_routes = [{"RouteName":"OffersByCategoryThirdLevel","Url":"akcijas/{rootCategoryUrl}/{childCategoryUrl}/{grandChildCategoryUrl}","ControllerName":"OffersByCategory","ActionName":"Index","SequenceInRouting":26,"Active":true,"IsReactRoute":false},{"RouteName":"TagedProductsByCategoryThirdLevel","Url":"eko/{rootCategoryUrl}/{childCategoryUrl}/{grandChildCategoryUrl}","ControllerName":"TagedProductsByCategory","ActionName":"Index","SequenceInRouting":30,"Active":true,"IsReactRoute":false},{"RouteName":"Favourites","Url":"manas-preces","ControllerName":"User","ActionName":"Favourites","SequenceInRouting":31,"Active":true,"IsReactRoute":false},{"RouteName":"NewsProductsByCategoryThirdLevel","Url":"jaunumi/{rootCategoryUrl}/{childCategoryUrl}/{grandChildCategoryUrl}","ControllerName":"NewsProductsByCategory","ActionName":"Index","SequenceInRouting":54,"Active":true,"IsReactRoute":false},{"RouteName":"ShopInShop","Url":"veikali/{shopName}/{categoryName}","ControllerName":"ShopInShop","ActionName":"Index","SequenceInRouting":55,"Active":true,"IsReactRoute":false},{"RouteName":"recipes","Url":"receptes/{*url}","ControllerName":"Recipes","ActionName":"Index","SequenceInRouting":65,"Active":true,"IsReactRoute":false}];
+
+        window.b_info_pages = [{"Id":1,"Title":"Pirkt","InfoPages":[{"Id":"c3f88428-2e51-4530-8f0a-0256ba2f3d5d","Title":"Interneta veikala BARBORA lietošanas noteikumi","Url":"interneta-veikala-lietosanas-noteikumi","AltUrl":null,"InfoPageCategoryId":1},{"Id":"ce0009e1-ba4f-4815-b2dc-7287f4b54c0e","Title":"Maksājumi","Url":"maksajums","AltUrl":null,"InfoPageCategoryId":1},{"Id":"e0e7a022-d2e0-4510-9e49-3c7e6ebd71f8","Title":"Kas ir alternatīvas preces?","Url":"alternativas-preces","AltUrl":null,"InfoPageCategoryId":1},{"Id":"e598b66c-1855-4df1-9a0c-21867d067913","Title":"Manas preces","Url":"manas-preces","AltUrl":null,"InfoPageCategoryId":1},{"Id":"d9402471-4679-4d00-b2f8-6c9dbdba98cd","Title":"Kuponu noteikumi","Url":"barbora-kuponu-noteikumi","AltUrl":null,"InfoPageCategoryId":1}]},{"Id":2,"Title":"Piegāde","InfoPages":[{"Id":"62c20a91-563a-432b-84c1-688724669add","Title":"DRIVE IN saņemšanas vietas","Url":"drive-in-30-min-sanemsanas-vietas","AltUrl":null,"InfoPageCategoryId":2},{"Id":"ba0aeed7-4393-4e50-87fe-e5d0f1efa3ab","Title":"Dāvanu kampaņas","Url":"davanu-kampanas","AltUrl":null,"InfoPageCategoryId":2},{"Id":"4bb5875d-fa0f-4da8-b6d7-86ec8ed1857f","Title":" Preču piegāde un atgriešana","Url":"precu-piegade-un-atgriesana","AltUrl":null,"InfoPageCategoryId":2},{"Id":"00390156-97b6-4df9-bd67-e3df2e2f211a","Title":"Apkalpošanas zonas","Url":"piegades-zonas","AltUrl":null,"InfoPageCategoryId":2},{"Id":"601cabad-87c0-4f78-b01d-82f55614f29b","Title":"Svarīga informācija","Url":"svariga-informacija","AltUrl":null,"InfoPageCategoryId":2}]},{"Id":3,"Title":"Vispārīga info","InfoPages":[{"Id":"212bcc89-e77b-4ead-b7ef-7feb526eaf93","Title":"Produktu izkārtojums","Url":"produktu-izkartojums","AltUrl":null,"InfoPageCategoryId":3},{"Id":"e9ba8932-22e9-4e97-91de-060d503cecb6","Title":"Atgriešanas nosacījumi","Url":"precu-atgriesana","AltUrl":null,"InfoPageCategoryId":3},{"Id":"d18764ba-094a-4c9f-95ce-9a800f142f5c","Title":"Preču  iepakošana","Url":"precu-iepakosana","AltUrl":null,"InfoPageCategoryId":3},{"Id":"1e9df8b4-70f3-438c-b2ea-ae8eb01b93cf","Title":"Biežāk uzdotie jautājumi","Url":"jautajumi-un-atbildes","AltUrl":null,"InfoPageCategoryId":3},{"Id":"c9b39b69-136d-449a-8199-b033b4b2f323","Title":"PALDIES kartes noteikumi","Url":"paldies-kartes-un-uznemumu-kartes-noteikumi","AltUrl":null,"InfoPageCategoryId":3},{"Id":"6eb2d217-2b35-43d3-ab0b-9b4d855dd7b6","Title":"Akciju noteikumi","Url":"akciju-noteikumi","AltUrl":null,"InfoPageCategoryId":3}]},{"Id":4,"Title":"BARBORA","InfoPages":[{"Id":"2c09e2de-8e1b-4e6e-88f4-118af5f9a415","Title":"Sociālā atbildība","Url":"sociala-atbildiba","AltUrl":null,"InfoPageCategoryId":4},{"Id":"f3ef0d75-b2f1-4681-98df-506b8d4cd4c2","Title":"Karjera","Url":"karjera","AltUrl":"https://karjera.barbora.lv/","InfoPageCategoryId":4},{"Id":"25d98742-6ae6-4fb4-ad56-8f736d760a41","Title":"Mobilā lietotne","Url":"mobila-aplikacija","AltUrl":null,"InfoPageCategoryId":4},{"Id":"7a0a3486-bca4-40e9-8db2-5bfe8d62952b","Title":"Privātuma politika","Url":"privatuma-politika","AltUrl":null,"InfoPageCategoryId":4}]}] || [];
+        if (window.b_info_pages.length > 0)
+        {
+            window.b_info_pages.map(function(cols) {
+                return cols.InfoPages.map(function(page) {
+                    var urlString = "/info/urltoreplace";
+                    return Object.assign(page, { FullUrl: urlString.replace("urltoreplace", page.Url)})
+                });
+            });
+        }
+    </script>
+
+    <script type="text/javascript">
+        // google analytics
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga("create", "UA-45214439-5", "auto", { allowLinker: true });
+
+        ga("require", "ec");
+
+
+        var customerId = '';
+        if (customerId !== null && customerId !== undefined && customerId !== "") {
+            ga('set', 'userId', customerId);
+        }
+        ga('send', 'pageview');
+    </script>
+
+
+    <script type="text/javascript">
+        //Facebook Pixel init
+        !function (f, b, e, v, n, t, s) {
+            if (f.fbq) return; n = f.fbq = function () {
+                n.callMethod ?
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+            }; if (!f._fbq) f._fbq = n;
+            n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0;
+            t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s)
+        }(window,
+            document, 'script', '//connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', '187804598685425');
+        fbq('track', "PageView");
+    </script>
+
+    <script type="text/javascript">
+
+        function Deferred() {
+            var self = this;
+            this.promise = new Promise(function(resolve, reject) {
+                self.reject = reject
+                self.resolve = resolve
+            })
+        }
+        window.fbLoaded = (new Deferred());
+
+        //Facebook SDK init
+        window.fbAsyncInit = function () {
+            FB.init({
+                appId: '520596929350736',
+                xfbml: true,
+                version: "v8.0",
+            });
+            fbLoaded.resolve()
+        };
+
+        (function (d, s, id) {
+            var js,
+                fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) {
+                return;
+            }
+            js = d.createElement(s);
+            js.id = id;
+            js.src = "https://connect.facebook.net/en_US/sdk.js";
+            fjs.parentNode.insertBefore(js, fjs);
+        })(document, "script", "facebook-jssdk");
+    </script>
+
+    <script type="text/javascript">
+        var userActions = {
+            click: "click",
+            elementClick: "elementClick",
+            detail: "detail",
+            addToCart: "addToCart",
+            removeFromCart: "removeFromCart",
+            checkoutStepRecommendations: "checkout-step-recommendations",
+            checkoutStepViewBasket: "checkout-step-view-basket",
+            checkoutStepShipping: "checkout-step-shipping",
+            checkoutStepPayment: "checkout-step-payment",
+            checkoutStepReceipt: "checkout-step-receipt",
+            purchase: "purchase",
+            completeRegistration: "CompleteRegistration",
+            impression: "impression",
+            internalPromotionClick: "internalPromotionClick",
+            promotionView: "promotionView",
+            promotionClick: "promotionClick",
+            checkoutStep: "checkoutStep",
+            login: "login",
+            register: "register",
+            adyenPayments: "adyenPayments",
+            couponProgramActivation: "couponProgramActivation"
+        };
+
+        var gaEventCategories = {
+            product: "product",
+            cart: "cart",
+            checkout: "checkout",
+            customer: "customer",
+            promotions: "promotions"
+        };
+
+        var reportToFacebook = function (action, data) {
+            if (typeof fbq === 'undefined') {
+                console.info("fbq is undefined");
+                return;
+            }
+            if (data === undefined) {
+                fbq('track', action);
+            }
+            else {
+                fbq('track', action, data);
+            }
+        };
+
+        var getInfoForFacebookFromProductList = function(products) {
+            return {
+                "content_ids": products.map(function(inv) { return inv.id; }),
+                "content_type": "product",
+                "contents": products.map(function(inv) {
+                    var sUnit = inv.units ? inv.units.find(function(obj) { return obj.unit === 'kg' }) : undefined;
+                    if (sUnit === undefined) {
+                        sUnit = inv.unit;
+                    }
+                    return {
+                        "id": inv.id,
+                        "quantity": inv.quantity_unit_independent ? inv.quantity_unit_independent : inv.quantity,
+                        "item_price": sUnit ? sUnit.price : inv.price
+                    }
+                })
+            };
+        }
+
+        var getInfoForFacebookFromProduct = function(product, value, currency) {
+            return {
+                "content_ids": product.id,
+                "content_type": "product",
+                "value": value,
+                "currency": currency
+            }
+        }
+
+        var getInfoForGoogleAnalyticsFromProductInfo = function (product, isImpression) {
+            if (isImpression !== true) {
+                isImpression = false;
+            }
+
+
+
+            var productData = {};
+            var missingFields = [];
+            if (product.id !== null && product.id !== undefined) {
+                productData.id = product.id;
+            } else {
+                missingFields.push("id");
+            }
+
+            if (product.title !== null && product.title !== undefined) {
+                productData.name = product.title;
+            } else {
+                missingFields.push("title");
+            }
+
+            if (product.brand_name !== null && product.brand_name !== undefined) {
+                productData.brand = product.brand_name;
+            }
+
+            if (product.category_name_full_path !== null && product.category_name_full_path !== undefined) {
+                productData.category = product.category_name_full_path;
+            } else {
+                missingFields.push("category_name_full_path");
+            }
+
+            if (
+                (
+                    product.unit !== null &&
+                    product.unit !== undefined &&
+                    product.unit.price !== null &&
+                    product.unit.price !== undefined
+                ) ||
+                (
+                    product.price !== null &&
+                    product.price !== undefined
+                )
+            ) {
+                try {
+                    productData.price = product.unit.price;
+                } catch (e) {
+                    productData.price = product.price;
+                }
+            } else {
+                missingFields.push("price");
+            }
+
+            if (product.product_position_in_list !== null && product.product_position_in_list !== undefined) {
+                productData.position = product.product_position_in_list;
+            }
+
+            if (isImpression === false) {
+                if (product.quantity_unit_independent !== null && product.quantity_unit_independent !== undefined) {
+                    productData.quantity = product.quantity_unit_independent < 1 ? 1 : product.quantity_unit_independent;
+                } else if (product.quantity !== null && product.quantity !== undefined) {
+                    productData.quantity = product.quantity < 1 ? 1 : product.quantity;
+                }
+            }
+
+            if (isImpression === true) {
+                if (product.list !== null && product.list !== undefined) {
+                    productData.list = `${product.list} - ${product.sectionName}`;
+                } else {
+                    missingFields.push("list");
+                }
+            }
+
+            if (missingFields.length > 0) {
+                console.warn("missing fields: " + missingFields.join(", "));
+            }
+            return productData;
+        };
+
+        var gaIntercept = function () {
+            if (typeof ga === 'undefined') {
+                console.info('ga is undefined');
+                return;
+            }
+            var argumentsExcludingFirst = Array.prototype.slice.call(arguments, 1);
+
+            ga.apply(this, argumentsExcludingFirst);
+        };
+
+        var reportUserActionToThirdParty = function (action, data) {
+            var defaultCurrency = "EUR";
+            var dataForFb = null;
+            switch (action) {
+                case userActions.click:
+                    gaIntercept(userActions.click, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                    gaIntercept(userActions.click, "ec:setAction", "click", {
+                        list: data.list
+                    });
+                    gaIntercept(userActions.click, "send", "event", gaEventCategories.product, action);
+                    break;
+
+                case userActions.detail:
+                    //gaIntercept(userActions.detail, "ec:addImpression", getInfoForGoogleAnalyticsFromProductInfo(data, true));
+                    gaIntercept(userActions.detail, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                    gaIntercept(userActions.detail, "ec:setAction", "detail");
+                    gaIntercept(userActions.detail, "send", "event", gaEventCategories.product, action);
+                    dataForFb = getInfoForFacebookFromProduct(data, data.price, defaultCurrency);
+                    reportToFacebook("ViewContent", dataForFb);
+                    break;
+
+                case userActions.addToCart:
+                    gaIntercept(userActions.addToCart, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                    gaIntercept(userActions.addToCart, "ec:setAction", "add", {
+                        list: `${data.list} - ${data.sectionName}`
+                    });
+                    gaIntercept(userActions.addToCart, "send", "event", gaEventCategories.cart, action);
+                    dataForFb = getInfoForFacebookFromProductList([data]);
+                    reportToFacebook("AddToCart", dataForFb);
+                    break;
+
+                case userActions.removeFromCart:
+                    gaIntercept(userActions.removeFromCart, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(data));
+                    gaIntercept(userActions.removeFromCart, "ec:setAction", "remove");
+                    gaIntercept(userActions.removeFromCart, "send", "event", gaEventCategories.cart, action);
+                    break;
+
+                case userActions.checkoutStepRecommendations:
+                    data.forEach(function (product) {
+                        gaIntercept(userActions.checkoutStepRecommendations, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                    });
+                    gaIntercept(userActions.checkoutStepRecommendations, "ec:setAction", "checkout", {
+                        "step": 1
+                    });
+                    gaIntercept(userActions.checkoutStepRecommendations, "send", "event", gaEventCategories.checkout, action);
+                    break;
+
+                case userActions.checkoutStepViewBasket:
+                    data.forEach(function (product) {
+                        gaIntercept(userActions.checkoutStepViewBasket, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                    });
+                    gaIntercept(userActions.checkoutStepViewBasket, "ec:setAction", "checkout", {
+                        "step": 2
+                    });
+                    gaIntercept(userActions.checkoutStepViewBasket, "send", "event", gaEventCategories.checkout, action);
+                    break;
+
+                case userActions.checkoutStepShipping:
+                    data.forEach(function (product) {
+                        gaIntercept(userActions.checkoutStepShipping, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                    });
+                    gaIntercept(userActions.checkoutStepShipping, "ec:setAction", "checkout", {
+                        "step": 3
+                    });
+                    gaIntercept(userActions.checkoutStepShipping, "send", "event", gaEventCategories.checkout, action);
+                    break;
+
+                case userActions.checkoutStepPayment:
+                    data.forEach(function (product) {
+                        gaIntercept(userActions.checkoutStepPayment, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                    });
+                    gaIntercept(userActions.checkoutStepPayment, "ec:setAction", "checkout", {
+                        "step": 4
+                    });
+                    gaIntercept(userActions.checkoutStepPayment, "send", "event", gaEventCategories.checkout, action);
+                    break;
+
+                case userActions.checkoutStepReceipt:
+                    try {
+                        data.inventoryInfo.forEach(function (product) {
+                            gaIntercept(userActions.checkoutStepReceipt, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                        });
+                        gaIntercept(userActions.checkoutStepReceipt, "ec:setAction", "checkout", {
+                            "step": 5,
+                            "option": data.paymentSource
+                        });
+                        gaIntercept(userActions.checkoutStepReceipt, "send", "event", gaEventCategories.checkout, action);
+
+                    } catch (e) {
+                        globalThis.report.error(err, {
+                            data: JSON.stringify(data),
+                        })
+                        console.log(e);
+                    }
+                    break;
+
+                case userActions.purchase:
+                    dataForFb = getInfoForFacebookFromProductList(data.products);
+                    dataForFb["value"] = data.orderPrice;
+                    dataForFb["currency"] = defaultCurrency;
+                    reportToFacebook("Purchase", dataForFb);
+
+                    // report to ga
+
+                    if (data.products !== null && data.products !== undefined && Array.isArray(data.products)) {
+                        data.products.forEach(function (product) {
+                            gaIntercept(userActions.purchase, "ec:addProduct", getInfoForGoogleAnalyticsFromProductInfo(product));
+                        });
+
+                        var purchaseData = {
+                            "id": data.orderId,
+                            "affiliation": data.shopCode,
+                            "revenue": data.orderPrice,
+                            "shipping": data.deliveryPrice,
+                        };
+
+                        if (data.coupon !== undefined && data.coupon !== null) {
+                            purchaseData.coupon = data.coupon;
+                        }
+
+                        gaIntercept(userActions.purchase, "ec:setAction", "purchase", purchaseData);
+
+                        gaIntercept(userActions.purchase, "send", "event", gaEventCategories.checkout, action);
+                    }
+
+                    break;
+
+                case userActions.internalPromotionClick:
+
+                    gaIntercept(userActions.internalPromotionClick, "ec:addPromo", {
+                        "id": data.id,
+                        "name": data.name,
+                        "position": data.position
+                    });
+                    gaIntercept(userActions.internalPromotionClick, "ec:setAction", "promo_click");
+                    gaIntercept(userActions.internalPromotionClick, "send", "event", "Internal Promotions", "click", data.name);
+                    break;
+
+                case userActions.impression:
+                    data.forEach(function (product) {
+                        gaIntercept(userActions.impression, "ec:addImpression", getInfoForGoogleAnalyticsFromProductInfo(product, true));
+                    });
+                    gaIntercept(userActions.impression, "send", "event", gaEventCategories.product, action);
+                    break;
+
+                case userActions.completeRegistration:
+                    gaIntercept(userActions.completeRegistration, "send", "event", gaEventCategories.customer, action);
+                    reportToFacebook(action, data);
+                    break;
+
+                default:
+                    reportToFacebook(action, data);
+            }
+        };
+
+
+        var reportUserActionToGtm = function (action, data, sectionTitle = null) {
+            window.dataLayer = window.dataLayer || [];
+            switch (action) {
+                case userActions.click:
+                    window.dataLayer.push({
+                        event: "click",
+                        elementName: data
+                    });
+                    break;
+                case userActions.elementClick:
+                    window.dataLayer.push({
+                        event: "elementClick",
+                        elementName: data,
+                        sectionName: sectionTitle
+                    });
+                    break;
+
+                case userActions.addToCart:
+                    window.dataLayer.push({
+                        event: "eec.add",
+                        ecommerce: data,
+                    });
+                    break;
+
+                case userActions.promotionView:
+                    try {
+                        window.dataLayer.push({
+                            event: "eec.promotionView",
+                            ecommerce: data,
+                        });
+                    } catch (err) {
+                        const { id, name, creative} = data;
+                        globalThis.report.error(err, {
+                            id,
+                            name,
+                            creative
+                        })
+                    }
+                    break;
+
+                case userActions.promotionClick:
+                    window.dataLayer.push({
+                        event: "eec.promotionClick",
+                        ecommerce: data,
+                    });
+                    break;
+
+                case userActions.checkoutStep:
+                    window.dataLayer.push({
+                        event: "eec.ecommerce",
+                        ecommerce: data,
+                    });
+                    break;
+
+                case userActions.login:
+                    window.dataLayer.push({
+                        event: "eec.login",
+                        login: data,
+                    });
+                    break;
+
+                case userActions.register:
+                    window.dataLayer.push({
+                        event: "register",
+                        register: data
+                    });
+
+                case userActions.adyenPayments:
+                    window.dataLayer.push({
+                        event: "adyenPayments",
+                        adyenPayments: data
+                    });
+                case userActions.couponProgramActivation:
+                    window.dataLayer.push({
+                        event: "couponProgramActivation",
+                        couponProgram: data
+                    });
+
+                default:
+                    break;
+            }
+        };
+    </script>
+
+    <script>
+        var ga4EventTypes = {
+            viewItemList: "view_item_list",
+            viewItem: "view_item",
+            viewPromotion: "view_promotion",
+            selectPromotion: "select_promotion",
+            addToCart: "add_to_cart",
+            removeFromCart: "remove_from_cart",
+            beginCheckout: "begin_checkout",
+            purchase: "purchase",
+            socialRegisterStart: "social_register_start",
+            socialRegisterEnd: "social_register_end",
+            socialLogin: "social_login",
+            viewCategory: "view_category",
+            clickCategory: "click_category"
+        };
+
+        var reportUserActionToGa4 = function(eventType, eCommerceObj) {
+            window.dataLayer = window.dataLayer || []
+
+            window.dataLayer.push({ecommerce: null}); // Clear ecommerce obj as recommended
+
+            dataLayerObj = {
+                event: eventType,
+                ecommerce: eCommerceObj,
+            };
+
+            window.dataLayer.push(dataLayerObj);
+        };
+    </script>
+
+
+
+
+    <script type="text/javascript">
+        (function(w,d,s,l,i) {
+            w[l]=w[l]||[];
+            w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+            var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+            j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+            f.parentNode.insertBefore(j,f);
+        })(window, document, 'script', 'dataLayer', 'GTM-M66WQ2N');
+
+        window.dataLayer = window.dataLayer || [];
+        var customerId = "";
+        if (customerId !== null && customerId !== undefined) {
+            window.dataLayer.push({
+                'userID': customerId
+            })
+        }
+    </script>
+
+
+
+</head>
+
+
+
+<body class="">
+<script type="text/javascript">
+    // load svg icons, cached by browser
+    var ajax = new XMLHttpRequest();
+    ajax.open("GET", "/Assets/Images/svg-compiled/symbol/svg/sprite.symbol.svg" + "?v=1.9.1", true);
+    ajax.setRequestHeader("Cache-Control", "max-age=" + "2592000");
+    ajax.send();
+    ajax.onload = function () {
+        var div = document.createElement("div");
+        div.style.display = "none";
+        div.innerHTML = ajax.responseText;
+        document.body.insertBefore(div, document.body.childNodes[0]);
+    }
+</script>
+
+
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M66WQ2N" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+
+<div class="b-app" style="visibility: hidden;">
+    <div class="b-app-bg tw-bg-next-neutral-100">
+        <div style="display:none;" class="b-alert--warning b-ie-warning">
+            Jūs izmantojat novecojušu tīmekļa pārlūkprogrammu. Varēsiet iepirkties ātrāk un ērtāk, ja lejupielādēsiet jaunāko <a href="https://www.google.com/chrome/browser/desktop/index.html" target="blank">Google Chrome</a> vai <a href="https://www.mozilla.org/lt/firefox/new/" target="_blank">Mozilla Firefox</a> versiju.
+        </div>
+
+
+
+
+        <script type="text/javascript">
+            function sendLoginClickEvent() {
+                var login = {
+                    loginType: "email",
+                    clicked_login: true
+                };
+                window.reportUserActionToGtm("login", login);
+            }
+        </script>
+
+        <div class="b-header-mobile ">
+            <div id="b-mobile-sticky-menu" class="b-mobile-sticky-menu">
+                <div id="mobile-newsletter-subscription-placeholder"></div>
+                <ul class="b-top-menu b-top-menu-mobile">
+                    <div class="b-top-menu--shop-page-links">
+                        <li class="b-top-menu-item b-top-menu-item--container">
+                            <button id="fti-mobile-menu" class="b-top-menu-item-link b-trigger-mobile-menu"></button>
+
+                            <a href="/" class="b-logo--main">
+                                <svg
+                                        class="b-icon b-logo--eshop-main"
+
+                                        style=""
+                                >
+                                    <use xlink:href="#barbora-logo"></use>
+                                </svg>
+                            </a>
+                        </li>
+                    </div>
+                    <li class="b-top-menu-item b-help-btn--container">
+
+                        <button
+                                class="b-top-menu-item-link b-login-register--button b-login-register--key b-login-register--login"
+                                onclick="sendLoginClickEvent()"><svg
+                                class="b-icon"
+
+                                style=""
+                        >
+                            <use xlink:href="#login"></use>
+                        </svg></button>
+                    </li>
+                </ul>
+
+                <div class="b-search-mobile">
+                    <div class="b-search--placeholder"></div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+        <header class="b-header ">
+            <div id="desktop-newsletter-subscription-placeholder"></div>
+
+            <div class="b-header-top">
+                <div class="container-fluid">
+
+
+
+
+
+                    <script type="text/javascript">
+                        var sendLoginClickEvent = () => {
+                            const login = {
+                                loginType: "email/social",
+                                clicked_login: true
+                            };
+                            window.reportUserActionToGtm("login", login);
+                        }
+
+                        var sendRegisterClickEvent = () => {
+                            const register = {
+                                registrationType: "email/social",
+                                clicked_register: true
+                            };
+                            window.reportUserActionToGtm("register", register);
+                        }
+                    </script>
+
+                    <div class="b-header--links">
+                        <div class="b-header--links--items">
+                            <div class="b-header-language--placeholder"></div>
+                        </div>
+
+                        <div class="tw-flex tw-justify-center tw-items-center tw-gap-10">
+                            <div id="login-register-buttons-placeholder"></div>
+
+
+
+                            <div class="b-help-btn--placeholder"></div>
+                        </div>
+
+                    </div>
+
+                    <div style="display: flex;">
+                        <div class="b-social-login-google--placeholder"></div>
+                        <div class="b-social-register-google--placeholder"></div>
+                        <div class="b-social-login-fb--placeholder"></div>
+                        <div class="b-social-register-fb--placeholder"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="b-header-bottom">
+                <div class="container-fluid">
+                    <div class="b-header-bottom--wrapper">
+                        <div class="b-header-bottom--block">
+                            <a href="/" class="b-logo--main">
+                                <svg
+                                        class="b-icon"
+                                        style='width: 100%; height: 100%; top: -3px;'
+                                        style=""
+                                >
+                                    <use xlink:href="#barbora-logo"></use>
+                                </svg>
+                            </a>
+                            <div class="b-search--placeholder"></div>
+                        </div>
+                        <div class="b-header-bottom--side b-header-hidden">
+                            <div class="b-cart-and-delivery-in-header--placeholder"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+
+        <div class="container-fluid">
+
+
+            <div class="b-main-content ">
+
+
+
+
+
+
+                <div id="desktop-menu-placeholder"></div>
+
+
+
+                <ol class="breadcrumb" itemscope itemtype="http://schema.org/BreadcrumbList">
+                    <li itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+
+
+
+                        <a itemprop="item" href="https://www.barbora.lv/" title="Mājas lapa">
+    <span itemprop="name">
+        Mājas lapa
+    </span>
+                        </a>
+                    </li>
+                    <li class="active" itemprop="itemListElement" itemscope itemtype="http://schema.org/ListItem">
+
+
+
+                        <a itemprop="item" href="/meklet" title="Meklēt">
+    <span itemprop="name">
+        Meklēt
+    </span>
+                        </a>
+                    </li>
+                </ol>
+
+
+
+
+                <div class="b-sidebar">
+
+                    <div class="b-cart--placeholder"></div>
+
+                </div>
+
+
+                <div class="b-page-specific-content">
+
+
+                    <script>
+                        async function ResendEmail() {
+                            await fetch(`${window.b_urls.home}shared/ResendConfirmationEmail`);
+                        }
+                    </script>
+
+
+
+
+
+
+
+
+                    <script>
+                        window.cshtml = window.cshtml || {}
+                        window.cshtml['category-banner-data'] = `[{&quot;list&quot;:&quot;PromotionListingSource&quot;,&quot;link&quot;:&quot;/prekiu-grupe/palmolivespark&quot;,&quot;img&quot;:&quot;https://cdn.barbora.lv/banners/91d7fff9-9921-4dba-9626-c985de347c49.jpeg&quot;,&quot;name&quot;:&quot;palmolive_sparkling_search&quot;,&quot;externalResourceUrl&quot;:&quot;&quot;,&quot;id&quot;:&quot;b6d7f01f-75f7-4557-891c-1eb8f3a74e10&quot;,&quot;locationId&quot;:&quot;search_results_page_banner&quot;,&quot;locationName&quot;:&quot;Banner in Search results page&quot;}]`
+                    </script>
+
+                    <div class="b-search--banner-wrap"></div>
+
+                    <div class="b-search-page--navigation" hidden>
+                        <div class="b-search--page-heading-wrap">
+                            <h1>Meklēšanas rezultāti "<strong style="color:#E22E39;">maize</strong>"</h1>
+                        </div>
+
+                        <div class="b-pagination-wrapper b-pagination-wrapper--desktop-top">
+
+
+
+
+
+                            <ul class="pagination">
+
+                                <li><a href="/meklet?q=maize">&laquo;</a></li>
+                                <li class=active>
+                                    <a href="/meklet?q=maize">1</a>
+                                </li>
+                                <li >
+                                    <a href="/meklet?q=maize&amp;page=2">2</a>
+                                </li>
+                                <li >
+                                    <a href="/meklet?q=maize&amp;page=3">3</a>
+                                </li>
+                                <li >
+                                    <a href="/meklet?q=maize&amp;page=4">4</a>
+                                </li>
+                                <li >
+                                    <a href="/meklet?q=maize&amp;page=5">5</a>
+                                </li>
+                                <li><a href="/meklet?q=maize&amp;page=6">...</a></li>
+                                <li><a href="/meklet?q=maize&amp;page=2">&raquo;</a></li>
+
+                            </ul>
+
+
+
+
+                        </div>
+
+
+
+                        <div class="b-filter-order ">
+
+                            <div class="row">
+
+                                <div class="col-xs-6 col-md-4" style="padding-right:0;">
+                                    <button id="fti-filter-toggle" class="b-filter-order--filter-toggle">Filtrs</button>
+                                </div>
+
+                                <div class="col-xs-6 col-md-3 col-md-push-5">
+                                    <select class="b-orderby form-control">
+                                        <option value="default">Kārtot pēc:</option>
+                                        <option value="name" >Alfabētiskā secībā (A-Z)</option>
+                                        <option value="nameDesc" >Alfabētiskā secība (Z-A)</option>
+                                        <option value="priceAsc" >Cena (pieaugoši)</option>
+                                        <option value="priceDesc" >Cena (dilstošā secībā)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="clearfix b-filter-order--filter"></div>
+
+                        </div>
+
+
+
+                        <div class="b-search--page-heading-wrap--responsive">
+                            <h1>Meklēšanas rezultāti "<strong style="color:#E22E39;">maize</strong>"</h1>
+                        </div>
+                    </div>
+
+                    <script>
+                        window.b_productList = [{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.7900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001268879","title":"Formas maize MANA MAIZE 600g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":0.7900,"image":"https://cdn.barbora.lv/products/27e2cc76-7ab1-46a6-8a31-ed5899e8ab00_s.png","big_image":"https://cdn.barbora.lv/products/27e2cc76-7ab1-46a6-8a31-ed5899e8ab00_m.png","comparative_unit":"kg","comparative_unit_price":1.32,"comparative_unit_price_brutto":1.32,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"formas-maize-mana-maize-600-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001270694","title":"Rudzu maize MANA MAIZE 800g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":0.9900,"image":"https://cdn.barbora.lv/products/5f9c97dd-06f1-4eeb-9621-14ac78c670bc_s.png","big_image":"https://cdn.barbora.lv/products/5f9c97dd-06f1-4eeb-9621-14ac78c670bc_m.png","comparative_unit":"kg","comparative_unit_price":1.24,"comparative_unit_price_brutto":1.24,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-maize-mana-maize-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.0500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001324321","title":"Kaukāza maize 250g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.0500,"image":"https://cdn.barbora.lv/products/e5a09253-867e-4d08-8245-fd1ed3f5769d_s.png","big_image":"https://cdn.barbora.lv/products/e5a09253-867e-4d08-8245-fd1ed3f5769d_m.png","comparative_unit":"kg","comparative_unit_price":4.20,"comparative_unit_price_brutto":4.20,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n","ShowInOffersTo":null,"Url":"kaukaza-maize-250-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.4900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001140015","title":"Maize MAIZIŅŠ pilngraudu 240g","category_id":"a2d8af5f-6e8b-4735-a82c-9f830b754ef7","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tostermaize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tostermaize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.4900,"image":"https://cdn.barbora.lv/products/5ffe7509-2d13-4bf2-ab01-ef504552c758_s.png","big_image":"https://cdn.barbora.lv/products/5ffe7509-2d13-4bf2-ab01-ef504552c758_m.png","comparative_unit":"kg","comparative_unit_price":6.21,"comparative_unit_price_brutto":6.21,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-maizins-pilngraudu-240-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.6900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001140018","title":"Maize MAIZIŅŠ dārzeņu 240g","category_id":"a2d8af5f-6e8b-4735-a82c-9f830b754ef7","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tostermaize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tostermaize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.6900,"image":"https://cdn.barbora.lv/products/6640b312-6ee2-442f-a869-5ec5a59efa4d_s.png","big_image":"https://cdn.barbora.lv/products/6640b312-6ee2-442f-a869-5ec5a59efa4d_m.png","comparative_unit":"kg","comparative_unit_price":7.04,"comparative_unit_price_brutto":7.04,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-maizins-darzenu-240-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.4900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001268877","title":"Kliju maize MANA MAIZE 300g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":0.4900,"image":"https://cdn.barbora.lv/products/d953db37-7ed6-48de-a673-47a054e53823_s.png","big_image":"https://cdn.barbora.lv/products/d953db37-7ed6-48de-a673-47a054e53823_m.png","comparative_unit":"kg","comparative_unit_price":1.63,"comparative_unit_price_brutto":1.63,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"kliju-maize-mana-maize-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.3500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001268878","title":"Gaišā sēklu maize MANA MAIZE 500g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":1.3500,"image":"https://cdn.barbora.lv/products/36b6edc8-a80a-4e7c-ab19-35d8b6c36b37_s.png","big_image":"https://cdn.barbora.lv/products/36b6edc8-a80a-4e7c-ab19-35d8b6c36b37_m.png","comparative_unit":"kg","comparative_unit_price":2.70,"comparative_unit_price_brutto":2.70,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"gaisa-seklu-maize-mana-maize-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.4900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001140014","title":"Maize MAIZIŅŠ ar sieru 200g","category_id":"a2d8af5f-6e8b-4735-a82c-9f830b754ef7","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tostermaize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tostermaize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.4900,"image":"https://cdn.barbora.lv/products/0acffb33-7533-4019-b306-0f9381245774_s.png","big_image":"https://cdn.barbora.lv/products/0acffb33-7533-4019-b306-0f9381245774_m.png","comparative_unit":"kg","comparative_unit_price":7.45,"comparative_unit_price_brutto":7.45,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-maizins-ar-sieru-200-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.1900,"retail_price":1.3500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001110944","title":"Rudzu maize ar speķi 350g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.1900,"retail_price":1.3500,"image":"https://cdn.barbora.lv/products/a94e88e9-fd1f-4e3c-858e-615845ea805b_s.png","big_image":"https://cdn.barbora.lv/products/a94e88e9-fd1f-4e3c-858e-615845ea805b_m.png","comparative_unit":"kg","comparative_unit_price":3.40,"comparative_unit_price_brutto":3.86,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00","ShowInOffersTo":"2024-04-15T00:00:00","Url":"rudzu-maize-ar-speki-350-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.4500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001211813","title":"Maize melnā ar sēklām 400g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.4500,"image":"https://cdn.barbora.lv/products/a9ed0306-0022-4bed-8776-34cddbedd19c_s.png","big_image":"https://cdn.barbora.lv/products/a9ed0306-0022-4bed-8776-34cddbedd19c_m.png","comparative_unit":"kg","comparative_unit_price":3.63,"comparative_unit_price_brutto":3.63,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n","ShowInOffersTo":null,"Url":"maize-melna-ar-seklam-400-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.1500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001261478","title":"Maize Ciabatta Rustika tumšā 300g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.1500,"image":"https://cdn.barbora.lv/products/47188e0a-616e-4e71-879d-8e5650156553_s.png","big_image":"https://cdn.barbora.lv/products/47188e0a-616e-4e71-879d-8e5650156553_m.png","comparative_unit":"kg","comparative_unit_price":3.83,"comparative_unit_price_brutto":3.83,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n","ShowInOffersTo":null,"Url":"maize-ciabatta-rustika-tumsa-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.3900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001268876","title":"Baltmaize MANA MAIZE 300g","category_id":"8bffe26e-a1ca-49ab-872f-9773c5ae593c","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":0.3900,"image":"https://cdn.barbora.lv/products/c7b484ea-e089-43a7-8a12-613c812223ed_s.png","big_image":"https://cdn.barbora.lv/products/c7b484ea-e089-43a7-8a12-613c812223ed_m.png","comparative_unit":"kg","comparative_unit_price":1.30,"comparative_unit_price_brutto":1.30,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"baltmaize-mana-maize-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.7900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001270698","title":"Baltmaize MANA MAIZE 500g","category_id":"8bffe26e-a1ca-49ab-872f-9773c5ae593c","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":0.7900,"image":"https://cdn.barbora.lv/products/e465af2e-8f4c-41dc-ad78-9f41d53f8c25_s.png","big_image":"https://cdn.barbora.lv/products/e465af2e-8f4c-41dc-ad78-9f41d53f8c25_m.png","comparative_unit":"kg","comparative_unit_price":1.58,"comparative_unit_price_brutto":1.58,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"baltmaize-mana-maize-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.0500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000165110","title":"Maize Ciabatta tumšā 320g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mantinga","brand_id":899,"shopcode":"R600","price":1.0500,"image":"https://cdn.barbora.lv/products/ebab57f5-5140-4bd2-ba5f-844791b53707_s.png","big_image":"https://cdn.barbora.lv/products/ebab57f5-5140-4bd2-ba5f-844791b53707_m.png","comparative_unit":"kg","comparative_unit_price":3.28,"comparative_unit_price_brutto":3.28,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n\r\n","ShowInOffersTo":null,"Url":"maize-ciabatta-tumsa-320-g","ExternalSuppliers":[{"id":1,"brand_id":899,"shop_code":"R600","external_suppliers_details":[]}],"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.0500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000165351","title":"Maize Ciabatta gaišā 320g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mantinga","brand_id":899,"shopcode":"R600","price":1.0500,"image":"https://cdn.barbora.lv/products/4eb4938f-b019-4a71-9e4b-2672626a90cc_s.png","big_image":"https://cdn.barbora.lv/products/4eb4938f-b019-4a71-9e4b-2672626a90cc_m.png","comparative_unit":"kg","comparative_unit_price":3.28,"comparative_unit_price_brutto":3.28,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n","ShowInOffersTo":null,"Url":"maize-ciabatta-gaisa-320-g","ExternalSuppliers":[{"id":1,"brand_id":899,"shop_code":"R600","external_suppliers_details":[]}],"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.6500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001283115","title":"Rudzu maize Rustika 500g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"","brand_id":null,"shopcode":"R600","price":1.6500,"image":"https://cdn.barbora.lv/products/277a6c34-1d3f-43d9-b7a3-8241ed462475_s.png","big_image":"https://cdn.barbora.lv/products/277a6c34-1d3f-43d9-b7a3-8241ed462475_m.png","comparative_unit":"kg","comparative_unit_price":3.30,"comparative_unit_price_brutto":3.30,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n","ShowInOffersTo":null,"Url":"rudzu-maize-rustika-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.6900,"retail_price":2.5900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":true,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001071567","title":"Rudzu maize ĪSTENĀ 730g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.6900,"retail_price":2.5900,"image":"https://cdn.barbora.lv/products/8a22acc1-1648-4f19-86be-dfb8c9be7f2f_s.png","big_image":"https://cdn.barbora.lv/products/8a22acc1-1648-4f19-86be-dfb8c9be7f2f_m.png","comparative_unit":"kg","comparative_unit_price":2.32,"comparative_unit_price_brutto":3.55,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-07-29T00:00:00","Url":"rudzu-maize-istena-730-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":0.7700,"retail_price":1.2900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001272332","title":"Rudzu maize Kungu pilngraudu 390g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Hanzas Maiznīca","brand_id":105,"shopcode":"R600","price":0.7700,"retail_price":1.2900,"image":"https://cdn.barbora.lv/products/369744c7-7900-48f8-b211-be1517d45839_s.png","big_image":"https://cdn.barbora.lv/products/369744c7-7900-48f8-b211-be1517d45839_m.png","comparative_unit":"kg","comparative_unit_price":1.98,"comparative_unit_price_brutto":3.31,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"rudzu-maize-kungu-pilngraudu-390-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.5900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001323358","title":"Rudzu pilngraudu maize ĪSTENĀ 430g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.5900,"image":"https://cdn.barbora.lv/products/3c757a6b-c381-48e6-ba5b-658126e9846c_s.png","big_image":"https://cdn.barbora.lv/products/3c757a6b-c381-48e6-ba5b-658126e9846c_m.png","comparative_unit":"kg","comparative_unit_price":3.70,"comparative_unit_price_brutto":3.70,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-pilngraudu-maize-istena-430-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.5900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000129420","title":"Rudzu maize Dona 650g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Dona","brand_id":383,"shopcode":"R600","price":1.5900,"image":"https://cdn.barbora.lv/products/93ff7971-9ae8-433c-b137-c3794e658d70_s.png","big_image":"https://cdn.barbora.lv/products/93ff7971-9ae8-433c-b137-c3794e658d70_m.png","comparative_unit":"kg","comparative_unit_price":2.45,"comparative_unit_price_brutto":2.45,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-maize-dona-650-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.9500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000700269","title":"Rudzu maize ZELTENE 800g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Zeltene","brand_id":1863,"shopcode":"R600","price":1.9500,"image":"https://cdn.barbora.lv/products/72006072-4511-46da-84b2-517a16592c75_s.png","big_image":"https://cdn.barbora.lv/products/72006072-4511-46da-84b2-517a16592c75_m.png","comparative_unit":"kg","comparative_unit_price":2.44,"comparative_unit_price_brutto":2.44,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-maize-zeltene-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.1900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000820517","title":"Rudzu maize ZELTENE 390g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Zeltene","brand_id":1863,"shopcode":"R600","price":1.1900,"image":"https://cdn.barbora.lv/products/0042fe8f-9df5-4dc0-988f-051a52369ab2_s.png","big_image":"https://cdn.barbora.lv/products/0042fe8f-9df5-4dc0-988f-051a52369ab2_m.png","comparative_unit":"kg","comparative_unit_price":3.05,"comparative_unit_price_brutto":3.05,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-maize-zeltene-390-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":0.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001270696","title":"Saldskābā maize MANA MAIZE 800g","category_id":"16652be8-d37a-425d-815b-4784d270be10","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Saldskābmaize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/saldskabmaize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mana maize","brand_id":892,"shopcode":"R600","price":0.9900,"image":"https://cdn.barbora.lv/products/f0ef4249-41bd-4528-aa3a-15694ae3e799_s.png","big_image":"https://cdn.barbora.lv/products/f0ef4249-41bd-4528-aa3a-15694ae3e799_m.png","comparative_unit":"kg","comparative_unit_price":1.24,"comparative_unit_price_brutto":1.24,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"saldskaba-maize-mana-maize-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.0500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000961137","title":"Maize Ciabatta ar ķiploku sviestu 160g","category_id":"fefe66d3-b3c9-465b-a3bf-cb04eb49d65a","category_name_full_path":"Maize un konditorejas izstrādājumi/Svaigi cepts/Svaigi cepta maize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/svaigi-cepts/svaigi-cepta-maize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Mantinga","brand_id":899,"shopcode":"R600","price":1.0500,"image":"https://cdn.barbora.lv/products/7c897c39-d722-4495-abc3-217c6d75b752_s.png","big_image":"https://cdn.barbora.lv/products/7c897c39-d722-4495-abc3-217c6d75b752_m.png","comparative_unit":"kg","comparative_unit_price":6.56,"comparative_unit_price_brutto":6.56,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"popUpText":"Produkts pieejams pasūtījumiem ar piegādes laiku no plkst. 12:00 | This product is available for deliveries after 12:00 PM | Продукт доступен только для заказов со временем доставки с 12:00\r\n","ShowInOffersTo":null,"Url":"maize-ciabatta-ar-kiploku-sviestu-160-g","ExternalSuppliers":[{"id":1,"brand_id":899,"shop_code":"R600","external_suppliers_details":[]}],"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.4700,"retail_price":2.4500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001290516","title":"Pilngraudu rudzu maize Kungu HM 800g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Hanzas Maiznīca","brand_id":105,"shopcode":"R600","price":1.4700,"retail_price":2.4500,"image":"https://cdn.barbora.lv/products/b8c96ca4-e86d-49b9-a7d0-140c1a28f970_s.png","big_image":"https://cdn.barbora.lv/products/b8c96ca4-e86d-49b9-a7d0-140c1a28f970_m.png","comparative_unit":"kg","comparative_unit_price":1.84,"comparative_unit_price_brutto":3.06,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"pilngraudu-rudzu-maize-kungu-hm-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001189525","title":"Maize Tumšā ciabatta  izcep pats 300g","category_id":"8bffe26e-a1ca-49ab-872f-9773c5ae593c","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":1.9900,"image":"https://cdn.barbora.lv/products/ffd27520-4e3b-4168-9dfd-4fad1925bf0e_s.png","big_image":"https://cdn.barbora.lv/products/ffd27520-4e3b-4168-9dfd-4fad1925bf0e_m.png","comparative_unit":"kg","comparative_unit_price":6.63,"comparative_unit_price_brutto":6.63,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-tumsa-ciabatta-izcep-pats-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.1900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000658633","title":"Maize kliju sagr. FLORA 250g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Maiznīca Flora","brand_id":885,"shopcode":"R600","price":1.1900,"image":"https://cdn.barbora.lv/products/0d5989bd-d2ed-4d4f-86a5-483180ac2dd0_s.png","big_image":"https://cdn.barbora.lv/products/0d5989bd-d2ed-4d4f-86a5-483180ac2dd0_m.png","comparative_unit":"kg","comparative_unit_price":4.76,"comparative_unit_price_brutto":4.76,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-kliju-sagr-flora-250-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001294146","title":"Maize augļu Rustikas LM 500g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Maiznieks","brand_id":1577,"shopcode":"R600","price":2.9900,"image":"https://cdn.barbora.lv/products/9fe22b18-b888-4e32-8994-cc742c27786e_s.png","big_image":"https://cdn.barbora.lv/products/9fe22b18-b888-4e32-8994-cc742c27786e_m.png","comparative_unit":"kg","comparative_unit_price":5.98,"comparative_unit_price_brutto":5.98,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-auglu-rustikas-lm-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.0900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001340794","title":"Rudzu pilngraudu maize KURŠU 800g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Kuršu","brand_id":771,"shopcode":"R600","price":2.0900,"image":"https://cdn.barbora.lv/products/d991c153-af7d-4aff-a171-e895a982874a_s.png","big_image":"https://cdn.barbora.lv/products/d991c153-af7d-4aff-a171-e895a982874a_m.png","comparative_unit":"kg","comparative_unit_price":2.61,"comparative_unit_price_brutto":2.61,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-pilngraudu-maize-kursu-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.4900,"retail_price":2.1500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000969365","title":"Rudzu maize DRUVA SPĒKAVOTA 800g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Druva","brand_id":398,"shopcode":"R600","price":1.4900,"retail_price":2.1500,"image":"https://cdn.barbora.lv/products/a0ce00d3-ee4b-4927-b7ad-4e1703b58afe_s.png","big_image":"https://cdn.barbora.lv/products/a0ce00d3-ee4b-4927-b7ad-4e1703b58afe_m.png","comparative_unit":"kg","comparative_unit_price":1.86,"comparative_unit_price_brutto":2.69,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"rudzu-maize-druva-spekavota-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":2.0900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001094791","title":"Iesala rudzu maize FAZER 500g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":2.0900,"image":"https://cdn.barbora.lv/products/580503d6-6a79-447f-b206-e3a6a329fe1f_s.png","big_image":"https://cdn.barbora.lv/products/580503d6-6a79-447f-b206-e3a6a329fe1f_m.png","comparative_unit":"kg","comparative_unit_price":4.18,"comparative_unit_price_brutto":4.18,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"iesala-rudzu-maize-fazer-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.5500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001250782","title":"Rudzu kefīra maize Fazer 340g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":1.5500,"image":"https://cdn.barbora.lv/products/93112f2a-39fd-4978-a45f-1a4766ae8871_s.png","big_image":"https://cdn.barbora.lv/products/93112f2a-39fd-4978-a45f-1a4766ae8871_m.png","comparative_unit":"kg","comparative_unit_price":4.56,"comparative_unit_price_brutto":4.56,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-kefira-maize-fazer-340-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.0900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001068066","title":"Maize FAZER FRANČU sagr. 220g","category_id":"8bffe26e-a1ca-49ab-872f-9773c5ae593c","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":1.0900,"image":"https://cdn.barbora.lv/products/cc1782e7-df31-4897-8626-99d32d6e67dd_s.png","big_image":"https://cdn.barbora.lv/products/cc1782e7-df31-4897-8626-99d32d6e67dd_m.png","comparative_unit":"kg","comparative_unit_price":4.95,"comparative_unit_price_brutto":4.95,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-fazer-francu-sagr-220-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.1900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001295056","title":"Rudzu maize DONA Piknika 400g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Dona","brand_id":383,"shopcode":"R600","price":1.1900,"image":"https://cdn.barbora.lv/products/f57bb7b5-7437-4417-8132-0bcd234ebb11_s.png","big_image":"https://cdn.barbora.lv/products/f57bb7b5-7437-4417-8132-0bcd234ebb11_m.png","comparative_unit":"kg","comparative_unit_price":2.98,"comparative_unit_price_brutto":2.98,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-maize-dona-piknika-400-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.3900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000742324","title":"Sēklu maize KURŠU 390g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Kuršu","brand_id":771,"shopcode":"R600","price":1.3900,"image":"https://cdn.barbora.lv/products/dc50df61-34dc-4077-a671-3877a5106472_s.png","big_image":"https://cdn.barbora.lv/products/dc50df61-34dc-4077-a671-3877a5106472_m.png","comparative_unit":"kg","comparative_unit_price":3.56,"comparative_unit_price_brutto":3.56,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"seklu-maize-kursu-390-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000850302","title":"Sēklu maize KURŠU 800g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Kuršu","brand_id":771,"shopcode":"R600","price":1.9900,"image":"https://cdn.barbora.lv/products/ca0415f7-51df-46c6-9982-be0a132bf2d0_s.png","big_image":"https://cdn.barbora.lv/products/ca0415f7-51df-46c6-9982-be0a132bf2d0_m.png","comparative_unit":"kg","comparative_unit_price":2.49,"comparative_unit_price_brutto":2.49,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"seklu-maize-kursu-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.3500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001340795","title":"Rudzu pilngraudu maize KURŠU puse 390g","category_id":"56575db3-87fb-4a9a-8f7d-89d1e5a77ec1","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Kuršu","brand_id":771,"shopcode":"R600","price":1.3500,"image":"https://cdn.barbora.lv/products/da5759c5-f302-4698-92e4-1ea2dd5b5b56_s.png","big_image":"https://cdn.barbora.lv/products/da5759c5-f302-4698-92e4-1ea2dd5b5b56_m.png","comparative_unit":"kg","comparative_unit_price":3.46,"comparative_unit_price_brutto":3.46,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"rudzu-pilngraudu-maize-kursu-puse-390-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":0.8400,"retail_price":1.2900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001197686","title":"Maize LATVIJAS GRAUDU sēklu 300g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Graudu","brand_id":2140,"shopcode":"R600","price":0.8400,"retail_price":1.2900,"image":"https://cdn.barbora.lv/products/ba3d96b9-d159-4b1e-ae8f-759d45c53782_s.png","big_image":"https://cdn.barbora.lv/products/ba3d96b9-d159-4b1e-ae8f-759d45c53782_m.png","comparative_unit":"kg","comparative_unit_price":2.80,"comparative_unit_price_brutto":4.30,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"maize-latvijas-graudu-seklu-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":1.2900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001325813","title":"Maize sēklu LĀČI sagriezta 250g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Lāči","brand_id":815,"shopcode":"R600","price":1.2900,"image":"https://cdn.barbora.lv/products/5a509e17-c428-4465-93c8-fa660ddccac1_s.png","big_image":"https://cdn.barbora.lv/products/5a509e17-c428-4465-93c8-fa660ddccac1_m.png","comparative_unit":"kg","comparative_unit_price":5.16,"comparative_unit_price_brutto":5.16,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-seklu-laci-sagriezta-250-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.2900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000746301","title":"Graudu maize DZĪVĀ saulespuķu 250g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":1.2900,"image":"https://cdn.barbora.lv/products/1701960f-ac5c-4215-a894-a265a1129c7e_s.png","big_image":"https://cdn.barbora.lv/products/1701960f-ac5c-4215-a894-a265a1129c7e_m.png","comparative_unit":"kg","comparative_unit_price":5.16,"comparative_unit_price_brutto":5.16,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"graudu-maize-dziva-saulespuku-250-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.1900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000746303","title":"Graudu maize DZĪVĀ šķiedrvielu 250g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":1.1900,"image":"https://cdn.barbora.lv/products/84b01c45-9882-4e5b-b257-8668146c04cc_s.png","big_image":"https://cdn.barbora.lv/products/84b01c45-9882-4e5b-b257-8668146c04cc_m.png","comparative_unit":"kg","comparative_unit_price":4.76,"comparative_unit_price_brutto":4.76,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"graudu-maize-dziva-skiedrvielu-250-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.1400,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000969362","title":"Kliju maize DRUVA SPĒKAVOTA 250g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Druva","brand_id":398,"shopcode":"R600","price":1.1400,"image":"https://cdn.barbora.lv/products/25149537-b7c1-482f-8aad-f0f349a85531_s.png","big_image":"https://cdn.barbora.lv/products/25149537-b7c1-482f-8aad-f0f349a85531_m.png","comparative_unit":"kg","comparative_unit_price":4.56,"comparative_unit_price_brutto":4.56,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"kliju-maize-druva-spekavota-250-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.2500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001052140","title":"Sēklu formas maize KURŠU 600g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Kuršu","brand_id":771,"shopcode":"R600","price":2.2500,"image":"https://cdn.barbora.lv/products/b59401f0-e6d8-45fe-a973-b67755692938_s.png","big_image":"https://cdn.barbora.lv/products/b59401f0-e6d8-45fe-a973-b67755692938_m.png","comparative_unit":"kg","comparative_unit_price":3.75,"comparative_unit_price_brutto":3.75,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"seklu-formas-maize-kursu-600-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001057054","title":"Tumšā kviešu maize FAZER 450g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":1.9900,"image":"https://cdn.barbora.lv/products/fa4c66de-ebd4-4af8-909d-13e70c44fbbb_s.png","big_image":"https://cdn.barbora.lv/products/fa4c66de-ebd4-4af8-909d-13e70c44fbbb_m.png","comparative_unit":"kg","comparative_unit_price":4.42,"comparative_unit_price_brutto":4.42,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"tumsa-kviesu-maize-fazer-450-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":2.0900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001111741","title":"Maize ZELTENE ar sēklām 800g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Zeltene","brand_id":1863,"shopcode":"R600","price":2.0900,"image":"https://cdn.barbora.lv/products/90d451cc-58ad-4286-8c77-8505fdd8e324_s.png","big_image":"https://cdn.barbora.lv/products/90d451cc-58ad-4286-8c77-8505fdd8e324_m.png","comparative_unit":"kg","comparative_unit_price":2.61,"comparative_unit_price_brutto":2.61,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-zeltene-ar-seklam-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.4200,"retail_price":2.1900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001197454","title":"Maize LATVIJAS GRAUDU rudzu 800g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Graudu","brand_id":2140,"shopcode":"R600","price":1.4200,"retail_price":2.1900,"image":"https://cdn.barbora.lv/products/804b3b6c-b1ff-46b1-8bdc-26bdbb77637a_s.png","big_image":"https://cdn.barbora.lv/products/804b3b6c-b1ff-46b1-8bdc-26bdbb77637a_m.png","comparative_unit":"kg","comparative_unit_price":1.78,"comparative_unit_price_brutto":2.74,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"maize-latvijas-graudu-rudzu-800-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":0.8400,"retail_price":1.2900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001197455","title":"Maize LATVIJAS GRAUDU rudzu 390g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Graudu","brand_id":2140,"shopcode":"R600","price":0.8400,"retail_price":1.2900,"image":"https://cdn.barbora.lv/products/f999ca37-8819-4130-a66a-157ad32a6aea_s.png","big_image":"https://cdn.barbora.lv/products/f999ca37-8819-4130-a66a-157ad32a6aea_m.png","comparative_unit":"kg","comparative_unit_price":2.16,"comparative_unit_price_brutto":3.31,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"maize-latvijas-graudu-rudzu-390-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.2000,"retail_price":1.8500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001197457","title":"Maize LATVIJAS GRAUDU sēklu 500g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Graudu","brand_id":2140,"shopcode":"R600","price":1.2000,"retail_price":1.8500,"image":"https://cdn.barbora.lv/products/017daf57-a6af-4ff8-bfcc-8c9eb318426c_s.png","big_image":"https://cdn.barbora.lv/products/017daf57-a6af-4ff8-bfcc-8c9eb318426c_m.png","comparative_unit":"kg","comparative_unit_price":2.40,"comparative_unit_price_brutto":3.70,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"maize-latvijas-graudu-seklu-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":false,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":true,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":0.8400,"retail_price":1.2900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"extra":{"is_sellout":true,"discount":0.0,"buy_x_quantity_for_y_price_promo":null,"buy_x_or_more_promo":null,"maxi_pack_price_promo":null,"is_with_card":false,"extra_loyalty_points":null,"is_new":false,"is_top":false,"is_time":null,"is_today":false,"is_gift_available":false,"is_not_available_for_cnc":false,"is_not_available_for_pup":false},"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000001197458","title":"Maize LATVIJAS GRAUDU šķiedrvielu 300g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Latvijas Graudu","brand_id":2140,"shopcode":"R600","price":0.8400,"retail_price":1.2900,"image":"https://cdn.barbora.lv/products/59940672-8e0c-4ced-85bd-9c66318be541_s.png","big_image":"https://cdn.barbora.lv/products/59940672-8e0c-4ced-85bd-9c66318be541_m.png","comparative_unit":"kg","comparative_unit_price":2.80,"comparative_unit_price_brutto":4.30,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":"2024-04-15T00:00:00","Url":"maize-latvijas-graudu-skiedrvielu-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.9900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000711484","title":"Tumšā augļu maize LĀČI 300g","category_id":"cc2f95e6-dd2c-4228-ba25-836e4e526c05","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tumšā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tumsa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Lāči","brand_id":815,"shopcode":"R600","price":1.9900,"image":"https://cdn.barbora.lv/products/645b9acd-6daa-4b71-8529-e4964c18a3ca_s.png","big_image":"https://cdn.barbora.lv/products/645b9acd-6daa-4b71-8529-e4964c18a3ca_m.png","comparative_unit":"kg","comparative_unit_price":6.63,"comparative_unit_price_brutto":6.63,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"tumsa-auglu-maize-laci-300-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[],"additional":{"sugar_free":false,"e_free":true,"lactose_free":false,"gluten_free":false,"eco":false,"frozen":false,"is_for_vegetarians":false,"mince":false,"thin_slice":false,"disembowel":false}},"picking_actions":[],"units":[{"id":0,"price":1.8900,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000969368","title":"Maize saulespuķu FAZER DZĪVĀ 500g","category_id":"a0427bb1-5b67-4b59-864c-315e923b4442","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Gaišā maize ar piedevām","category_path_url":"maize-un-konditorejas-izstradajumi/maize/gaisa-maize-ar-piedevam","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Fazer","brand_id":468,"shopcode":"R600","price":1.8900,"image":"https://cdn.barbora.lv/products/1c5a9d6e-c4a9-4b80-b13b-09dd27633955_s.png","big_image":"https://cdn.barbora.lv/products/1c5a9d6e-c4a9-4b80-b13b-09dd27633955_m.png","comparative_unit":"kg","comparative_unit_price":3.78,"comparative_unit_price_brutto":3.78,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"maize-saulespuku-fazer-dziva-500-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false},{"attributes":{"list":[]},"picking_actions":[],"units":[{"id":0,"price":2.1500,"unit":"gab.","min":1.0,"max":6.0,"step":1.0,"defaultValue":1.0}],"is_adult":false,"inFavorites":false,"show_promo_label":true,"show_promo_price":true,"show_maxima_label":false,"inventory_type":1,"show_promo_surrogate":false,"giftsCampaignItems":null,"segment_id":null,"id":"000000000000952535","title":"Sendviču maize TOSTĒ ar sēklām 470g","category_id":"a2d8af5f-6e8b-4735-a82c-9f830b754ef7","category_name_full_path":"Maize un konditorejas izstrādājumi/Maize/Tostermaize un maizītes","category_path_url":"maize-un-konditorejas-izstradajumi/maize/tostermaize-un-maizites","root_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","brand_name":"Tostē","brand_id":1405,"shopcode":"R600","price":2.1500,"image":"https://cdn.barbora.lv/products/4d53f18b-1154-4719-b677-afd3ce3d0a06_s.png","big_image":"https://cdn.barbora.lv/products/4d53f18b-1154-4719-b677-afd3ce3d0a06_m.png","comparative_unit":"kg","comparative_unit_price":4.57,"comparative_unit_price_brutto":4.57,"status":"active","GiftsCampaignItems":null,"own_inventory":false,"ShowInOffersTo":null,"Url":"sendvicu-maize-toste-ar-seklam-470-g","ExternalSuppliers":null,"is_made_in_Eu":false,"is_made_in_Home_Country":false,"is_available_for_donations":false}];
+                    </script>
+                    <div id="search-results-placeholder"></div>
+                    <div class="b-search-page--navigation b-pagination-wrapper" hidden>
+
+
+
+
+
+                        <ul class="pagination">
+
+                            <li><a href="/meklet?q=maize">&laquo;</a></li>
+                            <li class=active>
+                                <a href="/meklet?q=maize">1</a>
+                            </li>
+                            <li >
+                                <a href="/meklet?q=maize&amp;page=2">2</a>
+                            </li>
+                            <li >
+                                <a href="/meklet?q=maize&amp;page=3">3</a>
+                            </li>
+                            <li >
+                                <a href="/meklet?q=maize&amp;page=4">4</a>
+                            </li>
+                            <li >
+                                <a href="/meklet?q=maize&amp;page=5">5</a>
+                            </li>
+                            <li><a href="/meklet?q=maize&amp;page=6">...</a></li>
+                            <li><a href="/meklet?q=maize&amp;page=2">&raquo;</a></li>
+
+                        </ul>
+
+
+
+
+                    </div>
+
+                    <div class="content-block white-bg" style="visibility: hidden">
+                        <div class="b-search--suggestions--products-wrap">
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class='tw-pt-8' id="b-footer--placeholder"></div>
+    </div>
+</div>
+
+<div class="mobile-side-menu-placeholder"></div>
+
+<div id="modal-placeholder"></div>
+<div id="sub-modal-placeholder"></div>
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    //Check if user uses IE browser
+    var isIE = /MSIE|Trident/.test(window.navigator.userAgent);
+    if (isIE) {
+        document.querySelector(".b-ie-warning").style.display = "block";
+    }
+</script>
+
+
+
+
+<script type="text/javascript" onerror="showNetworkErrorAlert()">
+    function initSentry() {
+        var isDebug = "True".toLowerCase() === "true";
+
+        Sentry.init({
+            dsn: "https://65b4c1d2d753450c80d1112dad7f5218@sentry.barbora.lt/52",
+            release: "1.9.1",
+            environment: "PRD",
+            logger: "EShop.Client-JavaScript",
+            ignoreUrls: [],
+            captureUnhandledRejections: false, //ignore UnhandledRejection errors
+            debug: isDebug
+        });
+
+        var userId = "";
+        if (userId.length > 0) {
+            Sentry.configureScope(function (scope) {
+                scope.setUser({ "id": userId });
+            });
+        }
+
+        //Sentry.captureException(new Error("Test error to catch"));
+    }
+</script>
+<script src="https://browser.sentry-cdn.com/7.16.0/bundle.min.js" integrity="sha384-70hBom53vQV6XVoqnEzSlfP8AYzEm6CSuti85YyRLtmm/jbx0GryCQ1z5StcQwsz" crossorigin="anonymous" onload="initSentry()" onerror="shownetworkerroralert()"></script>
+
+
+
+
+
+
+
+<script type="text/javascript">
+    window.b_categories = {"categories":[{"id":"4285f7d7-5d92-4eb2-a85c-4772fed50091","title":"Piena produkti un olas","product_count":838,"children_count":10,"banner":"https://cdn.barbora.lv/banners/44e1f6f7-fa6b-49de-8286-9846ab548ee0.jpeg","bannerUrl":"piena-kat15","externalResourceUrl":"","BannerModel":{"id":"0a23561d-9204-440a-a7c8-206e3db7c330","imgId":"d3a9e7c3-06a2-4cfa-b505-7ffd3e4b6778","banner_category_id":"4285f7d7-5d92-4eb2-a85c-4772fed50091","no_action":false,"name":"Piena kat15","title":"Piena kat15","img":"https://cdn.barbora.lv/banners/44e1f6f7-fa6b-49de-8286-9846ab548ee0.jpeg","product_url":"","url":"piena-kat15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"piena-kat15","sequenceNo":1},"category_code":"4285f7d7-5d92-4eb2-a85c-4772fed50091","rootCategory":"4285f7d7-5d92-4eb2-a85c-4772fed50091","products":[],"url":"piena-produkti-un-olas","url_parent":"","url_root":"","icon_name":"cheese2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"2456a910-eacb-4537-b214-17ed21682888","title":"Augļi un dārzeņi","product_count":302,"children_count":3,"banner":"https://cdn.barbora.lv/banners/3cf45cd3-e5bf-461b-820e-41c797ee0317.jpeg","bannerUrl":"augli-darzeni15","externalResourceUrl":"","BannerModel":{"id":"d20838bd-efdc-4a9c-8450-391270a93505","imgId":"74aeb736-1994-4731-8748-a7280ef7831d","banner_category_id":"2456a910-eacb-4537-b214-17ed21682888","no_action":false,"name":"Augļi/dārzeņi w15","title":"Augļi/dārzeņi w15","img":"https://cdn.barbora.lv/banners/3cf45cd3-e5bf-461b-820e-41c797ee0317.jpeg","product_url":"","url":"augli-darzeni15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"augli-darzeni15","sequenceNo":1},"category_code":"1. Daržovės, vaisiai","rootCategory":"2456a910-eacb-4537-b214-17ed21682888","products":[],"url":"augli-un-darzeni","url_parent":"","url_root":"","icon_name":"tomato","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"770818ff-4c23-42f6-a00a-e7f58add4a10","title":"Maize un konditorejas izstrādājumi","product_count":468,"children_count":4,"banner":"https://cdn.barbora.lv/banners/0e4ba0bc-430b-4d4d-a394-4b1a7dc2e114.jpeg","bannerUrl":"maizes-kat15","externalResourceUrl":"","BannerModel":{"id":"82bb0ab1-e806-45e1-86b5-274506360b7a","imgId":"ea39229a-fdba-47da-8924-e5f69109c6e9","banner_category_id":"770818ff-4c23-42f6-a00a-e7f58add4a10","no_action":false,"name":"Maizes kat15","title":"Maizes kat15","img":"https://cdn.barbora.lv/banners/0e4ba0bc-430b-4d4d-a394-4b1a7dc2e114.jpeg","product_url":"","url":"maizes-kat15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"maizes-kat15","sequenceNo":2},"category_code":"770818ff-4c23-42f6-a00a-e7f58add4a10","rootCategory":"770818ff-4c23-42f6-a00a-e7f58add4a10","products":[],"url":"maize-un-konditorejas-izstradajumi","url_parent":"","url_root":"","icon_name":"bread2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"1271e464-f471-4dc6-b286-7ea771a218a8","title":"Gaļa, zivs un gatavā kulinārija","product_count":1161,"children_count":7,"banner":"https://cdn.barbora.lv/banners/ed5618be-7533-483e-8b07-98671f21ba7a.jpeg","bannerUrl":"zivju","externalResourceUrl":"","BannerModel":{"id":"7dd306cd-0618-419e-8848-7bdf37dbee7b","imgId":"1e415d0f-1878-4b73-8683-382bfe0cd5b5","banner_category_id":"1271e464-f471-4dc6-b286-7ea771a218a8","no_action":false,"name":"vici_samplings","title":"vici","img":"https://cdn.barbora.lv/banners/ed5618be-7533-483e-8b07-98671f21ba7a.jpeg","product_url":"","url":"zivju","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"zivju","sequenceNo":1},"category_code":"1271e464-f471-4dc6-b286-7ea771a218a8","rootCategory":"1271e464-f471-4dc6-b286-7ea771a218a8","products":[],"url":"gala-zivs-un-gatava-kulinarija","url_parent":"","url_root":"","icon_name":"steakMeat2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"acb55842-a24c-44d1-b948-082e2cdb596b","title":"Bakaleja","product_count":3972,"children_count":19,"banner":"https://cdn.barbora.lv/banners/69cc86f2-1437-4b78-a973-46764c7ff5ce.jpeg","bannerUrl":"itlv","externalResourceUrl":"","BannerModel":{"id":"62ad8fcb-66fb-42c8-8902-7158f42bb181","imgId":"ba5354c8-a0dd-4e28-bfb7-813d1e5ad5dd","banner_category_id":"acb55842-a24c-44d1-b948-082e2cdb596b","no_action":false,"name":"Olivas_ITLV","title":"itlv","img":"https://cdn.barbora.lv/banners/69cc86f2-1437-4b78-a973-46764c7ff5ce.jpeg","product_url":"","url":"itlv","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"itlv","sequenceNo":1},"category_code":"acb55842-a24c-44d1-b948-082e2cdb596b","rootCategory":"acb55842-a24c-44d1-b948-082e2cdb596b","products":[],"url":"bakaleja","url_parent":"","url_root":"","icon_name":"bowlAndChopstick","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","title":"Saldētā pārtika","product_count":438,"children_count":4,"banner":"https://cdn.barbora.lv/banners/14b039f4-a741-4148-bf2f-e8dd6f4aa288.jpeg","bannerUrl":"saldeta-partika15","externalResourceUrl":"","BannerModel":{"id":"35c1233e-497b-48fd-9a64-dd75c4854067","imgId":"6240ee78-4625-4fe9-a0cd-77d32bf63d37","banner_category_id":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","no_action":false,"name":"Saldēta pārtika15","title":"Saldēta pārtika15","img":"https://cdn.barbora.lv/banners/14b039f4-a741-4148-bf2f-e8dd6f4aa288.jpeg","product_url":"","url":"saldeta-partika15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"saldeta-partika15","sequenceNo":1},"category_code":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","rootCategory":"c62fbd14-edaa-47f6-8e7e-56ccefe4e5c9","products":[],"url":"saldeta-partika","url_parent":"","url_root":"","icon_name":"iceCream2","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","title":"Dzērieni","product_count":2026,"children_count":8,"banner":"https://cdn.barbora.lv/banners/4e0cc563-719c-47a9-8aa8-68eb905aaf28.jpeg","bannerUrl":"dzerieni15","externalResourceUrl":"","BannerModel":{"id":"b1910956-fbec-4ab8-ba2d-0392ea19e0ac","imgId":"feeffabe-552c-424f-bc8b-0f524ab836cc","banner_category_id":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","no_action":false,"name":"Dzērienu kat15","title":"Dzērienu kat15","img":"https://cdn.barbora.lv/banners/4e0cc563-719c-47a9-8aa8-68eb905aaf28.jpeg","product_url":"","url":"dzerieni15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"dzerieni15","sequenceNo":1},"category_code":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","rootCategory":"189d9e1a-a880-4f6f-8c51-b12852ba50d4","products":[],"url":"dzerieni","url_parent":"","url_root":"","icon_name":"plasticBottle","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","title":"Zīdaiņu un bērnu preces","product_count":765,"children_count":9,"banner":"https://cdn.barbora.lv/banners/88814a9d-a14b-4d3d-9ba0-1e912875bfc4.jpeg","bannerUrl":"bernu-kat15","externalResourceUrl":"","BannerModel":{"id":"890a196f-1d22-4c0e-b764-4ac1384dc2d7","imgId":"d1b50891-e3a5-4645-9700-ad478844432f","banner_category_id":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","no_action":false,"name":"Bērnu kat15","title":"Bērnu kat15","img":"https://cdn.barbora.lv/banners/88814a9d-a14b-4d3d-9ba0-1e912875bfc4.jpeg","product_url":"","url":"bernu-kat15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"bernu-kat15","sequenceNo":1},"category_code":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","rootCategory":"850717a1-fa2c-4b5f-a8f7-bae8bf068f7e","products":[],"url":"zidainu-un-bernu-preces","url_parent":"","url_root":"","icon_name":"babyHead","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","title":"Kosmētika un higiēna","product_count":2409,"children_count":10,"banner":"https://cdn.barbora.lv/banners/d3c2b768-6ab6-42e8-ab80-9e12a8559b1f.jpeg","bannerUrl":"ob","externalResourceUrl":"","BannerModel":{"id":"f803c50c-55da-4ba9-8d78-f1ade29a9005","imgId":"d54d4bca-e3a4-4061-972d-5794f256a9e0","banner_category_id":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","no_action":false,"name":"ob_category","title":"ob","img":"https://cdn.barbora.lv/banners/d3c2b768-6ab6-42e8-ab80-9e12a8559b1f.jpeg","product_url":"","url":"ob","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"ob","sequenceNo":1},"category_code":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","rootCategory":"5ebed6d5-9f7d-4ddf-a5bf-ab5692ae5d54","products":[],"url":"kosmetika-un-higiena","url_parent":"","url_root":"","icon_name":"toiletPaper","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"a70ae192-1bd4-435f-a809-b54f530b4415","title":"Viss tīrīšanai un mājdzīvniekiem","product_count":973,"children_count":7,"banner":"https://cdn.barbora.lv/banners/e8c8c563-0f3e-40c8-a24e-878d42a3f1d1.jpeg","bannerUrl":"tirisanas-kat15","externalResourceUrl":"","BannerModel":{"id":"e4f0b21e-192e-4aba-879b-fe790afda03e","imgId":"1ec2a299-e857-4c2d-810d-d57d9c406f66","banner_category_id":"a70ae192-1bd4-435f-a809-b54f530b4415","no_action":false,"name":"Tīrīšanas ka15","title":"Tīrīšanas ka15","img":"https://cdn.barbora.lv/banners/e8c8c563-0f3e-40c8-a24e-878d42a3f1d1.jpeg","product_url":"","url":"tirisanas-kat15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"tirisanas-kat15","sequenceNo":1},"category_code":"a70ae192-1bd4-435f-a809-b54f530b4415","rootCategory":"a70ae192-1bd4-435f-a809-b54f530b4415","products":[],"url":"viss-tirisanai-un-majdzivniekiem","url_parent":"","url_root":"","icon_name":"sprayBottle","inventory_group_tag":null,"RootCategoryProducts":null},{"id":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","title":"Mājai un atpūtai","product_count":1111,"children_count":10,"banner":"https://cdn.barbora.lv/banners/acda700c-c469-43ad-b1c9-62fdfc348e7d.jpeg","bannerUrl":"majai15","externalResourceUrl":"","BannerModel":{"id":"ce10073c-b2c8-45df-91c2-1915bf36c03c","imgId":"cdb33a86-fe06-4356-b2a4-effb9f05c373","banner_category_id":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","no_action":false,"name":"Mājai w15","title":"Mājai w15","img":"https://cdn.barbora.lv/banners/acda700c-c469-43ad-b1c9-62fdfc348e7d.jpeg","product_url":"","url":"majai15","externalResourceUrl":"","UseForSubCategory":true,"urlType":7,"urlSuffix":"majai15","sequenceNo":1},"category_code":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","rootCategory":"8d3e1b2a-704b-4022-b1dc-051c1a6b2655","products":[],"url":"majai-un-atputai","url_parent":"","url_root":"","icon_name":null,"inventory_group_tag":null,"RootCategoryProducts":null}]};
+    window.b_cart = null;
+</script>
+
+
+
+
+<script type="text/javascript">
+    window.b_filters = [{"id":"discountType","title":"Atlaide","type":null,"values":[{"id":"1","value":"Ar atlaidi"},{"id":"2","value":"Bez atlaides"},{"id":"3","value":"nav PALDIES akcijas"}]},{"id":"country","title":"Izcelsmes valsts","type":null,"values":[{"id":"US","value":"ASV"},{"id":"AT","value":"Austrija"},{"id":"BE","value":"Beļģija"},{"id":"BR","value":"Brazīlija"},{"id":"BG","value":"Bulgārija"},{"id":"DK","value":"Dānija"},{"id":"EG","value":"Ēģipte"},{"id":"EU","value":"Eiropas Savienība"},{"id":"FR","value":"Francija"},{"id":"EE","value":"Igaunija"},{"id":"IN","value":"Indija"},{"id":"IT","value":"Itālija"},{"id":"CN","value":"Ķīna"},{"id":"LV","value":"Latvija"},{"id":"GB","value":"Lielbritānija"},{"id":"LT","value":"Lietuva"},{"id":"MA","value":"Maroka"},{"id":"NL","value":"Nīderlande"},{"id":"NO","value":"Norvēģija"},{"id":"PL","value":"Polija"},{"id":"SK","value":"Slovākija"},{"id":"SI","value":"Slovēnija"},{"id":"FI","value":"Somija"},{"id":"ES","value":"Spānija"},{"id":"CH","value":"Šveice"},{"id":"TR","value":"Turcija"},{"id":"UA","value":"Ukraina"},{"id":"HU","value":"Ungārija"},{"id":"DE","value":"Vācija"},{"id":"SE","value":"Zviedrija"}]},{"id":"brand","title":"Zīmols","type":null,"values":[{"id":"1528","value":"-"},{"id":"2178","value":"Almondy"},{"id":"2133","value":"ARDOUR"},{"id":"114","value":"Baltais"},{"id":"181","value":"Bolero"},{"id":"185","value":"Bon Chance"},{"id":"2773","value":"Cannelle"},{"id":"2766","value":"CANPOL"},{"id":"334","value":"Dan Sukker"},{"id":"3257","value":"Dance Cake"},{"id":"1628","value":"Dobele"},{"id":"383","value":"Dona"},{"id":"398","value":"Druva"},{"id":"464","value":"Farm Frites"},{"id":"468","value":"Fazer"},{"id":"496","value":"Flora"},{"id":"574","value":"Gourmet"},{"id":"105","value":"Hanzas Maiznīca"},{"id":"2211","value":"HEINERSDORFER"},{"id":"623","value":"Hellmann's"},{"id":"1944","value":"Henske"},{"id":"1897","value":"HOME EXPERT"},{"id":"1498","value":"Ķelmēni"},{"id":"731","value":"Kikkoman"},{"id":"742","value":"Knorr"},{"id":"766","value":"Kungu"},{"id":"771","value":"Kuršu"},{"id":"815","value":"Lāči"},{"id":"2140","value":"Latvijas Graudu"},{"id":"1577","value":"Latvijas Maiznieks"},{"id":"3609","value":"Lesnoj balzam"},{"id":"828","value":"Lielezers"},{"id":"830","value":"Liepkalni"},{"id":"879","value":"Maggi"},{"id":"885","value":"Maiznīca Flora"},{"id":"497","value":"Maiznīca FLORA"},{"id":"886","value":"Maiznīca Priekule"},{"id":"892","value":"Mana maize"},{"id":"899","value":"Mantinga"},{"id":"901","value":"Maretti"},{"id":"907","value":"Mario"},{"id":"1525","value":"Meistara Marka"},{"id":"928","value":"Meistera Marka"},{"id":"2512","value":"Mežpils"},{"id":"977","value":"Morliny"},{"id":"3662","value":"MUIŽAS PIENS"},{"id":"741","value":"Optima Līnija"},{"id":"1071","value":"Oriental"},{"id":"2053","value":"PANEALBA"},{"id":"1087","value":"Patak's"},{"id":"1758","value":"Pellija a Gusto"},{"id":"1125","value":"Pļavas"},{"id":"2177","value":"Poppies"},{"id":"2793","value":"Preses Serviss"},{"id":"1142","value":"Prima Foods"},{"id":"1150","value":"PUR"},{"id":"1921","value":"PURINA"},{"id":"1534","value":"Rēzeknes gaļas kombināts"},{"id":"1202","value":"Rīgas Miesnieks"},{"id":"1203","value":"Rīgas Raugs"},{"id":"1252","value":"Santa Maria"},{"id":"1256","value":"Saules graudi"},{"id":"1258","value":"Schar"},{"id":"1280","value":"Sheba"},{"id":"1288","value":"Siguldas Maiznieks"},{"id":"1581","value":"SIGULDS MAIZNIEKS"},{"id":"3449","value":"STAY COOL"},{"id":"1356","value":"Tabasco"},{"id":"1359","value":"Tallegg"},{"id":"1362","value":"Talsu Piensaimnieks"},{"id":"1405","value":"Tostē"},{"id":"1416","value":"Tuc"},{"id":"1604","value":"Vecmāmiņas"},{"id":"1890","value":"VILEDA"},{"id":"2981","value":"VITAKRAF"},{"id":"3583","value":"Well Done"},{"id":"1863","value":"Zeltene"}]},{"id":"goal","title":"Preces īpašības","type":null,"values":[{"id":"5","value":"Bez E vielām"},{"id":"7","value":"Produkti kas nesatur cukuru"},{"id":"6","value":"Produkti kas nesatur glutēnu"},{"id":"4","value":"Produkti, kas nesatur laktozi"},{"id":"3","value":"Saldēta pārtika"},{"id":"2","value":"Veģetāriešiem"}]}];
+</script>
+
+<script type="text/javascript" src="/build/main.concat.js?v=1.9.1" onerror="showNetworkErrorAlert()"></script>
+
+
+<script type="text/javascript">
+    window.reportUserActionToThirdParty("Search");
+</script>
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+    const omnisendLongKeyStr = "5fce32338a48f7337bc171ec-u2OhAEFncA3fBWLLEgJZsSiaubGNkyzl7oOM1UpKVmqb5K6iua";
+    if (omnisendLongKeyStr !== "")
+    {
+        var omnisendShortKeyStr = omnisendLongKeyStr.split('-')[0];
+        window.omnisend = window.omnisend || [];
+        omnisend.push(["accountID", omnisendShortKeyStr]);
+        omnisend.push(["track", "$pageViewed"]);
+        !function () { var e = document.createElement("script"); e.type = "text/javascript", e.async = !0, e.src = "https://omnisrc.com/inshop/launcher-v2.js"; var t = document.getElementsByTagName("script")[0]; t.parentNode.insertBefore(e, t) }();
+    }
+</script>
+
+</body>
+</html>

@@ -1,13 +1,12 @@
 package com.storemanager.storemanager.product;
 
-import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.product.model.ProductList;
-import lombok.Getter;
-import lombok.Setter;
-
-import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Future;
+
+import com.storemanager.storemanager.product.model.ProductList;
+
+import lombok.Getter;
+import lombok.Setter;
 
 @Getter
 @Setter

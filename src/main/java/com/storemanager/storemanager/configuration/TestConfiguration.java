@@ -1,13 +1,15 @@
 package com.storemanager.storemanager.configuration;
 
-import com.storemanager.storemanager.product.puller.*;
+import com.storemanager.storemanager.product.puller.MockProductPuller;
+import com.storemanager.storemanager.product.puller.ProductPuller;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@org.springframework.context.annotation.Configuration
+@Configuration
 @Profile("test")
 public class TestConfiguration {
 

@@ -2,7 +2,7 @@ package com.storemanager.storemanager.product.model;
 
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.assertj.core.api.Assertions.assertThat;
 
 class ProductTest {
 
@@ -11,39 +11,55 @@ class ProductTest {
     }
 
     @Test
-    void matchesSearch_singleWord_true() {
-        String maize = "maize";
-        Product p = new Product();
-        p.setName(maize);
-        assertTrue(p.matchesSearch(maize));
+    public void matchesSearch_singleWord_true() {
+        String productName = "maize";
+        Product product = new Product();
+        product.setName(productName);
+
+        boolean searchMatches = product.matchesSearch(productName);
+
+        assertThat(searchMatches).isTrue();
     }
 
     @Test
-    void matchesSearch_singleWord_camelCase_true() {
-        String maize = "MaIzE";
-        Product p = new Product();
-        p.setName("maize");
-        assertTrue(p.matchesSearch(maize));
+    public void matchesSearch_singleWord_camelCase_true() {
+        String productName = "MaIzE";
+        Product product = new Product();
+        product.setName("maize");
+
+        boolean searchMatches = product.matchesSearch(productName);
+
+        assertThat(searchMatches).isTrue();
     }
 
     @Test
-    void matchesSearch_singleWord_false() {
-        Product p = new Product();
-        p.setName("maiznieks");
-        assertFalse(p.matchesSearch("maize"));
+    public void matchesSearch_singleWord_false() {
+        Product product = new Product();
+        product.setName("maiznieks");
+
+        boolean searchMatches = product.matchesSearch("maize");
+
+        assertThat(searchMatches).isFalse();
     }
 
     @Test
-    void matchesSearch_multiword_true() {
-        Product p = new Product();
-        p.setName("Rigas Maiznieks");
-        assertTrue(p.matchesSearch("Rigas Maiznieks"));
+    public void matchesSearch_multiword_true() {
+        Product product = new Product();
+        String productNameMultiWord = "Rigas Maiznieks";
+        product.setName(productNameMultiWord);
+
+        boolean searchMatches = product.matchesSearch(productNameMultiWord);
+
+        assertThat(searchMatches).isTrue();
     }
 
     @Test
-    void matchesSearch_multiword_false() {
-        Product p = new Product();
-        p.setName("Rigas Maiznieks");
-        assertFalse(p.matchesSearch("Rigas maize"));
+    public void matchesSearch_multiword_false() {
+        Product product = new Product();
+        product.setName("Rigas Maiznieks");
+
+        boolean searchMatches = product.matchesSearch("Rigas maize");
+
+        assertThat(searchMatches).isFalse();
     }
 }
