@@ -9,6 +9,6 @@ import com.storemanager.storemanager.shoppinglist.model.ShoppingListStatus;
 @Repository
 public interface ShoppingListRepository extends JpaRepository<ShoppingList, String> {
 
-    ShoppingList findByStatus(ShoppingListStatus status);
+    ShoppingList findByStatusAndUserId(ShoppingListStatus status, String userId);
 
 }

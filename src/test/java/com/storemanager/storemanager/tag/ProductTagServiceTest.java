@@ -8,7 +8,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static com.storemanager.storemanager.util_test.ProductUtils.createMockProduct;
@@ -17,6 +16,9 @@ import static com.storemanager.storemanager.util_test.ProductUtils.createMockPro
 
 import java.util.List;
 
+import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.token.UserTokenService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -37,18 +39,31 @@ class ProductTagServiceTest {
     @Mock
     private ProductRepository productRepository;
 
+    @Mock
+    private UserTokenService tokenService;
+
     @InjectMocks
     private ProductTagService productTagService;
+
+    private User user;
+    private String token = "userToken";
+    private String userId = "userId";
+
+    @BeforeEach
+    void setUp() {
+        user = new User();
+        user.setId(userId);
+    }
 
     @Test
     void getTags_retrievesTags() {
         List<ProductTag> expectedTags = of(createMockProductTag(), createMockProductTag());
-        when(productTagRepository.findAll()).thenReturn(expectedTags);
-
-        List<ProductTag> result = productTagService.getTags();
+        when(productTagRepository.findByUserId(userId)).thenReturn(expectedTags);
+        when(tokenService.resolveUser(any())).thenReturn(user);
+        List<ProductTag> result = productTagService.getTags(token);
 
         assertThat(result).isEqualTo(expectedTags);
-        verify(productTagRepository, times(1)).findAll();
+        verify(productTagRepository).findByUserId(userId);
     }
 
     @Test
@@ -56,11 +71,11 @@ class ProductTagServiceTest {
         ProductTagDto productTagDto = createMockProductTagDto();
         List<Product> productList = of(createMockProduct(), createMockProduct());
         productTagDto.setProducts(productList);
-        when(productTagRepository.findByTagName(anyString())).thenReturn(null);
+        when(productTagRepository.findByTagNameAndUserId(anyString(), anyString())).thenReturn(null);
+        when(tokenService.resolveUser(any())).thenReturn(user);
+        productTagService.createProductTag(productTagDto, token);
 
-        productTagService.createProductTag(productTagDto);
-
-        verify(productTagRepository, times(1)).save(any(ProductTag.class));
+        verify(productTagRepository).save(any(ProductTag.class));
     }
 
     @Test
@@ -70,21 +85,19 @@ class ProductTagServiceTest {
         productTagDto.setProducts(productList);
 
         ProductTag existingTag = createMockProductTag(1);
-        when(productTagRepository.findByTagName(anyString())).thenReturn(existingTag);
+        when(productTagRepository.findByTagNameAndUserId(anyString(), anyString())).thenReturn(existingTag);
+        when(tokenService.resolveUser(any())).thenReturn(user);
+        productTagService.createProductTag(productTagDto, token);
 
-        productTagService.createProductTag(productTagDto);
-
-        verify(productTagRepository, times(1)).save(any(ProductTag.class));
+        verify(productTagRepository).save(any(ProductTag.class));
     }
 
     @Test
     void removeTag_removesTag() {
         String tagId = randomUUID().toString();
         doNothing().when(productTagRepository).deleteById(tagId);
-
         productTagService.removeTag(tagId);
-
-        verify(productTagRepository, times(1)).deleteById(tagId);
+        verify(productTagRepository).deleteById(tagId);
     }
 
     @Test
@@ -96,6 +109,6 @@ class ProductTagServiceTest {
         List<ProductTag> result = productTagService.getTagsByTagName(tagNames);
 
         assertThat(result).isEqualTo(expectedTags);
-        verify(productTagRepository, times(1)).findByTagNameIn(anyList());
+        verify(productTagRepository).findByTagNameIn(anyList());
     }
 }

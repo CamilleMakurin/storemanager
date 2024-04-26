@@ -36,3 +36,6 @@ Setup for local run:
     If required change value to `update` to have DB objets storem permanently in db and be updated if entity classes and relations between them where changed.
 
 
+Authentication:
+All application endpoints are secured with HTTP request interceptor that validates user token which must be present in requests header "token".
+User can acquire token either by calling login endpoint and providing username and password or by registering new user via createUser endpoint.

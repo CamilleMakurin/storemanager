@@ -16,6 +16,9 @@ import static com.storemanager.storemanager.util_test.ProductUtils.createMockPro
 import java.util.List;
 import java.util.Optional;
 
+import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.token.UserTokenService;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -37,8 +40,22 @@ class ShoppingListServiceTest {
     @Mock
     private ShoppingListRepository shoppingListRepository;
 
+    @Mock
+    private UserTokenService tokenService;
+
     @InjectMocks
     private ShoppingListService shoppingListService;
+
+
+    private User user;
+    private String token = "userToken";
+    private String userId = "userId";
+
+    @BeforeEach
+    void setUp() {
+        user = new User();
+        user.setId(userId);
+    }
 
     @Test
     void prepareShoppingList_success() {
@@ -62,10 +79,11 @@ class ShoppingListServiceTest {
         productTag2.setProducts(of(product3, product4));
         productTag3.setProducts(of(product5, product6));
         List<ProductTag> tags = of(productTag1, productTag2, productTag3);
+        when(tokenService.resolveUser(any())).thenReturn(user);
         when(productTagService.getTagsByTagName(anyList())).thenReturn(tags);
         when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
 
-        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString);
+        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString, token);
 
         assertThat(result).isNotNull();
         assertThat(result.getStatus()).isEqualTo(ACTIVE);
@@ -73,59 +91,63 @@ class ShoppingListServiceTest {
         assertThat(result.getProducts().get(0)).isEqualTo(productTag1.getProducts().get(0));
         assertThat(result.getProducts().get(1)).isEqualTo(productTag2.getProducts().get(1));
         assertThat(result.getProducts().get(2)).isEqualTo(productTag3.getProducts().get(0));
-        verify(productTagService, times(1)).getTagsByTagName(anyList());
-        verify(shoppingListRepository, times(1)).save(any(ShoppingList.class));
+        verify(productTagService).getTagsByTagName(anyList());
+        verify(shoppingListRepository).save(any(ShoppingList.class));
     }
 
     @Test
     void prepareShoppingList_emptyProductTagsString() {
         String productTagsString = "";
+        when(tokenService.resolveUser(any())).thenReturn(user);
         when(productTagService.getTagsByTagName(anyList())).thenReturn(emptyList());
         when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
 
-        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString);
+        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString, token);
 
         assertThat(result).isNotNull();
         assertThat(result.getStatus()).isEqualTo(ACTIVE);
         assertThat(result.getProducts()).isEmpty();
-        verify(productTagService, times(1)).getTagsByTagName(anyList());
-        verify(shoppingListRepository, times(1)).save(any(ShoppingList.class));
+        verify(productTagService).getTagsByTagName(anyList());
+        verify(shoppingListRepository).save(any(ShoppingList.class));
     }
 
     @Test
     void prepareShoppingList_invalidTags() {
         String productTagsString = "invalidTag1, invalidTag2";
+        when(tokenService.resolveUser(any())).thenReturn(user);
         when(productTagService.getTagsByTagName(anyList())).thenReturn(emptyList());
         when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
 
-        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString);
+        ShoppingList result = shoppingListService.prepareShoppingList(productTagsString, token);
 
         assertThat(result).isNotNull();
         assertThat(result.getStatus()).isEqualTo(ACTIVE);
         assertThat(result.getProducts()).isEmpty();
-        verify(productTagService, times(1)).getTagsByTagName(anyList());
-        verify(shoppingListRepository, times(1)).save(any(ShoppingList.class));
+        verify(productTagService).getTagsByTagName(anyList());
+        verify(shoppingListRepository).save(any(ShoppingList.class));
     }
 
     @Test
     void getActiveShoppingList_success() {
         ShoppingList expectedShoppingList = new ShoppingList();
-        when(shoppingListRepository.findByStatus(ACTIVE)).thenReturn(expectedShoppingList);
+        when(tokenService.resolveUser(any())).thenReturn(user);
+        when(shoppingListRepository.findByStatusAndUserId(ACTIVE, userId)).thenReturn(expectedShoppingList);
 
-        ShoppingList result = shoppingListService.getActiveShoppingList();
+        ShoppingList result = shoppingListService.getActiveShoppingList(token);
 
         assertThat(result).isEqualTo(expectedShoppingList);
-        verify(shoppingListRepository, times(1)).findByStatus(ACTIVE);
+        verify(shoppingListRepository).findByStatusAndUserId(ACTIVE, userId);
     }
 
     @Test
     void getActiveShoppingList_noActiveList() {
-        when(shoppingListRepository.findByStatus(ACTIVE)).thenReturn(null);
+        when(tokenService.resolveUser(any())).thenReturn(user);
+        when(shoppingListRepository.findByStatusAndUserId(ACTIVE, userId)).thenReturn(null);
 
-        ShoppingList result = shoppingListService.getActiveShoppingList();
+        ShoppingList result = shoppingListService.getActiveShoppingList(token);
 
         assertThat(result).isNull();
-        verify(shoppingListRepository, times(1)).findByStatus(ACTIVE);
+        verify(shoppingListRepository).findByStatusAndUserId(ACTIVE, userId);
     }
 
     @Test
@@ -133,13 +155,14 @@ class ShoppingListServiceTest {
         String shoppingListId = randomUUID().toString();
         ShoppingList shoppingListToArchive = new ShoppingList();
         shoppingListToArchive.setStatus(ACTIVE);
+        shoppingListToArchive.setUser(user);
         when(shoppingListRepository.findById(shoppingListId)).thenReturn(Optional.of(shoppingListToArchive));
 
         shoppingListService.archiveShoppingList(shoppingListId);
 
         assertThat(shoppingListToArchive.getStatus()).isEqualTo(ShoppingListStatus.EXECUTED);
-        verify(shoppingListRepository, times(1)).findById(shoppingListId);
-        verify(shoppingListRepository, times(1)).save(shoppingListToArchive);
+        verify(shoppingListRepository).findById(shoppingListId);
+        verify(shoppingListRepository).save(shoppingListToArchive);
     }
 }
 

@@ -48,7 +48,7 @@ class ProductServiceTest {
         productService.createProduct(product);
 
         assertThat(product.getId()).isNotNull();
-        verify(productRepository, times(1)).save(any(Product.class));
+        verify(productRepository).save(any(Product.class));
     }
 
     @Test
@@ -60,7 +60,7 @@ class ProductServiceTest {
         Product result = productService.getProduct(productId);
 
         assertThat(result).isEqualTo(product);
-        verify(productRepository, times(1)).findById(productId);
+        verify(productRepository).findById(productId);
     }
 
     @Test

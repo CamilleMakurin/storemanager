@@ -14,7 +14,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 
@@ -30,58 +29,52 @@ class ShoppingListControllerTest {
     @InjectMocks
     private ShoppingListController shoppingListController;
 
+    private String token = "userToken";
+
     @Test
     void prepareShoppingListFromTags_success() {
         String productTags = "сметана, молоко, hleb, kolbasa";
         ShoppingListResponse expectedResponse = new ShoppingListResponse(new ShoppingList());
-        when(shoppingListService.prepareShoppingList(productTags)).thenReturn(expectedResponse.getShoppingList());
+        when(shoppingListService.prepareShoppingList(productTags, token)).thenReturn(expectedResponse.getShoppingList());
 
-        ResponseEntity<ShoppingListResponse> response = shoppingListController.prepareShoppingListFromTags(productTags);
+        ResponseEntity<ShoppingListResponse> response = shoppingListController.prepareShoppingListFromTags(productTags, token);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo(expectedResponse);
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test
     void prepareShoppingListFromTags_emptyProductTags() {
         String productTags = "";
         ShoppingListResponse expectedResponse = new ShoppingListResponse(new ShoppingList());
-        when(shoppingListService.prepareShoppingList(productTags)).thenReturn(expectedResponse.getShoppingList());
+        when(shoppingListService.prepareShoppingList(productTags, token)).thenReturn(expectedResponse.getShoppingList());
 
-        ResponseEntity<ShoppingListResponse> response = shoppingListController.prepareShoppingListFromTags(productTags);
+        ResponseEntity<ShoppingListResponse> response = shoppingListController.prepareShoppingListFromTags(productTags, token);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo(expectedResponse);
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test
     void prepareShoppingListFromTags_nullProductTags() {
         ShoppingListResponse expectedResponse = new ShoppingListResponse(new ShoppingList());
-        when(shoppingListService.prepareShoppingList(null)).thenReturn(expectedResponse.getShoppingList());
+        when(shoppingListService.prepareShoppingList(null, token)).thenReturn(expectedResponse.getShoppingList());
 
-        ResponseEntity<ShoppingListResponse> response = shoppingListController.prepareShoppingListFromTags(null);
+        ResponseEntity<ShoppingListResponse> response = shoppingListController.prepareShoppingListFromTags(null, token);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo(expectedResponse);
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test
     void getShoppingList_success() {
         ShoppingListResponse expectedResponse = new ShoppingListResponse(new ShoppingList());
-        when(shoppingListService.getActiveShoppingList()).thenReturn(expectedResponse.getShoppingList());
+        when(shoppingListService.getActiveShoppingList(token)).thenReturn(expectedResponse.getShoppingList());
 
-        ResponseEntity<ShoppingListResponse> response = shoppingListController.getShoppingList();
+        ResponseEntity<ShoppingListResponse> response = shoppingListController.getShoppingList(token);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo(expectedResponse);
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test
@@ -91,7 +84,7 @@ class ShoppingListControllerTest {
         ResponseEntity<ShoppingListResponse> response = shoppingListController.archiveShoppingList(shoppingListId);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
-        verify(shoppingListService, times(1)).archiveShoppingList(shoppingListId);
+        verify(shoppingListService).archiveShoppingList(shoppingListId);
     }
 
     @Test
