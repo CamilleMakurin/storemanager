@@ -29,7 +29,10 @@ Setup for local run:
 4. Switch to storemanager database: `USE storemanager;`
 5. Create storemanager user: `CREATE USER 'storemanager'@'localhost' IDENTIFIED BY 'storemanager321';`
 6. Grant privileges for user: `GRANT ALL PRIVILEGES ON storemanager.* To 'storemanager'@'localhost';`
-
 7. BOOM, that's it. Run The application to create objects.
    By default, application uses `spring.jpa.hibernate.ddl-auto=create` to drop and create tables on every startup.
    If required change value to `update` to have DB objects stored permanently in db and be updated if entity classes and relations between them were changed.
+
+## AUTHENTICATION:
+All application endpoints are secured with HTTP request interceptor that validates user token which must be present in requests header "token".
+User can acquire token either by calling login endpoint and providing username and password or by registering new user via createUser endpoint.

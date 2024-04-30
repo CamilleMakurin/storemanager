@@ -3,6 +3,7 @@ package com.storemanager.storemanager.tag.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.product.model.Product;
+import com.storemanager.storemanager.user.User;
 import com.storemanager.storemanager.util.StoreManagerUtil;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -25,6 +26,8 @@ public class ProductTag {
     private String tagName;
     @ManyToMany(targetEntity = Product.class)
     private List<Product> products;
+    @ManyToOne(targetEntity = User.class)
+    private User user;
 
     public ProductTag(String tagName, List<Product> products) {
         this.tagName = tagName;

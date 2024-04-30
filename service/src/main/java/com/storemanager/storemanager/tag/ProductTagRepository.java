@@ -11,6 +11,8 @@ public interface ProductTagRepository extends JpaRepository<ProductTag, String> 
 
     List<ProductTag> findByTagNameIn(List<String> tagNames);
 
-    ProductTag findByTagName(String name);
+    List<ProductTag> findByUserId(String id);
+
+    ProductTag findByTagNameAndUserId(String tag, String userId);
 
 }

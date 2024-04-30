@@ -2,6 +2,7 @@ package com.storemanager.storemanager.shoppinglist.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.storemanager.storemanager.product.model.Product;
+import com.storemanager.storemanager.user.User;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -19,6 +20,8 @@ public class ShoppingList {
     private String id;
     @ManyToMany(targetEntity = Product.class)
     private List<Product> products = new ArrayList<>();
+    @ManyToOne(targetEntity = User.class)
+    private User user;
 
     @Enumerated(EnumType.STRING)
     private ShoppingListStatus status;

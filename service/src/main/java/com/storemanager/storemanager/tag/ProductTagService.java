@@ -3,6 +3,8 @@ package com.storemanager.storemanager.tag;
 import java.util.List;
 import java.util.UUID;
 
+import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.token.UserTokenService;
 import org.springframework.stereotype.Component;
 
 import com.storemanager.storemanager.product.ProductRepository;
@@ -15,14 +17,17 @@ public class ProductTagService {
 
     private final ProductTagRepository productTagRepository;
     private final ProductRepository productRepository;
+    private final UserTokenService tokenService;
 
-    public ProductTagService(ProductTagRepository productTagRepository, ProductRepository productRepository) {
+    public ProductTagService(ProductTagRepository productTagRepository, ProductRepository productRepository, UserTokenService tokenService) {
         this.productTagRepository = productTagRepository;
         this.productRepository = productRepository;
+        this.tokenService = tokenService;
     }
 
-    public List<ProductTag> getTags() {
-        return productTagRepository.findAll();
+    public List<ProductTag> getTags(String token) {
+        User user = tokenService.resolveUser(token);
+        return productTagRepository.findByUserId(user.getId());
     }
 
     /**
@@ -31,10 +36,11 @@ public class ProductTagService {
      *
      * @param dto
      */
-    public void createProductTag(ProductTagDto dto) {
+    public void createProductTag(ProductTagDto dto, String token) {
+        User user = tokenService.resolveUser(token);
         String tag = dto.getTags();
         //if tag exists  - update products, else create new tag
-        ProductTag theTag = productTagRepository.findByTagName(tag);
+        ProductTag theTag = productTagRepository.findByTagNameAndUserId(tag, user.getId());
         List<Product> newProducts = dto.getProducts();
         saveNewProducts(newProducts);
 
@@ -52,6 +58,7 @@ public class ProductTagService {
                     newProducts
             );
             theTag.setId(UUID.randomUUID().toString());
+            theTag.setUser(user);
         }
         productTagRepository.save(theTag);
     }

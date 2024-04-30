@@ -32,28 +32,28 @@ class ProductTagControllerTest {
     @InjectMocks
     private ProductTagController productTagController;
 
+    private String token = "userToken";
+
     @Test
     void getProductTags_success() {
         ProductTag productTag1 = createMockProductTag();
         ProductTag productTag2 = createMockProductTag();
         ProductTag productTag3 = createMockProductTag();
         List<ProductTag> expectedTags = of(productTag1, productTag2, productTag3);
-        when(productTagService.getTags()).thenReturn(expectedTags);
+        when(productTagService.getTags(token)).thenReturn(expectedTags);
 
-        ResponseEntity<String> response = productTagController.getProductTags();
+        ResponseEntity<String> response = productTagController.getProductTags(token);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo(String.format("%s,%s,%s", productTag1.getTagName(), productTag2.getTagName(),
                 productTag3.getTagName()));
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test
     void getProductTags_exception() {
-        doThrow(new RuntimeException("Service error")).when(productTagService).getTags();
+        doThrow(new RuntimeException("Service error")).when(productTagService).getTags(token);
 
-        ResponseEntity<String> response = productTagController.getProductTags();
+        ResponseEntity<String> response = productTagController.getProductTags(token);
 
         assertThat(response.getStatusCode()).isEqualTo(INTERNAL_SERVER_ERROR);
         assertThat(response.getBody()).contains("Service error");
@@ -63,20 +63,18 @@ class ProductTagControllerTest {
     void createProductTag_success() {
         ProductTagDto productTagDto = createMockProductTagDto();
 
-        ResponseEntity<String> response = productTagController.createProductTag(productTagDto);
+        ResponseEntity<String> response = productTagController.createProductTag(productTagDto, token);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo("TAG CREATED");
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test
     void createProductTag_exception() {
         ProductTagDto productTagDto = createMockProductTagDto();
-        doThrow(new RuntimeException("Service error")).when(productTagService).createProductTag(productTagDto);
+        doThrow(new RuntimeException("Service error")).when(productTagService).createProductTag(productTagDto, token);
 
-        ResponseEntity<String> response = productTagController.createProductTag(productTagDto);
+        ResponseEntity<String> response = productTagController.createProductTag(productTagDto, token);
 
         assertThat(response.getStatusCode()).isEqualTo(INTERNAL_SERVER_ERROR);
         assertThat(response.getBody()).contains("Failed to create tag: Service error");
@@ -90,8 +88,6 @@ class ProductTagControllerTest {
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
         assertThat(response.getBody()).isEqualTo("TAG DELETED");
-        HttpHeaders headers = response.getHeaders();
-        assertThat(headers.get("Access-Control-Allow-Origin")).contains("*");
     }
 
     @Test

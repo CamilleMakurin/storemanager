@@ -3,11 +3,7 @@ package com.storemanager.storemanager.shoppinglist;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
 
@@ -31,30 +27,23 @@ public class ShoppingListController {
      * @return
      */
     @PostMapping(value = "/shopping-list", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ShoppingListResponse> prepareShoppingListFromTags(@RequestBody String productTags) {
+    public ResponseEntity<ShoppingListResponse> prepareShoppingListFromTags(@RequestBody String productTags,
+                                                                            @RequestHeader("token") String token) {
         try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
-
             return ResponseEntity
                     .ok()
-                    .headers(responseHeaders)
-                    .body(new ShoppingListResponse(shoppingListService.prepareShoppingList(productTags)));
+                    .body(new ShoppingListResponse(shoppingListService.prepareShoppingList(productTags, token)));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(new ShoppingListResponse(e.getMessage()));
         }
     }
 
     @GetMapping(value = "/shopping-list", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ShoppingListResponse> getShoppingList() {
+    public ResponseEntity<ShoppingListResponse> getShoppingList(@RequestHeader("token") String token) {
         try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
-
             return ResponseEntity
                     .ok()
-                    .headers(responseHeaders)
-                    .body(new ShoppingListResponse(shoppingListService.getActiveShoppingList()));
+                    .body(new ShoppingListResponse(shoppingListService.getActiveShoppingList(token)));
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(new ShoppingListResponse(e.getMessage()));
         }
@@ -63,13 +52,10 @@ public class ShoppingListController {
     @PostMapping(value = "/shopping-list/{shoppingListId}", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<ShoppingListResponse> archiveShoppingList(@PathVariable String shoppingListId) {
         try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
             shoppingListService.archiveShoppingList(shoppingListId);
-
             return ResponseEntity
                     .ok()
-                    .headers(responseHeaders).build();
+                    .build();
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(new ShoppingListResponse(e.getMessage()));
         }
