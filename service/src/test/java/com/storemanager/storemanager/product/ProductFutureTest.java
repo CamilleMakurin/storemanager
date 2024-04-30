@@ -25,7 +25,7 @@ class ProductFutureTest {
         boolean isDone = productFuture.isDone();
 
         assertThat(isDone).isTrue();
-        verify(future, times(1)).isDone();
+        verify(future).isDone();
     }
 
     @Test

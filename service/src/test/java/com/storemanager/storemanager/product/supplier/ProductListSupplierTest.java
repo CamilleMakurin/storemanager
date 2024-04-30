@@ -34,7 +34,7 @@ class ProductListSupplierTest {
 
         ProductList actualProductList = productListSupplier.get();
 
-        verify(productPuller, times(1)).pullProducts(testSearchString);
+        verify(productPuller).pullProducts(testSearchString);
         assertThat(actualProductList).isEqualTo(expectedProductList);
     }
 }

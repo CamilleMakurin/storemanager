@@ -5,11 +5,7 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.storemanager.storemanager.tag.model.ProductTag;
 import com.storemanager.storemanager.tag.model.ProductTagDto;
@@ -24,18 +20,14 @@ public class ProductTagController {
     }
 
     @GetMapping(value = "/product-tag", produces = MediaType.TEXT_PLAIN_VALUE)
-    public ResponseEntity<String> getProductTags() {
+    public ResponseEntity<String> getProductTags(@RequestHeader("token") String token) {
         try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
-            String responseBody = service.getTags()
+            String responseBody = service.getTags(token)
                     .stream()
                     .map(ProductTag::getTagName)
                     .collect(Collectors.joining(","));
-
             return ResponseEntity
                     .ok()
-                    .headers(responseHeaders)
                     .body(responseBody);
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body(e.getMessage());
@@ -43,15 +35,11 @@ public class ProductTagController {
     }
 
     @PostMapping(value = "/product-tag", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<String> createProductTag(@RequestBody ProductTagDto dto) {
+    public ResponseEntity<String> createProductTag(@RequestBody ProductTagDto dto, @RequestHeader("token") String token) {
         try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
-            service.createProductTag(dto);
-
+            service.createProductTag(dto, token);
             return ResponseEntity
                     .ok()
-                    .headers(responseHeaders)
                     .body("TAG CREATED");
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Failed to create tag: " + e.getMessage());
@@ -61,13 +49,10 @@ public class ProductTagController {
     @DeleteMapping(value = "/product-tag", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> deleteProductTag(String id) {
         try {
-            HttpHeaders responseHeaders = new HttpHeaders();
-            responseHeaders.set("Access-Control-Allow-Origin", "*");
             service.removeTag(id);
 
             return ResponseEntity
                     .ok()
-                    .headers(responseHeaders)
                     .body("TAG DELETED");
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Failed to delete tag: " + e.getMessage());
