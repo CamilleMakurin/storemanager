@@ -15,5 +15,4 @@ public interface ProductTagRepository extends JpaRepository<ProductTag, String> 
 
     ProductTag findByTagNameAndUserId(String tag, String userId);
 
-    void deleteByIdAndUserId(String id, String userId);
 }

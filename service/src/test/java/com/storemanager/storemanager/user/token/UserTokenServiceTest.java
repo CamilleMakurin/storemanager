@@ -38,9 +38,7 @@ class UserTokenServiceTest {
         User user = new User();
         when(userService.credentialsMatch(user)).thenReturn(false);
         assertThatExceptionOfType(StoreManagerException.class)
-                .isThrownBy(() -> {
-                    userTokenService.generateToken(user);
-                })
+                .isThrownBy(() -> userTokenService.generateToken(user))
                 .withMessage("Wrong username or password");
     }
 
@@ -57,9 +55,7 @@ class UserTokenServiceTest {
     @Test
     void resolveUser_exception() {
         assertThatExceptionOfType(StoreManagerException.class)
-                .isThrownBy(() -> {
-                    userTokenService.resolveUser("sometoken");
-                })
+                .isThrownBy(() -> userTokenService.resolveUser("sometoken"))
                 .withMessage("Failed to resolve user by token: sometoken");
     }
 }

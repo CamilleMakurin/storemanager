@@ -7,10 +7,12 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.UUID;
+
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.anyList;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -23,9 +25,7 @@ class UserServiceTest {
 
     @Test
     void createUser_success() {
-        User user = new User();
-        user.setName("userName");
-        user.setPassword("123");
+        User user = getUser("userName", "123");
         User createdUser = userService.createUser(user);
         verify(userRepository).save(user);
         assertNotNull(createdUser.getId());
@@ -33,44 +33,29 @@ class UserServiceTest {
 
     @Test
     void createUser_noPassword() {
-        User user = new User();
-        user.setName("userName");
         assertThatExceptionOfType(StoreManagerException.class)
-                .isThrownBy(() -> {
-                    userService.createUser(user);
-                })
+                .isThrownBy(() -> userService.createUser(getUser("userName", null)))
                 .withMessage("Invalid user. Username or password missing");
     }
 
     @Test
     void createUser_noName() {
-        User user = new User();
-        user.setPassword("123");
         assertThatExceptionOfType(StoreManagerException.class)
-                .isThrownBy(() -> {
-                    userService.createUser(user);
-                })
+                .isThrownBy(() -> userService.createUser(getUser(null, "123")))
                 .withMessage("Invalid user. Username or password missing");
     }
 
     @Test
     void createUser_userNull() {
         assertThatExceptionOfType(StoreManagerException.class)
-                .isThrownBy(() -> {
-                    userService.createUser(null);
-                })
+                .isThrownBy(() -> userService.createUser(null))
                 .withMessage("Invalid user. Username or password missing");
     }
 
     @Test
     void credentialsMatch_match() {
-        User user = new User();
-        user.setName("userName");
-        user.setPassword("123");
-
-        User existingUser = new User();
-        existingUser.setName("userName");
-        existingUser.setPassword("123");
+        User user = getUser("userName", "123");
+        User existingUser = getUser("userName", "123");
 
         when(userRepository.findByName("userName")).thenReturn(existingUser);
         assertTrue(userService.credentialsMatch(user));
@@ -78,13 +63,8 @@ class UserServiceTest {
 
     @Test
     void credentialsMatch_dontMatch() {
-        User user = new User();
-        user.setName("userName");
-        user.setPassword("321");
-
-        User existingUser = new User();
-        existingUser.setName("userName");
-        existingUser.setPassword("123");
+        User user = getUser("userName", "321");
+        User existingUser = getUser("userName", "123");
 
         when(userRepository.findByName("userName")).thenReturn(existingUser);
         assertFalse(userService.credentialsMatch(user));
@@ -92,11 +72,13 @@ class UserServiceTest {
 
     @Test
     void credentialsMatch_noUser() {
-        User user = new User();
-        user.setName("userName");
-        user.setPassword("321");
+        User user = getUser("userName", "321");
 
         when(userRepository.findByName("userName")).thenReturn(null);
         assertFalse(userService.credentialsMatch(user));
+    }
+
+    private User getUser(String userName, String password) {
+        return new User(UUID.randomUUID().toString(), userName, password);
     }
 }
