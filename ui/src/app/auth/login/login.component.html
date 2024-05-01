@@ -1,9 +1,9 @@
-<!--<ng-template storeManagerPlaceholder></ng-template>-->
+<ng-template storeManagerPlaceholder></ng-template>
 <section class="login-section">
     <div class="login-section__form">
         <div class="login-section__head">
             <h2>{{ isLoginMode ? 'Login' : 'Sign Up' }}</h2>
-            <p class="text-white-50">{{ isLoginMode ? 'Enter existing credentials' : 'Register new user' }}</p>
+            <p class="text-white-50">{{ isLoginMode ? 'Enter your credentials' : 'Register new user' }}</p>
         </div>
         <div *ngIf="isLoading" style="text-align: center">
             <store-manager-loading-spinner></store-manager-loading-spinner>
@@ -18,10 +18,9 @@
                 <input class="form-control" id="password" minlength="6" name="password" ngModel required type="password">
             </div>
             <div>
-                <button [disabled]="authForm.invalid" class="btn btn-custom-primary"
+                <button [disabled]="authForm.invalid" class="btn btn-custom-primary margin-right"
                         type="submit">{{ isLoginMode ? 'Login' : 'Sign Up' }}
                 </button>
-                |
                 <button (click)="onSwitchMode()" class="btn btn-custom-secondary" type="button">Switch to
                     {{ isLoginMode ? 'Sign Up' : 'Login' }}
                 </button>

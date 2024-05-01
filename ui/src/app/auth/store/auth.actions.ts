@@ -3,7 +3,7 @@ import { createAction, props } from '@ngrx/store';
 export const loginStart = createAction(
   '[Auth] Login Start',
   props<{
-    user: string;
+    username: string;
     password: string
   }>()
 )
@@ -11,7 +11,7 @@ export const loginStart = createAction(
 export const loginSuccess = createAction(
   '[Auth] Login Success',
   props<{
-    user: string;
+    username: string;
     token: string;
     expirationDate: Date;
     redirect: boolean
@@ -26,7 +26,7 @@ export const loginFail = createAction(
 export const signUpStart = createAction(
   '[Auth] Sign Up Start',
   props<{
-    user: string;
+    username: string;
     password: string
   }>()
 )
@@ -34,7 +34,7 @@ export const signUpStart = createAction(
 export const signUpSuccess = createAction(
   '[Auth] Sign Up Success',
   props<{
-    user: string;
+    username: string;
     token: string;
     expirationDate: Date;
     redirect: boolean
@@ -52,4 +52,8 @@ export const clearError = createAction(
 
 export const autoLogin = createAction(
   '[Auth] Auto Login'
+)
+
+export const logout = createAction(
+  '[Auth] Logout'
 )

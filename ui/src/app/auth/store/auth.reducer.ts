@@ -38,7 +38,7 @@ export const authReducer = createReducer(
     signUpSuccess,
     (state, action) => {
       const user = new User(
-        action.user,
+        action.username,
         action.token,
         action.expirationDate,
       )

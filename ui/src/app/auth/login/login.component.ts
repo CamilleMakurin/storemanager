@@ -4,10 +4,11 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
-import { selectAuth, AppState } from '../../reducers';
+import { AppState, selectAuth } from '../../reducers';
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { LoadingSpinnerComponent } from '../../shared/loading-spinner/loading-spinner.component';
-import { PlaceholderDirective } from '../../shared/placeholder.directive';
+import { PlaceholderDirective } from '../../shared/placeholder/placeholder.directive';
+import { loginStart, signUpStart } from '../store/auth.actions';
 
 @Component({
   selector: 'store-manager-login',
@@ -51,28 +52,27 @@ export class LoginComponent {
   }
 
   onSubmit(form: NgForm) {
+    if (form.invalid) {
+      return
+    }
+    const user = form.value.user
+    const password = form.value.password
 
-    // if (form.invalid) {
-    //   return
-    // }
-    // const email = form.value.email
-    // const password = form.value.password
-    //
-    // if (this.isLoginMode) {
-    //   this.store.dispatch(
-    //     loginStart({
-    //       email: email,
-    //       password: password
-    //     })
-    //   )
-    // } else {
-    //   this.store.dispatch(
-    //     signupStart({
-    //       email: email,
-    //       password: password
-    //     })
-    //   )
-    // }
+    if (this.isLoginMode) {
+      this.store.dispatch(
+        loginStart({
+          username: user,
+          password: password,
+        }),
+      )
+    } else {
+      this.store.dispatch(
+        signUpStart({
+          username: user,
+          password: password,
+        }),
+      )
+    }
 
     form.reset()
   }

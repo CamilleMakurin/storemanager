@@ -1,3 +1,4 @@
+import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, isDevMode } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideEffects } from '@ngrx/effects';
@@ -6,9 +7,10 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 
 import { routes } from './app.routes';
+import { AuthEffects } from './auth/store/auth.effects';
 import { reducers } from './reducers';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes), provideStore(reducers), provideEffects(), provideRouterStore(),
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })],
+  providers: [provideRouter(routes), provideStore(reducers), provideEffects([AuthEffects]), provideRouterStore(),
+    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }), provideHttpClient()],
 };
