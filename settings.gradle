@@ -1,0 +1,6 @@
+rootProject.name = 'storemanager'
+
+include 'server'
+include 'webui'
+include 'functional-tests'
+
