@@ -7,10 +7,12 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 
 import { routes } from './app.routes';
+import { authInterceptorProvider } from './auth/auth.interceptor';
 import { AuthEffects } from './auth/store/auth.effects';
 import { reducers } from './reducers';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideRouter(routes), provideStore(reducers), provideEffects([AuthEffects]), provideRouterStore(),
+  providers: [authInterceptorProvider, provideRouter(routes), provideStore(reducers),
+    provideEffects([AuthEffects]), provideRouterStore(),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }), provideHttpClient()],
 };

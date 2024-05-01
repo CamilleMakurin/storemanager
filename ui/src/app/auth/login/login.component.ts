@@ -8,7 +8,7 @@ import { AppState, selectAuth } from '../../reducers';
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { LoadingSpinnerComponent } from '../../shared/loading-spinner/loading-spinner.component';
 import { PlaceholderDirective } from '../../shared/placeholder/placeholder.directive';
-import { loginStart, signUpStart } from '../store/auth.actions';
+import { clearError, loginStart, signUpStart } from '../store/auth.actions';
 
 @Component({
   selector: 'store-manager-login',
@@ -45,6 +45,19 @@ export class LoginComponent {
         this.showErrorAlert(this.error);
       }
     })
+  }
+
+  onHandleError() {
+    this.store.dispatch(clearError())
+  }
+
+  ngOnDestroy(): void {
+    if (this.closeSub) {
+      this.closeSub.unsubscribe()
+    }
+    if (this.storeSub) {
+      this.storeSub.unsubscribe()
+    }
   }
 
   onSwitchMode() {
