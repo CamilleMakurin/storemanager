@@ -4,9 +4,12 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
+import { selectAuth, AppState } from '../../reducers';
+import { AlertComponent } from '../../shared/alert/alert.component';
 import { LoadingSpinnerComponent } from '../../shared/loading-spinner/loading-spinner.component';
 import { PlaceholderDirective } from '../../shared/placeholder.directive';
-import { AppState } from '../../store/app.reducer';
+import { loginSuccess } from '../store/auth.actions';
+import { AuthState } from '../store/auth.reducer';
 
 @Component({
   selector: 'store-manager-login',
@@ -22,27 +25,27 @@ import { AppState } from '../../store/app.reducer';
 })
 export class LoginComponent {
   isLoginMode = true
-  isLoading: boolean = false;
-  error: string = "";
-  @ViewChild(PlaceholderDirective, {static: false}) alertHost: PlaceholderDirective | undefined;
+  isLoading = false;
+  error: string | null = null;
+  @ViewChild(PlaceholderDirective, { static: false }) alertHost: PlaceholderDirective | undefined;
 
   private closeSub: Subscription | undefined
   private storeSub: Subscription | undefined
 
   constructor(
     private router: Router,
-    private store: Store<AppState>
+    private store: Store<AppState>,
   ) {
   }
 
   ngOnInit(): void {
-    // this.storeSub = this.store.select('auth').subscribe(authState => {
-    //   this.isLoading = authState.loading
-    //   this.error = authState.authError
-    //   if (this.error) {
-    //     this.showErrorAlert(this.error);
-    //   }
-    // })
+    this.storeSub = this.store.select(selectAuth).subscribe(authState => {
+      this.isLoading = authState.loading
+      this.error = authState.authError
+      if (this.error) {
+        this.showErrorAlert(this.error);
+      }
+    })
   }
 
   onSwitchMode() {
@@ -50,6 +53,7 @@ export class LoginComponent {
   }
 
   onSubmit(form: NgForm) {
+
     // if (form.invalid) {
     //   return
     // }
@@ -73,5 +77,18 @@ export class LoginComponent {
     // }
 
     form.reset()
+  }
+
+  private showErrorAlert(message: string) {
+    const hostViewContainerRef = this.alertHost!.viewContainerRef
+    hostViewContainerRef.clear()
+
+    const componentRef = hostViewContainerRef.createComponent<AlertComponent>(AlertComponent)
+
+    componentRef.instance.message = message
+    this.closeSub = componentRef.instance.close.subscribe(() => {
+      this.closeSub!.unsubscribe()
+      hostViewContainerRef.clear()
+    })
   }
 }
