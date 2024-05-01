@@ -8,8 +8,6 @@ import { selectAuth, AppState } from '../../reducers';
 import { AlertComponent } from '../../shared/alert/alert.component';
 import { LoadingSpinnerComponent } from '../../shared/loading-spinner/loading-spinner.component';
 import { PlaceholderDirective } from '../../shared/placeholder.directive';
-import { loginSuccess } from '../store/auth.actions';
-import { AuthState } from '../store/auth.reducer';
 
 @Component({
   selector: 'store-manager-login',
