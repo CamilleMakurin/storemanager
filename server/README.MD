@@ -10,7 +10,7 @@ Run in IntelliJ idea community:
 
 1. Add CLI arguments: `--spring.profiles.active=test`
 2. Add VM arguments: `--add-opens=java.base/java.util=ALL-UNNAMED`
-3. Working directory: `C:\dev\storemanager\service` (set your local one)
+3. Working directory: `C:\dev\storemanager\server` (set your local one)
 4. Main class: `com.storemanager.storemanager.StoremanagerApplication`
 5. JDK 17
 
