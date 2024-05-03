@@ -1,19 +1,62 @@
 plugins {
+    id 'org.springframework.boot' version '3.2.3'
+    id 'io.spring.dependency-management' version '1.1.4'
     id 'java'
+    id 'se.thinkcode.cucumber-runner' version '0.0.8'
 }
 
-group = 'org.example'
-version = 'unspecified'
+ext {
+    junitVersion = '5.7.2'
+    cucumberVersion = '6.10.4'
+}
+group = 'com.storemanager.functional-tests'
+version = '1.0.0'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    testImplementation platform('org.junit:junit-bom:5.9.1')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation "org.junit.jupiter:junit-jupiter-api:${junitVersion}"
+    testRuntimeOnly "org.junit.jupiter:junit-jupiter-engine:${junitVersion}"
+
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+
+    testImplementation "io.cucumber:cucumber-junit:${cucumberVersion}"
+    testImplementation "org.junit.vintage:junit-vintage-engine:${junitVersion}"
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor'org.projectlombok:lombok'
+    implementation(project(':server'))
+}
+
+configurations {
+    cucumberRuntime {
+        extendsFrom testImplementation
+    }
+}
+
+task cucumberCli() {
+    dependsOn assemble, testClasses
+    doLast {
+        javaexec {
+            main = "io.cucumber.core.cli.Main"
+            classpath = configurations.cucumberRuntime + sourceSets.main.output + sourceSets.test.output
+            args = [
+                    '--plugin', 'pretty',
+                    '--plugin', 'html:target/cucumber-report.html',
+                    '--glue', 'com.storemanager.storemanager',
+                    'functional-tests/src/test/resourcesd']
+        }
+    }
+}
+
+cucumber {
+    main = 'io.cucumber.core.cli.Main'
 }
 
 test {
     useJUnitPlatform()
+
+    systemProperties(project.gradle.startParameter.systemPropertiesArgs)
 }

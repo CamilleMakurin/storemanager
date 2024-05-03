@@ -40,3 +40,10 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+task buildUI {
+    exec {
+        workingDir "."
+        commandLine 'cmd', '/c', 'build-ui.bat'
+    }
+}
