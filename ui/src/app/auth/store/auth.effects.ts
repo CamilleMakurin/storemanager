@@ -21,26 +21,6 @@ export interface AuthResponseData {
   token: string;
 }
 
-const handleLogin = (
-  username: string,
-  token: string,
-) => {
-  const expirationDate = new Date(new Date().getTime() + 1000 * 1000);
-  const user = new User(username, token, expirationDate);
-  localStorage.setItem('userData', JSON.stringify(user));
-  return loginSuccess({ username, token, expirationDate, redirect: true });
-}
-
-const handleSignUp = (
-  username: string,
-  token: string,
-) => {
-  const expirationDate = new Date(new Date().getTime() + 1000 * 1000);
-  const user = new User(username, token, expirationDate);
-  localStorage.setItem('userData', JSON.stringify(user));
-  return signUpSuccess({ username, token, expirationDate, redirect: true });
-}
-
 const handleError = (errorRes: any) => {
   let errorMessage = 'An unknown error occurred!';
   if (!errorRes.error || !errorRes.error.error) {
@@ -48,6 +28,36 @@ const handleError = (errorRes: any) => {
   }
   errorMessage = errorRes.error.error;
   return of(loginFail({ error: errorMessage }));
+}
+
+const handleUserAction = (
+  username: string,
+  token: string,
+  successAction: (payload: {
+    username: string,
+    token: string,
+    expirationDate: Date,
+    redirect: boolean
+  }) => any,
+) => {
+  const expirationDate = new Date(new Date().getTime() + 900000); // Time is in ms (900000 = 15 min)
+  const user = new User(username, token, expirationDate);
+  localStorage.setItem('userData', JSON.stringify(user));
+  return successAction({ username, token, expirationDate, redirect: true });
+}
+
+const handleLogin = (
+  username: string,
+  token: string,
+) => {
+  return handleUserAction(username, token, loginSuccess);
+}
+
+const handleSignUp = (
+  username: string,
+  token: string,
+) => {
+  return handleUserAction(username, token, signUpSuccess);
 }
 
 @Injectable()
@@ -149,6 +159,13 @@ export class AuthEffects {
     ),
   )
 
+  authRedirect$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(loginSuccess, signUpSuccess),
+      tap(action => action.redirect && this.router.navigate(['/'])),
+    ), { dispatch: false },
+  )
+
   authLogout$ = createEffect(() =>
       this.actions$.pipe(
         ofType(logout),
@@ -169,4 +186,3 @@ export class AuthEffects {
   ) {
   }
 }
-

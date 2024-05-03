@@ -12,7 +12,13 @@ import { AuthEffects } from './auth/store/auth.effects';
 import { reducers } from './reducers';
 
 export const appConfig: ApplicationConfig = {
-  providers: [authInterceptorProvider, provideRouter(routes), provideStore(reducers),
-    provideEffects([AuthEffects]), provideRouterStore(),
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }), provideHttpClient()],
+  providers: [
+    authInterceptorProvider,
+    provideRouter(routes),
+    provideStore(reducers),
+    provideEffects([AuthEffects]),
+    provideRouterStore(),
+    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
+    provideHttpClient(),
+  ],
 };

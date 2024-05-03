@@ -4,7 +4,7 @@ import {
   clearError,
   loginFail,
   loginStart,
-  loginSuccess,
+  loginSuccess, logout,
   signUpFail,
   signUpStart,
   signUpSuccess,
@@ -66,5 +66,14 @@ export const authReducer = createReducer(
       ...state,
       authError: null,
     }),
+  ),
+  on(
+    logout,
+    (state) => {
+      return {
+        ...state,
+        user: null
+      }
+    }
   ),
 )
