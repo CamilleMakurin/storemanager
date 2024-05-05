@@ -41,9 +41,40 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
-task buildUI {
+
+tasks.register('moveUiFiles', Copy) {
+
+    from layout.projectDirectory.file("src/main/resources/static/browser/favicon.ico")
+    layout.projectDirectory.file("src/main/resources/static/browser/index.html")
+    layout.projectDirectory.file("src/main/resources/static/browser/main-AIKBQBZ5.js")
+    layout.projectDirectory.file("src/main/resources/static/browser/polyfills-RT5I6R6G.js")
+    layout.projectDirectory.file("src/main/resources/static/browser/styles-5INURTSO.css")
+    into layout.projectDirectory.dir("src/main/resources/static")
+}
+
+tasks.register('buildui') {
+    exec {
+        workingDir "../webui"
+        if (System.getProperty("os.name").toUpperCase().contains("WINDOWS")) {
+            commandLine 'ng.cmd', 'build', '--output-path', '../server/src/main/resources/static'
+        } else {
+            commandLine 'ng', 'build', '--output-path', '../server/src/main/resources/static'
+        }
+    }
+
     exec {
         workingDir "."
-        commandLine 'cmd', '/c', 'build-ui.bat'
+        if (System.getProperty("os.name").toUpperCase().contains("WINDOWS")) {
+            commandLine 'cmd', '/c', 'move-ui-files.bat'
+        } else {
+            commandLine 'cmd', '/c', 'move-ui-file.sh'
+        }
     }
 }
+
+bootRun {
+    dependsOn 'buildui'
+    args = ["--spring.profiles.active=test"]
+}
+
+

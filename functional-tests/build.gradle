@@ -37,16 +37,16 @@ configurations {
 }
 
 task cucumberCli() {
-    dependsOn assemble, testClasses
+    dependsOn assemble, testClasses, ':server:bootRun'
     doLast {
         javaexec {
             main = "io.cucumber.core.cli.Main"
             classpath = configurations.cucumberRuntime + sourceSets.main.output + sourceSets.test.output
             args = [
                     '--plugin', 'pretty',
-                    '--plugin', 'html:target/cucumber-report.html',
+                    '--plugin', 'html:test-report/test-report.html',
                     '--glue', 'com.storemanager.storemanager',
-                    'functional-tests/src/test/resourcesd']
+                    'src/test/resources']
         }
     }
 }

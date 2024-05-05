@@ -78,3 +78,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# exclued any
+/server/src/main/resources/static
+/functional-tests/test-report
