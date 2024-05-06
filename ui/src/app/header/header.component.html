@@ -1,0 +1,14 @@
+<nav class="navbar navbar-default">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="#">Store Manager</a>
+        </div>
+        <ul class="nav navbar-nav">
+        </ul>
+        <ul class="nav navbar-nav navbar-right">
+            <li *ngIf="isAuthenticated">
+                <a (click)="onLogout()" style="cursor: pointer;">Logout</a>
+            </li>
+        </ul>
+    </div>
+</nav>

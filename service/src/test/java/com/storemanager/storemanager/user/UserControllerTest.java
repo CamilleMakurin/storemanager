@@ -1,5 +1,6 @@
 package com.storemanager.storemanager.user;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.tag.ProductTagController;
 import com.storemanager.storemanager.tag.ProductTagService;
@@ -39,19 +40,23 @@ class UserControllerTest {
 
 
     @Test
-    void createUser_success() {
+    void createUser_success() throws JsonProcessingException {
         User user = new User();
         when(userService.createUser(user)).thenReturn(user);
         when(tokenService.generateToken(user)).thenReturn("1234567890");
+
         ResponseEntity<String> response = userController.createUser(user);
+
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
-        assertThat(response.getBody()).isEqualTo("1234567890");
+        assertThat(response.getBody()).isEqualTo("{\"token\":\"1234567890\"}");
     }
 
     @Test
-    void createUser_exception() {
+    void createUser_exception() throws JsonProcessingException {
         doThrow(new StoreManagerException("Service error")).when(userService).createUser(any());
+
         ResponseEntity<String> response = userController.createUser(null);
+
         assertThat(response.getStatusCode()).isEqualTo(INTERNAL_SERVER_ERROR);
         assertThat(response.getBody()).contains("Service error");
     }
