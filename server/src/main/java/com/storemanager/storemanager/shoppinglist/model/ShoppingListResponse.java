@@ -1,7 +1,9 @@
 package com.storemanager.storemanager.shoppinglist.model;
 
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
 @Data
 public class ShoppingListResponse {
 

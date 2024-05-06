@@ -4,6 +4,7 @@ import com.storemanager.storemanager.exception.StoreManagerException;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Component;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Component
@@ -30,8 +31,7 @@ public class UserService {
                 && StringUtils.isNotEmpty(user.getPassword());
     }
 
-    public boolean credentialsMatch(User user) {
-        User existingUser = userRepository.findByName(user.getName());
-        return existingUser != null && existingUser.getPassword().equals(user.getPassword());
+    public Optional<User> getUserByName(String name) {
+        return Optional.ofNullable(userRepository.findByName(name));
     }
 }

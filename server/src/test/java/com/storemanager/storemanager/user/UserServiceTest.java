@@ -52,32 +52,6 @@ class UserServiceTest {
                 .withMessage("Invalid user. Username or password missing");
     }
 
-    @Test
-    void credentialsMatch_match() {
-        User user = getUser("userName", "123");
-        User existingUser = getUser("userName", "123");
-
-        when(userRepository.findByName("userName")).thenReturn(existingUser);
-        assertTrue(userService.credentialsMatch(user));
-    }
-
-    @Test
-    void credentialsMatch_dontMatch() {
-        User user = getUser("userName", "321");
-        User existingUser = getUser("userName", "123");
-
-        when(userRepository.findByName("userName")).thenReturn(existingUser);
-        assertFalse(userService.credentialsMatch(user));
-    }
-
-    @Test
-    void credentialsMatch_noUser() {
-        User user = getUser("userName", "321");
-
-        when(userRepository.findByName("userName")).thenReturn(null);
-        assertFalse(userService.credentialsMatch(user));
-    }
-
     private User getUser(String userName, String password) {
         return new User(UUID.randomUUID().toString(), userName, password);
     }

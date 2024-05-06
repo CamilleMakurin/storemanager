@@ -7,4 +7,4 @@ Feature: Shopping list feature
       | productName  | price | pricePerKg | source |
       | MockProduct8 | 8 eur | 8 eur/kg   | MOCK   |
       | MockProduct1 | 1 eur | 1 eur/kg   | MOCK   |
-      | MockProduct2 | 3 eur | 2 eur/kg   | MOCK   |
+      | MockProduct2 | 2 eur | 2 eur/kg   | MOCK   |

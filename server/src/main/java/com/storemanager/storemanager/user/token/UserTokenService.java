@@ -5,10 +5,7 @@ import com.storemanager.storemanager.user.User;
 import com.storemanager.storemanager.user.UserService;
 import org.springframework.stereotype.Component;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.UUID;
+import java.util.*;
 
 @Component
 public class UserTokenService {
@@ -22,11 +19,11 @@ public class UserTokenService {
     }
 
     public String generateToken(User user) {
-        if (!userService.credentialsMatch(user)) {
-            throw new StoreManagerException("Wrong username or password");
-        }
+        Optional<User> userOpt = userService.getUserByName(user.getName());
+        User existingUser = userOpt.filter(u -> u.getPassword().equals(user.getPassword()))
+                .orElseThrow(() -> new StoreManagerException("Wrong username or password"));
         String token = UUID.randomUUID().toString();
-        tokens.put(token, user);
+        tokens.put(token, existingUser);
         return token;
     }
 
