@@ -22,14 +22,23 @@ public class HttpClient {
         return restTemplate.exchange(url, HttpMethod.GET, requestEntity, tClass);
     }
 
-    public <T> ResponseEntity<T> doPost(String url, String body, Class<T> tClass) {
+    public <T> ResponseEntity<T> doPostWithBodyWithoutToken(String url, String body, Class<T> tClass) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         HttpEntity<String> requestEntity = new HttpEntity<>(body, headers);
         return restTemplate.exchange(url, HttpMethod.POST, requestEntity, tClass);
     }
 
-    public <T> ResponseEntity<T> doPost(String url, String token, String body, Class<T> tClass) {
+    public <T> ResponseEntity<T> doPost(String url, String token, Class<T> tClass) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Content-Type", "application/json");
+        headers.add("token", token);
+        HttpEntity<String> requestEntity = new HttpEntity<>(headers);
+        return restTemplate.exchange(url, HttpMethod.POST, requestEntity, tClass);
+    }
+
+
+    public <T> ResponseEntity<T> doPostWithBodyWithoutToken(String url, String token, String body, Class<T> tClass) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         headers.add("token", token);

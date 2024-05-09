@@ -24,4 +24,8 @@ public class ShoppingListValidator {
         assertEquals(3, products.size());
         productValidator.validateProducts(products, expectedValues);
     }
+
+    public void verifyShoppingListArchived(ShoppingList shoppingList){
+        assertEquals(ShoppingListStatus.EXECUTED, shoppingList.getStatus());
+    }
 }

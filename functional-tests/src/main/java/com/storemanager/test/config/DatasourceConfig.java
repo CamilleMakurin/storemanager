@@ -20,7 +20,6 @@ public class DatasourceConfig {
         sessionFactory.setDataSource(dataSource);
         sessionFactory.setPackagesToScan("com.storemanager.storemanager");
         sessionFactory.setHibernateProperties(additionalProperties());
-
         return sessionFactory;
     }
 
@@ -28,7 +27,6 @@ public class DatasourceConfig {
     HibernateTransactionManager transactionManager(SessionFactory sessionFactory) {
         HibernateTransactionManager transactionManager = new HibernateTransactionManager();
         transactionManager.setSessionFactory(sessionFactory);
-
         return transactionManager;
     }
 

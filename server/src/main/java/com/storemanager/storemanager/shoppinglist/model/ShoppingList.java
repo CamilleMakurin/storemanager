@@ -11,6 +11,7 @@ import java.util.List;
 
 @Data
 @Entity
+@Table(name = "shopping_list")
 public class ShoppingList {
 
     public ShoppingList(){

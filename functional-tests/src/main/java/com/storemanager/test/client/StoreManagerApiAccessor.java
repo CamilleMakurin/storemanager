@@ -8,7 +8,6 @@ import com.storemanager.storemanager.user.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import java.util.HashMap;
 import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
@@ -27,7 +26,7 @@ public class StoreManagerApiAccessor {
 
     public String login(String userName, String password) throws JsonProcessingException {
         User user = new User(userName, password);
-        ResponseEntity<String> response = httpClient.doPost(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
+        ResponseEntity<String> response = httpClient.doPostWithBodyWithoutToken(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         String body = response.getBody();
         assertNotNull(body);
@@ -46,13 +45,19 @@ public class StoreManagerApiAccessor {
     }
 
     public ShoppingListResponse createShoppingList(String userToken, String tags) {
-        ResponseEntity<ShoppingListResponse> response = httpClient.doPost(Endpoints.SHOPPING_LIST, userToken, tags, ShoppingListResponse.class);
+        ResponseEntity<ShoppingListResponse> response = httpClient.doPostWithBodyWithoutToken(Endpoints.SHOPPING_LIST, userToken, tags, ShoppingListResponse.class);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         return response.getBody();
     }
 
     public ShoppingListResponse getShoppingList(String userToken) {
         ResponseEntity<ShoppingListResponse> response = httpClient.doGet(Endpoints.SHOPPING_LIST, userToken, ShoppingListResponse.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response.getBody();
+    }
+
+    public ShoppingListResponse archiveShoppingList(String id, String userToken) {
+        ResponseEntity<ShoppingListResponse> response = httpClient.doPost(Endpoints.SHOPPING_LIST + "/" + id, userToken, ShoppingListResponse.class);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         return response.getBody();
     }
