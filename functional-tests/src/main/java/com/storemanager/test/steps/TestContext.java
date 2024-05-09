@@ -1,4 +1,4 @@
-package com.storemanager.storemanager.steps;
+package com.storemanager.test.steps;
 
 
 import lombok.Data;
@@ -26,21 +26,4 @@ public class TestContext {
 
     private String testToken;
     private Map<String, Object> response;
-
-
-  /*  public String getTestToken() {
-        return testToken;
-    }
-
-    public void setTestToken(String testToken) {
-        this.testToken = testToken;
-    }
-
-    public Map<String, Object> getResponse() {
-        return response;
-    }
-
-    public void setResponse(Map<String, Object> response) {
-        this.response = response;
-    }*/
 }

@@ -1,28 +1,23 @@
-package com.storemanager.storemanager.client;
+package com.storemanager.test.client;
 
-import com.storemanager.storemanager.product.model.promo.PromoApiResponse;
-import org.springframework.http.*;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
 
 public class HttpClient {
 
-    private RestTemplate restTemplate;
-    private static HttpClient instance;
+    private final RestTemplate restTemplate;
 
-    public static HttpClient getInstance() {
-        if (instance == null) {
-            instance = new HttpClient();
-        }
-        return instance;
+    public HttpClient(RestTemplate restTemplate) {
+        this.restTemplate = restTemplate;
     }
 
-    public HttpClient() {
-        this.restTemplate = new RestTemplate();
-    }
-
-    public <T> ResponseEntity<T> doGet(String url, Class<T> tClass) {
+    public <T> ResponseEntity<T> doGet(String url, String token, Class<T> tClass) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
+        headers.add("token", token);
         HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
         return restTemplate.exchange(url, HttpMethod.GET, requestEntity, tClass);
     }

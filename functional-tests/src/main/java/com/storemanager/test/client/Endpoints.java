@@ -1,4 +1,4 @@
-package com.storemanager.storemanager;
+package com.storemanager.test.client;
 
 public class Endpoints {
 
