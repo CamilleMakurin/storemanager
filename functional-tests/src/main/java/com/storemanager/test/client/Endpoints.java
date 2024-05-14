@@ -7,5 +7,7 @@ public class Endpoints {
 
     public static final String LOGIN = HOST + "/login";
     public static final String SHOPPING_LIST = HOST + "/shopping-list";
+    public static final String PRODUCT_SEARCH = HOST+ "/product/search";
+
 
 }

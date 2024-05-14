@@ -1,4 +1,3 @@
-asdf
 echo Moving UI files...
 cd src/main/resources/static/browser
 move *.* ..

@@ -4,6 +4,7 @@ import com.storemanager.storemanager.product.puller.MaximaProductPuller;
 import com.storemanager.storemanager.product.puller.ProductPuller;
 import com.storemanager.storemanager.product.puller.PromoProductPuller;
 import com.storemanager.storemanager.product.puller.RimiProductPuller;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
@@ -12,15 +13,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Configuration
-@Profile("prod")
+@Profile("!ftest")
 public class ProdConfiguration {
+
+    @Autowired
+    private RimiProductPuller rimiProductPuller;
+    @Autowired
+    private MaximaProductPuller maximaProductPuller;
+    @Autowired
+    private PromoProductPuller promoProductPuller;
 
     @Bean
     public List<ProductPuller> productPullers() {
+        System.out.println("Creating real product puller list");
         List<ProductPuller> productPullers = new ArrayList<>();
-        productPullers.add(new RimiProductPuller());
-        productPullers.add(new MaximaProductPuller());
-        productPullers.add(new PromoProductPuller());
+        productPullers.add(rimiProductPuller);
+        productPullers.add(maximaProductPuller);
+        productPullers.add(promoProductPuller);
         return productPullers;
     }
 

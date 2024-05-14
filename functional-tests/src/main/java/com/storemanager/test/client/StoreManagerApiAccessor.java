@@ -1,8 +1,8 @@
 package com.storemanager.test.client;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.storemanager.storemanager.product.ProductResponse;
 import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
 import com.storemanager.storemanager.user.User;
 import org.springframework.http.HttpStatus;
@@ -24,24 +24,9 @@ public class StoreManagerApiAccessor {
         this.mapper = new ObjectMapper();
     }
 
-    public String login(String userName, String password) throws JsonProcessingException {
+    public ResponseEntity<String> login(String userName, String password) throws JsonProcessingException {
         User user = new User(userName, password);
-        ResponseEntity<String> response = httpClient.doPostWithBodyWithoutToken(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
-        assertEquals(HttpStatus.OK, response.getStatusCode());
-        String body = response.getBody();
-        assertNotNull(body);
-        String token = extractToken(body);
-        return token;
-    }
-
-    private String extractToken(String body) throws JsonProcessingException {
-        TypeReference<Map<String, String>> typeRef = new TypeReference<>() {
-        };
-
-        Map<String, String> map = mapper.readValue(body, typeRef);
-        String token = map.get("token");
-        assertNotNull(token);
-        return token;
+        return httpClient.doPostWithBodyWithoutToken(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
     }
 
     public ShoppingListResponse createShoppingList(String userToken, String tags) {
@@ -60,5 +45,12 @@ public class StoreManagerApiAccessor {
         ResponseEntity<ShoppingListResponse> response = httpClient.doPost(Endpoints.SHOPPING_LIST + "/" + id, userToken, ShoppingListResponse.class);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         return response.getBody();
+    }
+
+    public ResponseEntity<ProductResponse> searchProducts(String userToken, String searchString, String source, String sourceLimit) {
+        return httpClient.doGetWithParams(Endpoints.PRODUCT_SEARCH + "?search={search}&source={source}&source-limit={source-limit}",
+                userToken,
+                Map.of("search", searchString, "source", source, "source-limit", sourceLimit),
+                ProductResponse.class);
     }
 }

@@ -11,6 +11,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+* Executable class to do puller quick testing and debug
+ */
 public class TestPuller {
 
     public static void main(String[] args) throws IOException {

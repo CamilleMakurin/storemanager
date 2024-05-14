@@ -1,6 +1,6 @@
 package com.storemanager.storemanager.configuration;
 
-import com.storemanager.storemanager.product.puller.MockProductPuller;
+import com.storemanager.storemanager.mock.MockProductPuller;
 import com.storemanager.storemanager.product.puller.ProductPuller;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,14 +16,14 @@ class TestConfigurationTest {
 
     private final ApplicationContextRunner contextRunner = new ApplicationContextRunner()
             .withUserConfiguration(TestConfiguration.class)
-            .withPropertyValues("spring.profiles.active=test");
+            .withPropertyValues("spring.profiles.active=ftest");
 
     @Test
     void productPullers_contextIsLoaded_productPullersBeanIsCreated() {
         contextRunner.run(context -> {
             assertThat(context).hasSingleBean(List.class);
             List<ProductPuller> productPullers = context.getBean(List.class);
-            assertThat(productPullers).hasSize(3);
+            assertThat(productPullers).hasSize(2);
             assertThat(productPullers).allMatch(puller -> puller instanceof MockProductPuller);
         });
     }

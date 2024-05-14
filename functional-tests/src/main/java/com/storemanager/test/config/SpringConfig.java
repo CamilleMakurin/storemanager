@@ -2,6 +2,7 @@ package com.storemanager.test.config;
 
 import com.storemanager.test.client.HttpClient;
 import com.storemanager.test.client.StoreManagerApiAccessor;
+import com.storemanager.test.steps.TestContext;
 import com.storemanager.test.validator.ShoppingListValidator;
 
 import org.springframework.context.annotation.Bean;
@@ -24,5 +25,10 @@ public class SpringConfig {
     @Bean
     public StoreManagerApiAccessor apiAccessor(HttpClient httpClient) {
         return new StoreManagerApiAccessor(httpClient);
+    }
+
+    @Bean
+    public TestContext testContext() {
+        return new TestContext();
     }
 }

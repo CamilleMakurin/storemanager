@@ -3,7 +3,6 @@ package com.storemanager.storemanager.shoppinglist;
 import static org.apache.commons.lang3.RandomStringUtils.randomAlphanumeric;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -81,18 +80,18 @@ class ShoppingListControllerTest {
     void archiveShoppingList_success() {
         String shoppingListId = randomAlphanumeric(5, 10);
 
-        ResponseEntity<ShoppingListResponse> response = shoppingListController.archiveShoppingList(shoppingListId);
+        ResponseEntity<ShoppingListResponse> response = shoppingListController.executeShoppingList(shoppingListId);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(200));
-        verify(shoppingListService).archiveShoppingList(shoppingListId);
+        verify(shoppingListService).executeShoppingList(shoppingListId);
     }
 
     @Test
     void archiveShoppingList_invalidId() {
         String shoppingListId = randomAlphanumeric(5, 10);
-        doThrow(new RuntimeException("Invalid ID")).when(shoppingListService).archiveShoppingList(shoppingListId);
+        doThrow(new RuntimeException("Invalid ID")).when(shoppingListService).executeShoppingList(shoppingListId);
 
-        ResponseEntity<ShoppingListResponse> response = shoppingListController.archiveShoppingList(shoppingListId);
+        ResponseEntity<ShoppingListResponse> response = shoppingListController.executeShoppingList(shoppingListId);
 
         assertThat(response.getStatusCode()).isEqualTo(HttpStatusCode.valueOf(500));
         assertThat(Objects.requireNonNull(response.getBody()).getError()).contains("Invalid ID");

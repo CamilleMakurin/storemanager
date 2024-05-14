@@ -9,7 +9,8 @@ public enum Source {
     RIMI,
     PROMO,
     MAXIMA,
-    MOCK,
+    MOCK1,
+    MOCK2,
     ABRANDS,
     MEGO;
 

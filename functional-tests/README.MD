@@ -10,7 +10,7 @@ Functional tests for storemanager server application based on cucumber.
 OR just run command from terminal:
 
 `
-./gradlew functional-tests:cucumberCli
+./gradlew functional-tests:runCucumberTests      THIS BITCH DOESNT WORK :(
 `
 
 ## SHORT CUCUMBER TUTORIAL

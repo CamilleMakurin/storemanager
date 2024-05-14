@@ -5,6 +5,9 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriComponentsBuilder;
+
+import java.util.Map;
 
 public class HttpClient {
 
@@ -20,6 +23,17 @@ public class HttpClient {
         headers.add("token", token);
         HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
         return restTemplate.exchange(url, HttpMethod.GET, requestEntity, tClass);
+    }
+
+    public <T> ResponseEntity<T> doGetWithParams(String url, String token, Map<String, String > params, Class<T> tClass) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Content-Type", "application/json");
+        headers.add("token", token);
+        HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
+
+        return restTemplate.exchange(url,
+                HttpMethod.GET, requestEntity, tClass,
+                params);
     }
 
     public <T> ResponseEntity<T> doPostWithBodyWithoutToken(String url, String body, Class<T> tClass) {

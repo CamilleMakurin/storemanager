@@ -7,7 +7,6 @@ import static java.util.UUID.randomUUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.anyList;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static com.storemanager.storemanager.util_test.ProductUtils.createMockProduct;
@@ -42,6 +41,9 @@ class ShoppingListServiceTest {
 
     @Mock
     private UserTokenService tokenService;
+
+    @Mock
+    private ShoppingListUtil shoppingListUtil;
 
     @InjectMocks
     private ShoppingListService shoppingListService;
@@ -158,7 +160,7 @@ class ShoppingListServiceTest {
         shoppingListToArchive.setUser(user);
         when(shoppingListRepository.findById(shoppingListId)).thenReturn(Optional.of(shoppingListToArchive));
 
-        shoppingListService.archiveShoppingList(shoppingListId);
+        shoppingListService.executeShoppingList(shoppingListId);
 
         assertThat(shoppingListToArchive.getStatus()).isEqualTo(ShoppingListStatus.EXECUTED);
         verify(shoppingListRepository).findById(shoppingListId);

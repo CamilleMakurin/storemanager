@@ -1,9 +1,12 @@
 package com.storemanager.test.steps;
 
 
+import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Data
@@ -25,5 +28,25 @@ public class TestContext {
     }
 
     private String testToken;
-    private Map<String, Object> response;
+    private Map<String, List<Object>> responses = new HashMap<>();
+
+
+    public Object getLastResponse(String key) {
+        List<Object> objects = responses.get(key);
+        return objects.get(objects.size() - 1);
+    }
+
+    public Object getPreviousResponse(String key) {
+        List<Object> objects = responses.get(key);
+        return objects.get(objects.size() - 2);
+    }
+
+    public void addResponse(String responseKey, Object shoppingListResponse) {
+        List<Object> list = responses.get(responseKey);
+        if (list == null) {
+            list = new ArrayList<>();
+        }
+        list.add(shoppingListResponse);
+        responses.put(responseKey, list);
+    }
 }

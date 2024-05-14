@@ -1,9 +1,7 @@
 package com.storemanager.storemanager.shoppinglist;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 import com.storemanager.storemanager.user.User;
 import com.storemanager.storemanager.user.token.UserTokenService;
@@ -20,16 +18,19 @@ public class ShoppingListService {
     private final ProductTagService productTagService;
     private final ShoppingListRepository shoppingListRepository;
     private final UserTokenService tokenService;
+    private final ShoppingListUtil shoppingListUtil;
 
-    public ShoppingListService(ProductTagService productTagService, ShoppingListRepository shoppingListRepository, UserTokenService tokenService) {
+    public ShoppingListService(ProductTagService productTagService, ShoppingListRepository shoppingListRepository,
+                               UserTokenService tokenService, ShoppingListUtil shoppingListUtil) {
         this.productTagService = productTagService;
         this.shoppingListRepository = shoppingListRepository;
         this.tokenService = tokenService;
+        this.shoppingListUtil = shoppingListUtil;
     }
 
     public ShoppingList prepareShoppingList(String productTagsString, String token) {
         archivePreviousList(token);
-        List<ProductTag> tags = productTagService.getTagsByTagName(convertToList(productTagsString));
+        List<ProductTag> tags = productTagService.getTagsByTagName(shoppingListUtil.convertToList(productTagsString));
         ShoppingList shoppingList = new ShoppingList();
         shoppingList.setStatus(ShoppingListStatus.ACTIVE);
         shoppingList.setId(UUID.randomUUID().toString());
@@ -55,13 +56,7 @@ public class ShoppingListService {
         return shoppingListRepository.findByStatusAndUserId(ShoppingListStatus.ACTIVE, user.getId());
     }
 
-    private List<String> convertToList(String productTagsString) {
-        return Arrays.stream(productTagsString.split(","))
-                .map(String::trim)
-                .collect(Collectors.toList());
-    }
-
-    public void archiveShoppingList(String shoppingListId) {
+    public void executeShoppingList(String shoppingListId) {
         shoppingListRepository.findById(shoppingListId)
                 .ifPresent(sl -> {
                     sl.setStatus(ShoppingListStatus.EXECUTED);

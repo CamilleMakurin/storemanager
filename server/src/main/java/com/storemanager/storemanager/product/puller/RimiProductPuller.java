@@ -11,6 +11,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.storemanager.storemanager.exception.StoreManagerException;
@@ -19,6 +20,7 @@ import com.storemanager.storemanager.product.model.ProductList;
 import com.storemanager.storemanager.product.model.Source;
 
 @Component
+@Profile("!ftest")
 public class RimiProductPuller implements ProductPuller {
 
     private final String BASE_URL = "https://www.rimi.lv/e-veikals/lv";

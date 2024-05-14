@@ -14,6 +14,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -25,6 +26,7 @@ import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.model.maxima.MaximaProduct;
 
 @Component
+@Profile("!ftest")
 public class MaximaProductPuller implements ProductPuller {
 
     public static final String NOT_FOUND_VALUE = "NOT_FOUND";

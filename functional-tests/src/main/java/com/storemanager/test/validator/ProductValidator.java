@@ -10,7 +10,8 @@ import static org.junit.Assert.assertEquals;
 
 public class ProductValidator {
 
-    public void validateProducts(List<Product> products, List<Map<String, String> >expectedValues) {
+    public void validateProducts(List<Product> products, List<Map<String, String>> expectedValues) {
+        assertEquals(expectedValues.size(), products.size());
         for (int i = 0; i < products.size(); i++) {
             assertProducts(products.get(i), expectedValues.get(i));
         }
@@ -21,5 +22,21 @@ public class ProductValidator {
         assertEquals(expectedValues.get("price"), product.getPrice());
         assertEquals(expectedValues.get("pricePerKg"), product.getPricePerKg());
         assertEquals(expectedValues.get("source"), product.getSource().name());
+    }
+
+    public void validateProductsFull(List<Product> products, List<Map<String, String>> expectedValues) {
+        assertEquals(expectedValues.size(), products.size());
+        for (int i = 0; i < products.size(); i++) {
+            assertProductFull(products.get(i), expectedValues.get(i));
+        }
+    }
+
+    private void assertProductFull(Product product, Map<String, String> expectedValues) {
+        assertEquals(expectedValues.get("id"), product.getId());
+        assertEquals(expectedValues.get("productName"), product.getName());
+        assertEquals(expectedValues.get("price"), product.getPrice());
+        assertEquals(expectedValues.get("pricePerKg"), product.getPricePerKg());
+        assertEquals(expectedValues.get("source"), product.getSource().name());
+        assertEquals(expectedValues.get("imageLink"), product.getImageLink());
     }
 }

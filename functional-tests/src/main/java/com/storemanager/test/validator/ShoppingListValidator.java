@@ -21,11 +21,11 @@ public class ShoppingListValidator {
     public void validateShoppingList(ShoppingList shoppingList, List<Map<String, String>> expectedValues){
         assertEquals(ShoppingListStatus.ACTIVE, shoppingList.getStatus());
         List<Product> products = shoppingList.getProducts();
-        assertEquals(3, products.size());
+        assertEquals(expectedValues.size(), products.size());
         productValidator.validateProducts(products, expectedValues);
     }
 
-    public void verifyShoppingListArchived(ShoppingList shoppingList){
-        assertEquals(ShoppingListStatus.EXECUTED, shoppingList.getStatus());
+    public void verifyShoppingListArchivedWithStatus(ShoppingList shoppingList, ShoppingListStatus status){
+        assertEquals(status, shoppingList.getStatus());
     }
 }

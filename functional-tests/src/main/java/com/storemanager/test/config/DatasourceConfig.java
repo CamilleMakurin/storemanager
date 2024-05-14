@@ -34,8 +34,8 @@ public class DatasourceConfig {
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         dataSource.setDriverClassName("com.mysql.jdbc.Driver");
-        dataSource.setUrl("jdbc:mysql://localhost:3306/storemanager_test");
-        dataSource.setUsername("storemanager_test");
+        dataSource.setUrl("jdbc:mysql://localhost:3306/storemanager_ftest");
+        dataSource.setUsername("storemanager_ftest");
         dataSource.setPassword("storemanager321");
         return dataSource;
     }

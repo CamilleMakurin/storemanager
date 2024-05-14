@@ -19,7 +19,7 @@ import static org.junit.Assert.assertEquals;
 
 public class ShoppingListSteps extends SpringCucumberTest {
 
-    private String currentScenarioName;
+    private String scenarioName;
 
     private final StoreManagerApiAccessor apiAccessor;
     private final ShoppingListValidator shoppingListValidator;
@@ -35,26 +35,25 @@ public class ShoppingListSteps extends SpringCucumberTest {
     public void before(Scenario scenario) {
         String scenarioName = scenario.getName();
         TestContext.init(scenarioName);
-        currentScenarioName = scenarioName;
+        this.scenarioName = scenarioName;
     }
 
-    @Given("shopping list is requested from tags {string}")
+    @Given("shopping list creation is requested from tags {string}")
     public void createShoppingList(String tags) {
-        ShoppingListResponse shoppingListResponse = apiAccessor.createShoppingList(TestContext.getContext(currentScenarioName).getTestToken(), tags);
-        TestContext.getContext(currentScenarioName).setResponse(Map.of("createShoppingListResponse", shoppingListResponse));
+        ShoppingListResponse shoppingListResponse = apiAccessor.createShoppingList(TestContext.getContext(scenarioName).getTestToken(), tags);
+        TestContext.getContext(scenarioName).addResponse("createShoppingListResponse", shoppingListResponse);
     }
 
     @Given("user requests existing shopping list")
     public void getExistingShoppingList() {
-        ShoppingListResponse shoppingListResponse = apiAccessor.getShoppingList(TestContext.getContext(currentScenarioName).getTestToken());
-        TestContext.getContext(currentScenarioName).setResponse(Map.of("getShoppingListResponse", shoppingListResponse));
+        ShoppingListResponse shoppingListResponse = apiAccessor.getShoppingList(TestContext.getContext(scenarioName).getTestToken());
+        TestContext.getContext(scenarioName).addResponse("getShoppingListResponse", shoppingListResponse);
     }
 
     @Given("shopping list with status {string} is returned with products as map")
     public void verifyReturnedShoppingList(String status, DataTable table) {
         List<Map<String, String>> expectedValues = table.asMaps(String.class, String.class);
-        Map<String, Object> response = TestContext.getContext(currentScenarioName).getResponse();
-        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) response.get("getShoppingListResponse");
+        ShoppingListResponse shoppingListResponse = (ShoppingListResponse)TestContext.getContext(scenarioName).getLastResponse("getShoppingListResponse");
         ShoppingList shoppingList = shoppingListResponse.getShoppingList();
         shoppingListValidator.validateShoppingList(shoppingList, expectedValues);
     }
@@ -62,28 +61,34 @@ public class ShoppingListSteps extends SpringCucumberTest {
     @Given("shopping list with status {string} is created with products as map")
     public void verifyShoppingList(String status, DataTable table) {
         List<Map<String, String>> expectedValues = table.asMaps(String.class, String.class);
-        Map<String, Object> response = TestContext.getContext(currentScenarioName).getResponse();
-        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) response.get("createShoppingListResponse");
+        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) TestContext.getContext(scenarioName).getLastResponse("createShoppingListResponse");
         ShoppingList shoppingList = shoppingListResponse.getShoppingList();
         shoppingListValidator.validateShoppingList(shoppingList, expectedValues);
     }
 
     @Given("user archives shopping list")
     public void archiveShoppingList() {
-        Map<String, Object> response = TestContext.getContext(currentScenarioName).getResponse();
-        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) response.get("createShoppingListResponse");
+        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) TestContext.getContext(scenarioName).getLastResponse("createShoppingListResponse");
         ShoppingList shoppingList = shoppingListResponse.getShoppingList();
         String shoppingListId = shoppingList.getId();
-        apiAccessor.archiveShoppingList(shoppingListId, TestContext.getContext(currentScenarioName).getTestToken());
+        apiAccessor.archiveShoppingList(shoppingListId, TestContext.getContext(scenarioName).getTestToken());
     }
 
     @Given("shopping list is archived and has status EXECUTED")
-    public void verifyListArchived() {
-        Map<String, Object> response = TestContext.getContext(currentScenarioName).getResponse();
-        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) response.get("createShoppingListResponse");
+    public void verifyListArchivedWithStatusEXECUTED() {
+        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) TestContext.getContext(scenarioName).getLastResponse("createShoppingListResponse");
         ShoppingList shoppingList = shoppingListResponse.getShoppingList();
         String shoppingListId = shoppingList.getId();
         ShoppingList fromDb = shoppingListDao.get(shoppingListId);
-        shoppingListValidator.verifyShoppingListArchived(fromDb);
+        shoppingListValidator.verifyShoppingListArchivedWithStatus(fromDb, ShoppingListStatus.EXECUTED);
+    }
+
+    @Given("previous shopping list gets archived and has status INACTIVE")
+    public void verifyListArchivedWithStatusIANCTIVE(){
+        ShoppingListResponse shoppingListResponse = (ShoppingListResponse) TestContext.getContext(scenarioName).getPreviousResponse("createShoppingListResponse");
+        ShoppingList shoppingList = shoppingListResponse.getShoppingList();
+        String shoppingListId = shoppingList.getId();
+        ShoppingList fromDb = shoppingListDao.get(shoppingListId);
+        shoppingListValidator.verifyShoppingListArchivedWithStatus(fromDb, ShoppingListStatus.INACTIVE);
     }
 }

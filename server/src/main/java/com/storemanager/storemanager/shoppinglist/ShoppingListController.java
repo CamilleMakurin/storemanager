@@ -1,6 +1,5 @@
 package com.storemanager.storemanager.shoppinglist;
 
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -50,9 +49,9 @@ public class ShoppingListController {
     }
 
     @PostMapping(value = "/shopping-list/{shoppingListId}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ShoppingListResponse> archiveShoppingList(@PathVariable String shoppingListId) {
+    public ResponseEntity<ShoppingListResponse> executeShoppingList(@PathVariable String shoppingListId) {
         try {
-            shoppingListService.archiveShoppingList(shoppingListId);
+            shoppingListService.executeShoppingList(shoppingListId);
             return ResponseEntity
                     .ok()
                     .build();

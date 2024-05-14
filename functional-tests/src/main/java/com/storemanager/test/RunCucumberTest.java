@@ -9,7 +9,7 @@ import org.junit.runner.RunWith;
         plugin = {"pretty", "html:test-report/test-report.html"},
         features = {"src/main/resources"},
         glue = "com.storemanager.test"
-        //,tags = "@ALL"
+        //,tags = "@mytest"
 )
 public class RunCucumberTest {
 }

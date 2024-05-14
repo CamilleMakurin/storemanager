@@ -7,6 +7,7 @@ import com.storemanager.storemanager.product.model.promo.ProductPromo;
 import com.storemanager.storemanager.product.model.promo.PromoApiResponse;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -19,6 +20,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Component
+@Profile("!ftest")
 public class PromoProductPuller implements ProductPuller {
     @Getter
     private static final String API_URL_FORMAT = "https://m-lv-epromo.sanitex.org/api/v2/web_inventory/search?search=%s&count=1000&page=1";
