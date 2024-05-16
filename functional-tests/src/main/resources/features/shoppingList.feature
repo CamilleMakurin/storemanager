@@ -9,7 +9,6 @@ Feature: Shopping list feature
       | MockProduct1 | 1 eur | 1 eur/kg   | MOCK1  |
       | MockProduct2 | 2 eur | 2 eur/kg   | MOCK1  |
 
-
   Scenario: User retrieves existing shopping list
     Given user is logged in with username "testUser1" and with password "testUser1Pswrd"
     Given shopping list creation is requested from tags "testUser1_tag1,testUser1_tag2,testUser1_tag3"

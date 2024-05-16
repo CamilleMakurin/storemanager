@@ -1,7 +1,11 @@
 package com.storemanager.storemanager.configuration;
 
 import com.storemanager.storemanager.mock.MockProductPuller;
-import com.storemanager.storemanager.mock.SearchResult1;
+import com.storemanager.storemanager.mock.test1.SearchResult1;
+import com.storemanager.storemanager.mock.test2.SearchResult2;
+import com.storemanager.storemanager.mock.test2.SearchResult3;
+import com.storemanager.storemanager.mock.test3.SearchResult4;
+import com.storemanager.storemanager.mock.test3.SearchResult5;
 import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.puller.ProductPuller;
 import org.springframework.context.annotation.Bean;
@@ -22,9 +26,11 @@ public class TestConfiguration {
         List<ProductPuller> productPullers = new ArrayList<>();
         productPullers.add(new MockProductPuller(Source.MOCK1,
                 List.of(
-                        new SearchResult1()
+                        new SearchResult1(), new SearchResult2(), new SearchResult4()
                 )));
-        productPullers.add(new MockProductPuller(Source.MOCK2, Collections.emptyList()));
+        productPullers.add(new MockProductPuller(Source.MOCK2, List.of(
+                new SearchResult3(), new SearchResult5()
+        )));
         return productPullers;
     }
 }

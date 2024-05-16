@@ -1,0 +1,34 @@
+package com.storemanager.storemanager.mock.test2;
+
+import com.storemanager.storemanager.mock.MockProductSearchResult;
+import com.storemanager.storemanager.product.model.Product;
+import com.storemanager.storemanager.product.model.ProductList;
+import com.storemanager.storemanager.product.model.Source;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class SearchResult3 implements MockProductSearchResult {
+
+    @Override
+    public String getSearchString() {
+        return "test2";
+    }
+
+    @Override
+    public ProductList getProductList() {
+
+        System.out.println("Calling mock product puller");
+        List<Product> products = new ArrayList<>();
+        Product product1 = new Product();
+        product1.setId("100002");
+        product1.setSource(Source.MOCK2);
+        product1.setName("Mock product2");
+        product1.setPricePerKg("2 eur/kg");
+        product1.setPrice("2 eur");
+        product1.setImageLink("https://rimibaltic-res.cloudinary.com/image/upload/b_white,c_limit,dpr_1.0,f_auto,q_auto:low,w_350/d_ecommerce:backend-fallback.png/MAT_270939_KGM_LV");
+        products.add(product1);
+
+        return new ProductList(products);
+    }
+}

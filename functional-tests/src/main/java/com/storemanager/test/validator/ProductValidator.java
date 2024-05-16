@@ -3,6 +3,7 @@ package com.storemanager.test.validator;
 import com.storemanager.storemanager.product.model.Product;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -26,9 +27,11 @@ public class ProductValidator {
 
     public void validateProductsFull(List<Product> products, List<Map<String, String>> expectedValues) {
         assertEquals(expectedValues.size(), products.size());
-        for (int i = 0; i < products.size(); i++) {
-            assertProductFull(products.get(i), expectedValues.get(i));
-        }
+        Map<String, Integer> idIndexMap = ValidatorUtil.createIdIndexMap(products, expectedValues);
+
+        expectedValues.stream()
+                .map(m -> idIndexMap.get(m.get("id")))
+                .forEach(index -> assertProductFull(products.get(index), expectedValues.get(index)));
     }
 
     private void assertProductFull(Product product, Map<String, String> expectedValues) {

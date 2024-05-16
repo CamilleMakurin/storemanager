@@ -1,7 +1,7 @@
 package com.storemanager.storemanager.product.puller;
 
 import com.storemanager.storemanager.mock.MockProductPuller;
-import com.storemanager.storemanager.mock.SearchResult1;
+import com.storemanager.storemanager.mock.test1.SearchResult1;
 import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.product.model.ProductList;
 import com.storemanager.storemanager.product.model.Source;
