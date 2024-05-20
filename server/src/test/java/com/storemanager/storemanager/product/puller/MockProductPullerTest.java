@@ -34,7 +34,7 @@ public class MockProductPullerTest {
                         new SearchResult1()
                 ));
 
-        ProductList productList = mockProductPuller.pullProducts("searchResult1");
+        ProductList productList = mockProductPuller.pullProducts("test1");
 
         assertThat(productList.size()).isEqualTo(5);
     }
@@ -46,7 +46,7 @@ public class MockProductPullerTest {
                         new SearchResult1()
                 ));
 
-        ProductList productList = mockProductPuller.pullProducts("searchResult1");
+        ProductList productList = mockProductPuller.pullProducts("test1");
         List<Product> products = productList.getProducts();
 
         for (int i = 1; i < 6; i++) {
@@ -67,7 +67,7 @@ public class MockProductPullerTest {
                 List.of(
                         new SearchResult1()
                 ));
-        String search = "searchResult1";
+        String search = "test1";
         mockProductPuller.setSearch(search);
 
         ProductList productList = mockProductPuller.call();
