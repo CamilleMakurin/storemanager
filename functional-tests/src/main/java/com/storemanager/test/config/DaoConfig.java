@@ -1,6 +1,8 @@
 package com.storemanager.test.config;
 
+import com.storemanager.test.dao.ProductTagDao;
 import com.storemanager.test.dao.ShoppingListDao;
+import com.storemanager.test.dao.UserDao;
 import org.hibernate.SessionFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -9,7 +11,17 @@ import org.springframework.context.annotation.Configuration;
 public class DaoConfig {
 
     @Bean
-    public ShoppingListDao shoppingListDao(SessionFactory sessionFactory){
+    public ShoppingListDao shoppingListDao(SessionFactory sessionFactory) {
         return new ShoppingListDao(sessionFactory);
+    }
+
+    @Bean
+    public ProductTagDao productTagDao(SessionFactory sessionFactory) {
+        return new ProductTagDao(sessionFactory);
+    }
+
+    @Bean
+    public UserDao userDao(SessionFactory sessionFactory) {
+        return new UserDao(sessionFactory);
     }
 }

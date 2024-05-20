@@ -10,8 +10,8 @@ import org.springframework.context.annotation.Configuration;
 public class ValidatorConfig {
 
     @Bean
-    public ProductTagValidator productTagValidator() {
-        return new ProductTagValidator();
+    public ProductTagValidator productTagValidator(ProductValidator productValidator) {
+        return new ProductTagValidator(productValidator);
     }
 
     @Bean

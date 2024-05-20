@@ -19,12 +19,19 @@ import java.util.List;
 @AllArgsConstructor
 @Data
 @Entity
+@Table(name = "product_tag")
 public class ProductTag {
 
     @Id
     private String id;
+    @Column(name = "tag_name")
     private String tagName;
-    @ManyToMany(targetEntity = Product.class)
+    @ManyToMany(targetEntity = Product.class, fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "product_tag_products",
+            joinColumns = @JoinColumn(name = "product_tag_id"),
+            inverseJoinColumns = @JoinColumn(name = "products_id")
+    )
     private List<Product> products;
     @ManyToOne(targetEntity = User.class)
     private User user;

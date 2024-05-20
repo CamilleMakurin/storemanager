@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.storemanager.storemanager.product.ProductResponse;
 import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
+import com.storemanager.storemanager.tag.model.ProductTagDto;
 import com.storemanager.storemanager.user.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,11 +27,11 @@ public class StoreManagerApiAccessor {
 
     public ResponseEntity<String> login(String userName, String password) throws JsonProcessingException {
         User user = new User(userName, password);
-        return httpClient.doPostWithBodyWithoutToken(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
+        return httpClient.doPostWithBodyWithToken(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
     }
 
     public ShoppingListResponse createShoppingList(String userToken, String tags) {
-        ResponseEntity<ShoppingListResponse> response = httpClient.doPostWithBodyWithoutToken(Endpoints.SHOPPING_LIST, userToken, tags, ShoppingListResponse.class);
+        ResponseEntity<ShoppingListResponse> response = httpClient.doPostWithBodyWithToken(Endpoints.SHOPPING_LIST, userToken, tags, ShoppingListResponse.class);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         return response.getBody();
     }
@@ -52,5 +53,22 @@ public class StoreManagerApiAccessor {
                 userToken,
                 Map.of("search", searchString, "source", source, "source-limit", sourceLimit),
                 ProductResponse.class);
+    }
+
+    public ResponseEntity<String> getProductTags(String testToken) {
+        ResponseEntity<String> response = httpClient.doGet(Endpoints.PRODUCT_TAG, testToken, String.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response;
+    }
+
+    public ResponseEntity<String> createProductTag(String testToken, ProductTagDto dto) throws JsonProcessingException {
+        ResponseEntity<String> response = httpClient.doPostWithBody(Endpoints.PRODUCT_TAG, testToken, mapper.writeValueAsString(dto), String.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response;
+    }
+
+    public ResponseEntity<String> createUser(String userName, String password) throws JsonProcessingException {
+        User user = new User(userName, password);
+        return httpClient.doPostWithBodyWithToken(Endpoints.USER_REGISTRATION, mapper.writeValueAsString(user), String.class);
     }
 }

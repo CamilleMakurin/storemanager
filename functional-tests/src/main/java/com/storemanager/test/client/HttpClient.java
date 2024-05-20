@@ -5,7 +5,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.Map;
 
@@ -36,7 +35,7 @@ public class HttpClient {
                 params);
     }
 
-    public <T> ResponseEntity<T> doPostWithBodyWithoutToken(String url, String body, Class<T> tClass) {
+    public <T> ResponseEntity<T> doPostWithBodyWithToken(String url, String body, Class<T> tClass) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         HttpEntity<String> requestEntity = new HttpEntity<>(body, headers);
@@ -51,8 +50,16 @@ public class HttpClient {
         return restTemplate.exchange(url, HttpMethod.POST, requestEntity, tClass);
     }
 
+    public <T> ResponseEntity<T> doPostWithBody(String url, String token,  String body, Class<T> tClass) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Content-Type", "application/json");
+        headers.add("token", token);
+        HttpEntity<String> requestEntity = new HttpEntity<>(body, headers);
+        return restTemplate.exchange(url, HttpMethod.POST, requestEntity, tClass);
+    }
 
-    public <T> ResponseEntity<T> doPostWithBodyWithoutToken(String url, String token, String body, Class<T> tClass) {
+
+    public <T> ResponseEntity<T> doPostWithBodyWithToken(String url, String token, String body, Class<T> tClass) {
         HttpHeaders headers = new HttpHeaders();
         headers.add("Content-Type", "application/json");
         headers.add("token", token);
