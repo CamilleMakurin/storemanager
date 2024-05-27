@@ -3,6 +3,7 @@ package com.storemanager.test.steps;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.test.SpringCucumberTest;
 import com.storemanager.test.client.StoreManagerApiAccessor;
 import com.storemanager.test.util.TestUtil;
@@ -40,7 +41,8 @@ public class LoginSteps extends SpringCucumberTest {
 
     @Given("user is logged in with username {string} and with password {string}")
     public void login(String userName, String password) throws JsonProcessingException {
-        ResponseEntity<String> response = apiAccessor.login(userName, password);
+        User user = new User(userName, password);
+        ResponseEntity<String> response = apiAccessor.login(user);
         assertEquals(HttpStatus.OK, response.getStatusCode());
         String body = response.getBody();
         assertNotNull(body);
@@ -48,13 +50,15 @@ public class LoginSteps extends SpringCucumberTest {
         assertNotNull(token);
         TestContext context = TestContext.init(currentScenarioName);
         context.setTestToken(token);
+        context.setLoggedInUser(user);
     }
 
     @Given("user logs in with username {string} and with password {string}")
     public void tryLogin(String userName, String password) throws JsonProcessingException {
         ResponseEntity<String> response = null;
         try{
-            response = apiAccessor.login(userName, password);
+            User user = new User(userName, password);
+            response = apiAccessor.login(user);
             TestContext context = TestContext.getContext(currentScenarioName);
             context.addResponse("login", response);
         }catch (HttpServerErrorException e){

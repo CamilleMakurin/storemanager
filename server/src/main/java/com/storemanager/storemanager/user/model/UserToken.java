@@ -1,6 +1,6 @@
-package com.storemanager.storemanager.user.token;
+package com.storemanager.storemanager.user.model;
 
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.model.User;
 import lombok.Data;
 
 @Data

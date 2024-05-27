@@ -1,7 +1,7 @@
 package com.storemanager.test.steps;
 
 
-import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
+import com.storemanager.storemanager.user.model.User;
 import lombok.Data;
 
 import java.util.ArrayList;
@@ -29,6 +29,7 @@ public class TestContext {
 
     private String testToken;
     private Map<String, List<Object>> responses = new HashMap<>();
+    private User loggedInUser;
 
 
     public Object getLastResponse(String key) {
@@ -48,5 +49,9 @@ public class TestContext {
         }
         list.add(shoppingListResponse);
         responses.put(responseKey, list);
+    }
+
+    public void setLoggedInUser(User user) {
+        loggedInUser = user;
     }
 }

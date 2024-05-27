@@ -18,5 +18,33 @@ Feature: ProductTag feature
     Then product tag is created
     Then do product tag clean up
 
+  Scenario: User requests all tags that were created by other user
+    Given user is logged in with username "testUser1" and with password "testUser1Pswrd"
+    When user adds user to new group
+      | id                                   | name      | password   | role |
+      | c4ec1e7b-ba28-4f04-91e1-61fc1b96f169 | testUser3 | ********** | USER |
+    And user logs in with username "testUser3" and with password "testUser3Pswrd"
+    And user requests product tags
+    Then list of product tags is returned
+      | tagName        |
+      | testUser1_tag1 |
+      | testUser1_tag2 |
+      | testUser1_tag3 |
+    Then clean up user group
 
-
+  Scenario: User requests all tags that were created by other user while having own tags
+    Given user is logged in with username "testUser1" and with password "testUser1Pswrd"
+    When user adds user to new group
+      | id                                   | name      | password   | role |
+      | 32c533ff-8ee8-4822-85ab-90de8040105f | testUser2 | ********** | USER |
+    And user logs in with username "testUser2" and with password "testUser2Pswrd"
+    And user requests product tags
+    Then list of product tags is returned
+      | tagName        |
+      | testUser1_tag1 |
+      | testUser1_tag2 |
+      | testUser1_tag3 |
+      | testUser2_tag1 |
+      | testUser2_tag2 |
+      | testUser2_tag3 |
+    Then clean up user group

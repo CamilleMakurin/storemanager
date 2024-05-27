@@ -2,20 +2,19 @@ package com.storemanager.storemanager.shoppinglist.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.model.User;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Data
 @Entity
+@NoArgsConstructor
 @Table(name = "shopping_list")
 public class ShoppingList {
-
-    public ShoppingList(){
-    }
 
     @Id
     private String id;

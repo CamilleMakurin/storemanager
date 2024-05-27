@@ -5,10 +5,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.storemanager.storemanager.product.ProductResponse;
 import com.storemanager.storemanager.shoppinglist.model.ShoppingListResponse;
 import com.storemanager.storemanager.tag.model.ProductTagDto;
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.UserResponse;
+import com.storemanager.storemanager.user.model.User;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.Assert.assertEquals;
@@ -25,8 +28,7 @@ public class StoreManagerApiAccessor {
         this.mapper = new ObjectMapper();
     }
 
-    public ResponseEntity<String> login(String userName, String password) throws JsonProcessingException {
-        User user = new User(userName, password);
+    public ResponseEntity<String> login(User user) throws JsonProcessingException {
         return httpClient.doPostWithBodyWithToken(Endpoints.LOGIN, mapper.writeValueAsString(user), String.class);
     }
 
@@ -70,5 +72,25 @@ public class StoreManagerApiAccessor {
     public ResponseEntity<String> createUser(String userName, String password) throws JsonProcessingException {
         User user = new User(userName, password);
         return httpClient.doPostWithBodyWithToken(Endpoints.USER_REGISTRATION, mapper.writeValueAsString(user), String.class);
+    }
+
+    public ResponseEntity<UserResponse> getUsers(String token) {
+        ResponseEntity<UserResponse> response = httpClient.doGet(Endpoints.USER, token, UserResponse.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response;
+    }
+
+    public ResponseEntity<UserResponse> getUsersWithQuery(String token, String query) {
+        Map<String, String> params = new HashMap<>();
+        params.put("q", query);
+        ResponseEntity<UserResponse> response = httpClient.doGetWithParams(Endpoints.USER, token, params, UserResponse.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response;
+    }
+
+    public ResponseEntity<String> createUserGroup(User user, String token) throws JsonProcessingException {
+        ResponseEntity<String> response = httpClient.doPostWithBody(Endpoints.USER_GROUP, token, mapper.writeValueAsString(user), String.class);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        return response;
     }
 }

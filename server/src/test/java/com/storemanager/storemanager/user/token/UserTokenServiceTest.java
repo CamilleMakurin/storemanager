@@ -1,8 +1,9 @@
 package com.storemanager.storemanager.user.token;
 
 import com.storemanager.storemanager.exception.StoreManagerException;
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.user.UserService;
+import com.storemanager.storemanager.user.model.UserRole;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -75,6 +76,6 @@ class UserTokenServiceTest {
     }
 
     private User getUser(String userName, String password) {
-        return new User(UUID.randomUUID().toString(), userName, password);
+        return new User(UUID.randomUUID().toString(), userName, password, UserRole.USER);
     }
 }

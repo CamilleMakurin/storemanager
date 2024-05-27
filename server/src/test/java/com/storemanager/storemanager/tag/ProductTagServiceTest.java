@@ -16,7 +16,8 @@ import static com.storemanager.storemanager.util_test.ProductUtils.createMockPro
 
 import java.util.List;
 
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.UserGroupService;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.user.token.UserTokenService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,6 +43,9 @@ class ProductTagServiceTest {
     @Mock
     private UserTokenService tokenService;
 
+    @Mock
+    private UserGroupService userGroupService;
+
     @InjectMocks
     private ProductTagService productTagService;
 
@@ -58,12 +62,13 @@ class ProductTagServiceTest {
     @Test
     void getTags_retrievesTags() {
         List<ProductTag> expectedTags = of(createMockProductTag(), createMockProductTag());
-        when(productTagRepository.findByUserId(userId)).thenReturn(expectedTags);
+        when(productTagRepository.findByUserIdIn(List.of(userId))).thenReturn(expectedTags);
         when(tokenService.resolveUser(any())).thenReturn(user);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
         List<ProductTag> result = productTagService.getTags(token);
 
         assertThat(result).isEqualTo(expectedTags);
-        verify(productTagRepository).findByUserId(userId);
+        verify(productTagRepository).findByUserIdIn(List.of(userId));
     }
 
     @Test
@@ -71,8 +76,9 @@ class ProductTagServiceTest {
         ProductTagDto productTagDto = createMockProductTagDto();
         List<Product> productList = of(createMockProduct(), createMockProduct());
         productTagDto.setProducts(productList);
-        when(productTagRepository.findByTagNameAndUserId(anyString(), anyString())).thenReturn(null);
+        when(productTagRepository.findByTagNameAndUserIdIn(anyString(), anyList())).thenReturn(null);
         when(tokenService.resolveUser(any())).thenReturn(user);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
         productTagService.createProductTag(productTagDto, token);
 
         verify(productTagRepository).save(any(ProductTag.class));
@@ -85,8 +91,9 @@ class ProductTagServiceTest {
         productTagDto.setProducts(productList);
 
         ProductTag existingTag = createMockProductTag(1);
-        when(productTagRepository.findByTagNameAndUserId(anyString(), anyString())).thenReturn(existingTag);
+        when(productTagRepository.findByTagNameAndUserIdIn(anyString(), anyList())).thenReturn(existingTag);
         when(tokenService.resolveUser(any())).thenReturn(user);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
         productTagService.createProductTag(productTagDto, token);
 
         verify(productTagRepository).save(any(ProductTag.class));

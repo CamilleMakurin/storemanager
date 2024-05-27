@@ -3,7 +3,8 @@ package com.storemanager.storemanager.tag;
 import java.util.List;
 import java.util.UUID;
 
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.UserGroupService;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.user.token.UserTokenService;
 import org.springframework.stereotype.Component;
 
@@ -18,16 +19,18 @@ public class ProductTagService {
     private final ProductTagRepository productTagRepository;
     private final ProductRepository productRepository;
     private final UserTokenService tokenService;
+    private final UserGroupService userGroupService;
 
-    public ProductTagService(ProductTagRepository productTagRepository, ProductRepository productRepository, UserTokenService tokenService) {
+    public ProductTagService(ProductTagRepository productTagRepository, ProductRepository productRepository,
+                             UserTokenService tokenService, UserGroupService userGroupService) {
         this.productTagRepository = productTagRepository;
         this.productRepository = productRepository;
         this.tokenService = tokenService;
+        this.userGroupService = userGroupService;
     }
 
     public List<ProductTag> getTags(String token) {
-        User user = tokenService.resolveUser(token);
-        return productTagRepository.findByUserId(user.getId());
+        return productTagRepository.findByUserIdIn(userGroupService.getGroupMemberIds(tokenService.resolveUser(token)));
     }
 
     /**
@@ -40,7 +43,7 @@ public class ProductTagService {
         User user = tokenService.resolveUser(token);
         String tag = dto.getTags();
         //if tag exists  - update products, else create new tag
-        ProductTag theTag = productTagRepository.findByTagNameAndUserId(tag, user.getId());
+        ProductTag theTag = productTagRepository.findByTagNameAndUserIdIn(tag, userGroupService.getGroupMemberIds(user));
         List<Product> newProducts = dto.getProducts();
         saveNewProducts(newProducts);
 

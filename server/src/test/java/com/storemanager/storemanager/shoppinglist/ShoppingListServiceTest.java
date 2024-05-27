@@ -15,7 +15,8 @@ import static com.storemanager.storemanager.util_test.ProductUtils.createMockPro
 import java.util.List;
 import java.util.Optional;
 
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.UserGroupService;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.user.token.UserTokenService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +36,9 @@ class ShoppingListServiceTest {
 
     @Mock
     private ProductTagService productTagService;
+
+    @Mock
+    private UserGroupService userGroupService;
 
     @Mock
     private ShoppingListRepository shoppingListRepository;
@@ -82,6 +86,7 @@ class ShoppingListServiceTest {
         productTag3.setProducts(of(product5, product6));
         List<ProductTag> tags = of(productTag1, productTag2, productTag3);
         when(tokenService.resolveUser(any())).thenReturn(user);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
         when(productTagService.getTagsByTagName(anyList())).thenReturn(tags);
         when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
 
@@ -101,6 +106,7 @@ class ShoppingListServiceTest {
     void prepareShoppingList_emptyProductTagsString() {
         String productTagsString = "";
         when(tokenService.resolveUser(any())).thenReturn(user);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
         when(productTagService.getTagsByTagName(anyList())).thenReturn(emptyList());
         when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
 
@@ -117,6 +123,7 @@ class ShoppingListServiceTest {
     void prepareShoppingList_invalidTags() {
         String productTagsString = "invalidTag1, invalidTag2";
         when(tokenService.resolveUser(any())).thenReturn(user);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
         when(productTagService.getTagsByTagName(anyList())).thenReturn(emptyList());
         when(shoppingListRepository.save(any(ShoppingList.class))).thenReturn(new ShoppingList());
 
@@ -133,23 +140,25 @@ class ShoppingListServiceTest {
     void getActiveShoppingList_success() {
         ShoppingList expectedShoppingList = new ShoppingList();
         when(tokenService.resolveUser(any())).thenReturn(user);
-        when(shoppingListRepository.findByStatusAndUserId(ACTIVE, userId)).thenReturn(expectedShoppingList);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
+        when(shoppingListRepository.findByStatusAndUserIdIn(ACTIVE, List.of(userId))).thenReturn(expectedShoppingList);
 
         ShoppingList result = shoppingListService.getActiveShoppingList(token);
 
         assertThat(result).isEqualTo(expectedShoppingList);
-        verify(shoppingListRepository).findByStatusAndUserId(ACTIVE, userId);
+        verify(shoppingListRepository).findByStatusAndUserIdIn(ACTIVE, List.of(userId));
     }
 
     @Test
     void getActiveShoppingList_noActiveList() {
         when(tokenService.resolveUser(any())).thenReturn(user);
-        when(shoppingListRepository.findByStatusAndUserId(ACTIVE, userId)).thenReturn(null);
+        when(userGroupService.getGroupMemberIds(user)).thenReturn(List.of(user.getId()));
+        when(shoppingListRepository.findByStatusAndUserIdIn(ACTIVE, List.of(userId))).thenReturn(null);
 
         ShoppingList result = shoppingListService.getActiveShoppingList(token);
 
         assertThat(result).isNull();
-        verify(shoppingListRepository).findByStatusAndUserId(ACTIVE, userId);
+        verify(shoppingListRepository).findByStatusAndUserIdIn(ACTIVE, List.of(userId));
     }
 
     @Test

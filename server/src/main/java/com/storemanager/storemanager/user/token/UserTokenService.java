@@ -1,13 +1,15 @@
 package com.storemanager.storemanager.user.token;
 
 import com.storemanager.storemanager.exception.StoreManagerException;
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.user.UserService;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
 
 @Component
+@Lazy
 public class UserTokenService {
 
     private final Map<String, User> tokens;

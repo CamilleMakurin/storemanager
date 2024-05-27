@@ -1,6 +1,7 @@
-insert into user (id, name, password) values ('3aa22301-708d-487d-a5c3-926f6cf5d0b3', 'testUser1', 'testUser1Pswrd');
-insert into user (id, name, password) values ('32c533ff-8ee8-4822-85ab-90de8040105f', 'testUser2', 'testUser1Pswrd');
-insert into user (id, name, password) values ('32c533ff-8ee8-4822-85ab-90de8020505d', 'u1', '123');
+insert into user (id, name, password, role) values ('3aa22301-708d-487d-a5c3-926f6cf5d0b3', 'testUser1', 'testUser1Pswrd', 'ADMIN');
+insert into user (id, name, password, role) values ('32c533ff-8ee8-4822-85ab-90de8040105f', 'testUser2', 'testUser2Pswrd', 'USER');
+insert into user (id, name, password, role) values ('c4ec1e7b-ba28-4f04-91e1-61fc1b96f169', 'testUser3', 'testUser3Pswrd', 'USER');
+insert into user (id, name, password, role) values ('32c533ff-8ee8-4822-85ab-90de8020505d', 'u1', '123', 'USER');
 
 insert into product_tag (id, tag_name, user_id) values ('6cb23689-92ef-40ca-9a32-ef04084d3fad', 'testUser1_tag1', '3aa22301-708d-487d-a5c3-926f6cf5d0b3');
 insert into product_tag (id, tag_name, user_id) values ('d24180ac-34fe-4248-84a3-a7c8d6c5335f', 'testUser1_tag2', '3aa22301-708d-487d-a5c3-926f6cf5d0b3');

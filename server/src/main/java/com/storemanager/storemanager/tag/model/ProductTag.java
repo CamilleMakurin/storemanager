@@ -3,7 +3,7 @@ package com.storemanager.storemanager.tag.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.storemanager.storemanager.exception.StoreManagerException;
 import com.storemanager.storemanager.product.model.Product;
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.util.StoreManagerUtil;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

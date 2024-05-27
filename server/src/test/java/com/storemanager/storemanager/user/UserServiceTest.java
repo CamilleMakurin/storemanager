@@ -1,6 +1,8 @@
 package com.storemanager.storemanager.user;
 
 import com.storemanager.storemanager.exception.StoreManagerException;
+import com.storemanager.storemanager.user.model.User;
+import com.storemanager.storemanager.user.model.UserRole;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -12,7 +14,6 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class UserServiceTest {
@@ -53,6 +54,6 @@ class UserServiceTest {
     }
 
     private User getUser(String userName, String password) {
-        return new User(UUID.randomUUID().toString(), userName, password);
+        return new User(UUID.randomUUID().toString(), userName, password, UserRole.USER);
     }
 }

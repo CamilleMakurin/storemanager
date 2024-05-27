@@ -9,5 +9,8 @@ public class Endpoints {
     public static final String PRODUCT_SEARCH = HOST+ "/product/search";
     public static final String PRODUCT_TAG = HOST + "/product-tag";
     public static final String USER_REGISTRATION = HOST + "/user/create";
+    public static final String USER = HOST + "/user";
+    public static final String USER_GROUP = HOST + "/user-group";
+
 
 }

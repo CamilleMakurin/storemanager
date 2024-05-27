@@ -2,25 +2,19 @@ package com.storemanager.storemanager.user;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.storemanager.storemanager.exception.StoreManagerException;
-import com.storemanager.storemanager.tag.ProductTagController;
-import com.storemanager.storemanager.tag.ProductTagService;
-import com.storemanager.storemanager.tag.model.ProductTag;
+import com.storemanager.storemanager.user.model.User;
 import com.storemanager.storemanager.user.token.UserTokenService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
-
-import java.util.List;
 
 import static com.storemanager.storemanager.util_test.ProductUtils.createMockProductTag;
 import static java.util.List.of;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;

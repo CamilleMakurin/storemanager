@@ -1,8 +1,7 @@
 package com.storemanager.test.dao;
 
 import com.storemanager.storemanager.exception.StoreManagerException;
-import com.storemanager.storemanager.shoppinglist.model.ShoppingList;
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.model.User;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;

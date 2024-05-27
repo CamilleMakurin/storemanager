@@ -1,9 +1,13 @@
 package com.storemanager.storemanager.shoppinglist;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
-import com.storemanager.storemanager.user.User;
+import com.storemanager.storemanager.user.UserGroupService;
+import com.storemanager.storemanager.user.model.User;
+import com.storemanager.storemanager.user.model.UserGroup;
 import com.storemanager.storemanager.user.token.UserTokenService;
 import org.springframework.stereotype.Service;
 
@@ -19,13 +23,15 @@ public class ShoppingListService {
     private final ShoppingListRepository shoppingListRepository;
     private final UserTokenService tokenService;
     private final ShoppingListUtil shoppingListUtil;
+    private final UserGroupService userGroupService;
 
     public ShoppingListService(ProductTagService productTagService, ShoppingListRepository shoppingListRepository,
-                               UserTokenService tokenService, ShoppingListUtil shoppingListUtil) {
+                               UserTokenService tokenService, ShoppingListUtil shoppingListUtil, UserGroupService userGroupService) {
         this.productTagService = productTagService;
         this.shoppingListRepository = shoppingListRepository;
         this.tokenService = tokenService;
         this.shoppingListUtil = shoppingListUtil;
+        this.userGroupService = userGroupService;
     }
 
     public ShoppingList prepareShoppingList(String productTagsString, String token) {
@@ -44,7 +50,8 @@ public class ShoppingListService {
 
     private void archivePreviousList(String token) {
         User user = tokenService.resolveUser(token);
-        ShoppingList lastShoppingList = shoppingListRepository.findByStatusAndUserId(ShoppingListStatus.ACTIVE, user.getId());
+        ShoppingList lastShoppingList = shoppingListRepository.findByStatusAndUserIdIn(ShoppingListStatus.ACTIVE,
+                userGroupService.getGroupMemberIds(user));
         if (lastShoppingList != null) {
             lastShoppingList.setStatus(ShoppingListStatus.INACTIVE);
             shoppingListRepository.save(lastShoppingList);
@@ -53,7 +60,8 @@ public class ShoppingListService {
 
     public ShoppingList getActiveShoppingList(String token) {
         User user = tokenService.resolveUser(token);
-        return shoppingListRepository.findByStatusAndUserId(ShoppingListStatus.ACTIVE, user.getId());
+        return shoppingListRepository.findByStatusAndUserIdIn(ShoppingListStatus.ACTIVE,
+                userGroupService.getGroupMemberIds(user));
     }
 
     public void executeShoppingList(String shoppingListId) {
