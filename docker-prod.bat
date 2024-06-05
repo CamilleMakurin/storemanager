@@ -9,8 +9,10 @@ echo Finished building UI
 echo Building application...
 call gradlew.bat server:build
 echo Finished building application
+
+echo Copying files to server...
+scp ./server/build/libs/server-1.0.0.jar root@147.78.131.200:/root/storemanager/server-1.0.0.jar
+scp ./docker/Dockerfile root@147.78.131.200:/root/storemanager/Dockerfile
+scp ./docker/docker-compose.prod.yml root@147.78.131.200:/root/storemanager/docker-compose.prod.yml
 echo Starting docker containers...
-cd docker
-docker-compose  -f docker-compose.prod.yml up -d
-
-
+ssh root@147.78.131.200 "cd ./storemanager && docker compose -f docker-compose.prod.yml up -d"

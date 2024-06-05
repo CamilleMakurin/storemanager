@@ -38,3 +38,28 @@ built with Angular.
 `
 (The command will run application with default profile 'test'. If required to run with 'prod' profile run
 this: `./gradlew server:bootRun --args='--spring.profiles.active=prod'`)
+
+
+## HOW TO RUN APPLICATION IN DOCKER
+
+Application can run in docker together with MySql database in separate containers.
+
+1. Execute one of bat files depending on required environment:
+ - docker-prod.bat, docker-test.bat, docker-ftest.bat
+
+OR build server jar and run docker compose from docker directory:
+    `docker-compose  -f docker-compose.ftest.yml up -d
+
+## What scripts do?
+# docker-test.bat, docker-ftest.bat:
+1. Build UI
+2. Copy UI files to resources directory of server
+3. Build server jar
+4. Run docker compose which builds application docker image based on Dockerfile where server jar is used
+
+# docker-prod.bat
+1. Build UI
+2. Copy UI files to resources directory of server
+3. Build server jar
+4. Copy jar file, Dockerfile and docker-compose files to host server
+5. Run docker compose on remote server
