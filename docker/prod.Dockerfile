@@ -1,0 +1,16 @@
+# Use a base image with Java
+FROM openjdk:17-jdk-alpine
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the built JAR file from the target directory to the container
+COPY server-1.0.0.jar app.jar
+
+# Default application profile if not passed through UP command
+ENV SPRING_PROFILES_ACTIVE=ftest
+# Expose the port that your application runs on
+EXPOSE 9191
+
+# Command to run the JAR file
+ENTRYPOINT ["java","-Dspring.profiles.active=${SPRING_PROFILES_ACTIVE}", "-jar", "app.jar"]

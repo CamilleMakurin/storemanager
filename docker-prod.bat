@@ -12,7 +12,7 @@ echo Finished building application
 
 echo Copying files to server...
 scp ./server/build/libs/server-1.0.0.jar root@147.78.131.200:/root/storemanager/server-1.0.0.jar
-scp ./docker/Dockerfile root@147.78.131.200:/root/storemanager/Dockerfile
+scp ./docker/prod.Dockerfile root@147.78.131.200:/root/storemanager/Dockerfile
 scp ./docker/docker-compose.prod.yml root@147.78.131.200:/root/storemanager/docker-compose.prod.yml
 echo Starting docker containers...
-ssh root@147.78.131.200 "cd ./storemanager && docker compose -f docker-compose.prod.yml up -d"
+ssh root@147.78.131.200 "cd ./storemanager && docker container stop storemanager && docker container rm storemanager && docker image rm $(docker images --format="{{.Repository}} {{.ID}}" | grep storemanager-app | cut -d' ' -f2) && docker compose -f docker-compose.prod.yml up -d"
