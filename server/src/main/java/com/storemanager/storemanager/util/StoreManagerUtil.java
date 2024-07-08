@@ -26,4 +26,11 @@ public class StoreManagerUtil {
             return -1d;
         }
     }
+
+    public static String trimSearchResultScript(String searchResultScript) {
+        searchResultScript = searchResultScript.replace(" window.b_productList = ", "").replace("\n","");
+        searchResultScript = searchResultScript.trim();
+        searchResultScript = searchResultScript.substring(0, (searchResultScript.length() - 1));
+        return searchResultScript;
+    }
 }

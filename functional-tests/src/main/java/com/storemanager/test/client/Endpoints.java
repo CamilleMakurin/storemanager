@@ -2,7 +2,7 @@ package com.storemanager.test.client;
 
 public class Endpoints {
 
-    private static final String HOST = "http://localhost:9191";
+    private static final String HOST = "http://localhost:9191/storemanager-ftest";
 
     public static final String LOGIN = HOST + "/login";
     public static final String SHOPPING_LIST = HOST + "/shopping-list";

@@ -25,6 +25,10 @@ public class ProductList {
         this.products.addAll(productList.getProducts());
     }
 
+    public void addProducts(List<Product> productList) {
+        this.products.addAll(productList);
+    }
+
     @JsonIgnore
     public boolean isEmpty() {
         return products.isEmpty();

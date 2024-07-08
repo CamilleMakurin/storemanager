@@ -1,27 +1,52 @@
 package com.storemanager.storemanager.product.puller;
 
 import com.storemanager.storemanager.product.model.ProductList;
-import jdk.swing.interop.SwingInterOpUtils;
-import org.openqa.selenium.Dimension;
-import org.openqa.selenium.firefox.FirefoxBinary;
-import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.firefox.FirefoxOptions;
+import com.storemanager.storemanager.product.puller.maxima.MaximaDocumentAccessor;
+import com.storemanager.storemanager.product.puller.maxima.MaximaProductPuller;
+import com.storemanager.storemanager.product.puller.maxima.MaximaPageIteratorFutureFactory;
+import com.storemanager.storemanager.product.puller.maxima.MaximaPageIteratorProvider;
 
 import java.io.IOException;
+import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 
 /**
-* Executable class to do puller quick testing and debug
+ * Executable class to do puller quick testing and debug
  */
 public class TestPuller {
 
     public static void main(String[] args) throws IOException {
-        RimiProductPuller puller = new RimiProductPuller();
-        //MaximaProductPuller puller = new MaximaProductPuller();
-     //  PromoProductPuller puller = new PromoProductPuller();
+        //RimiProductPuller puller1 = new RimiProductPuller();
+        MaximaProductPuller puller2 = getMaximaProductPuller();
+        //PromoProductPuller puller3 = new PromoProductPuller(new RestTemplate());
+        List<ProductPuller> p = List.of(puller2);
+        //List<ProductPuller> p = List.of(puller1, puller2, puller3);
+        List<String> messages = new ArrayList<>();
+
+        p.forEach(puller -> {
+            try {
+                pull(puller, messages);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        messages.forEach(System.out::println);
+    }
+
+    private static MaximaProductPuller getMaximaProductPuller() {
+        MaximaDocumentAccessor maximaDocumentAccessor = new MaximaDocumentAccessor();
+        MaximaPageIteratorProvider maximaPageIteratorProvider = new MaximaPageIteratorProvider(maximaDocumentAccessor);
+        MaximaPageIteratorFutureFactory maximaPageIteratorFutureFactory = new MaximaPageIteratorFutureFactory(maximaPageIteratorProvider);
+        return new MaximaProductPuller(maximaPageIteratorFutureFactory, maximaDocumentAccessor);
+    }
+
+    private static void pull(ProductPuller puller, List<String> messages) throws IOException {
+        LocalDateTime start = LocalDateTime.now();
         ProductList productList = puller.pullProducts("piens");
-        System.out.println("asdfsdfsdf");
+        LocalDateTime finish = LocalDateTime.now();
+        messages.add(puller.getClass() + "- start: " + start + " finish: " + finish + " dif: " + Duration.between(start, finish).toSeconds());
     }
 }

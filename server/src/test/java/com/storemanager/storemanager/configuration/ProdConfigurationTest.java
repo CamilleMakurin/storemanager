@@ -1,9 +1,9 @@
 package com.storemanager.storemanager.configuration;
 
-import com.storemanager.storemanager.product.puller.MaximaProductPuller;
+import com.storemanager.storemanager.product.puller.maxima.MaximaProductPuller;
 import com.storemanager.storemanager.product.puller.ProductPuller;
-import com.storemanager.storemanager.product.puller.PromoProductPuller;
-import com.storemanager.storemanager.product.puller.RimiProductPuller;
+import com.storemanager.storemanager.product.puller.promo.PromoProductPuller;
+import com.storemanager.storemanager.product.puller.rimi.RimiProductPuller;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

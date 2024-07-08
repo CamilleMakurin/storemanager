@@ -1,9 +1,9 @@
 package com.storemanager.storemanager.configuration;
 
-import com.storemanager.storemanager.product.puller.MaximaProductPuller;
-import com.storemanager.storemanager.product.puller.ProductPuller;
-import com.storemanager.storemanager.product.puller.PromoProductPuller;
-import com.storemanager.storemanager.product.puller.RimiProductPuller;
+import com.storemanager.storemanager.product.puller.*;
+import com.storemanager.storemanager.product.puller.maxima.MaximaProductPuller;
+import com.storemanager.storemanager.product.puller.promo.PromoProductPuller;
+import com.storemanager.storemanager.product.puller.rimi.RimiProductPuller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

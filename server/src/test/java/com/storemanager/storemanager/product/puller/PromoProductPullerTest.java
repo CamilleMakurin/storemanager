@@ -3,6 +3,7 @@ package com.storemanager.storemanager.product.puller;
 import com.storemanager.storemanager.product.model.ProductList;
 import com.storemanager.storemanager.product.model.promo.ProductPromo;
 import com.storemanager.storemanager.product.model.promo.PromoApiResponse;
+import com.storemanager.storemanager.product.puller.promo.PromoProductPuller;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
