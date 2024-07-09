@@ -6,11 +6,13 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
 import org.jsoup.select.Elements;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 import static com.storemanager.storemanager.product.puller.rimi.RimiProductPuller.INITIAL_SEARCH_LIMIT;
 
+@Component
 public class RimiPageCounter {
     private static final int ASYNC_PAGE_LIMIT = 100;
 

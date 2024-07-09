@@ -4,9 +4,11 @@ import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.product.model.Source;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
+@Component
 public class ProductMapper {
 
     public Product mapElementToProduct(Element element) {
