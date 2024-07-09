@@ -6,6 +6,7 @@ import com.storemanager.storemanager.product.model.Product;
 import com.storemanager.storemanager.product.model.ProductList;
 import com.storemanager.storemanager.product.model.Source;
 import com.storemanager.storemanager.product.puller.ProductPuller;
+import com.storemanager.storemanager.product.search.SearchCriteria;
 import com.storemanager.storemanager.product.supplier.ProductListSupplier;
 import org.springframework.stereotype.Service;
 
@@ -45,11 +46,11 @@ public class ProductService {
             throw new StoreManagerException("Failed to find products: Empty Search String");
         }
         List<Source> sources = Source.parseSources(source);
-
-        ProductList productList = cache.getSearchCache(searchString);
+        SearchCriteria sc = new SearchCriteria(searchString, sources, maxProductsPerSource);
+        ProductList productList = cache.getSearchCache(sc);
         if (productList == null || productList.isEmpty()) {
             productList = executeSearchAsync(searchString, sources, maxProductsPerSource);
-            cache.addToSearchCache(searchString, productList);
+            cache.addToSearchCache(sc, productList);
         }
         List<Product> filteredBySource = productList.getProducts()
                 .stream()
