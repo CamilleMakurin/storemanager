@@ -34,6 +34,9 @@ public class SearchCriteria {
     }
 
     private boolean sourcesEqual(List<Source> sources, List<Source> thatSources) {
+        if (sources.size() != thatSources.size()) {
+            return false;
+        }
         for (Source source : sources) {
             if (!thatSources.contains(source)) {
                 return false;
