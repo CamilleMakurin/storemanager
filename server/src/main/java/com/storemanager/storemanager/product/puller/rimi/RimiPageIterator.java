@@ -26,16 +26,21 @@ public class RimiPageIterator {
         List<Product> products = new ArrayList<>();
         Elements productGrid = document.getElementsByClass("product-grid");
         Elements listElements = productGrid.select("li.product-grid__item");
-        listElements.stream().map(e -> pageExecutor.submit(() -> productMapper.mapElementToProduct(e)))
+       /* listElements.stream().map(e -> pageExecutor.submit(() -> productMapper.mapElementToProduct(e)))
                 .map(this::getProduct)
                 .filter(Objects::nonNull)
+                .forEach(products::add);*/
+
+        listElements.stream().map(e  -> productMapper.mapElementToProduct(e))
+                .filter(Objects::nonNull)
                 .forEach(products::add);
+
         return products;
     }
 
     private Product getProduct(Future<Product> f) {
         try {
-            f.get();
+            return f.get();
         } catch (Exception e) {
             System.out.println("Failed to get product: " + e.getMessage());
         }

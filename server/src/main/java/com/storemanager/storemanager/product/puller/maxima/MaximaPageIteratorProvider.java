@@ -26,6 +26,7 @@ public class MaximaPageIteratorProvider {
     }
 
     public MaximaPageIterator getIterator() {
-        return pageIterators.poll();
+        MaximaPageIterator it = pageIterators.poll();
+        return it;
     }
 }

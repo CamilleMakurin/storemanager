@@ -53,11 +53,15 @@ public class MaximaProductPuller implements ProductPuller {
                     .entrySet()
                     .stream()
                     .map(e -> mapProducts(e, productList)) //add products from iterator with products to productList
+                    .toList() //this ensures that map is executed for all entries
+                    .stream()
                     .filter(e -> !e.getKey()) //get entry with iterators with no products
                     .findFirst()
                     .map(Map.Entry::getValue).isPresent(); //if such present - puller is searching non-existing pages and process should finish
             startPage = startPage + NUMBER_OF_THREADS;
         }
+
+        System.out.println("PRODUCT LIST SIzWE: " + productList.getProducts().size());
 
         productList.setProducts(productList.getProducts().stream()
                 .filter(Product::isValid)
@@ -72,7 +76,7 @@ public class MaximaProductPuller implements ProductPuller {
         try {
             return future.get();
         } catch (Exception e) {
-            System.out.println("Failed to pull products from MAXIAM: " + e.getMessage());
+            System.out.println("Failed to pull products from MAXIMA: " + e.getMessage());
             return new MaximaPageIterator(maximaDocumentAccessor);
         }
     }

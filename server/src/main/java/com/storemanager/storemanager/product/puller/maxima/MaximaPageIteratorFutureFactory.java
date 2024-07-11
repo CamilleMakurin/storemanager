@@ -12,7 +12,7 @@ import java.util.concurrent.ThreadFactory;
 @Component
 public class MaximaPageIteratorFutureFactory {
 
-    private static final int NUMBER_OF_THREADS = 8;
+    private static final int NUMBER_OF_THREADS = 7;
     private final String BASE_URL = "https://www.barbora.lv";
     private final String SEARCH_URL = BASE_URL + "/meklet?q=%s&page=%s";
     private final ExecutorService executor;

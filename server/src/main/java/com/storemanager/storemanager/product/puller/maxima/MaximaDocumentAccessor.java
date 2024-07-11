@@ -23,7 +23,7 @@ public class MaximaDocumentAccessor {
         int atemmpt = 0;
         do {
             sleep(atemmpt);
-            System.out.println("get attempt of : " + pageUrl + " - " + atemmpt);
+            //System.out.println("get attempt of : " + pageUrl + " - " + atemmpt);
             document = Jsoup.connect(pageUrl).get();
             atemmpt++;
         } while (documentIsEmpty(document) && !attemptsEnded(atemmpt));

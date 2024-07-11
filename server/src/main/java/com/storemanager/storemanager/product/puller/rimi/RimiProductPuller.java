@@ -70,7 +70,7 @@ public class RimiProductPuller implements ProductPuller {
         List<CompletableFuture<List<Product>>> futures = new ArrayList<>();
         for (int i = 1; i <= numberOfPages; i++) {
             final int pageNumber = i;
-            futures.add(CompletableFuture.supplyAsync(() -> pullProductPage(pageNumber), executor));
+            futures.add(CompletableFuture.supplyAsync(() -> pullProductPage(pageNumber,search), executor));
         }
         ProductList productList = new ProductList();
         futures.forEach(f -> {
@@ -84,7 +84,7 @@ public class RimiProductPuller implements ProductPuller {
         return productList;
     }
 
-    private List<Product> pullProductPage(int pageNumber) {
+    private List<Product> pullProductPage(int pageNumber, String search) {
         try {
             String pageUrl = String.format(SINGLE_PAGE_URL_FORMAT, pageNumber, search);
             Document document = Jsoup.connect(String.format(pageUrl, search)).get();

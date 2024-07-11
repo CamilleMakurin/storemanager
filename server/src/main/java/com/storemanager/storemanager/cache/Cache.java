@@ -23,9 +23,9 @@ public class Cache {
     }
 
     public ProductList getSearchCache(SearchCriteria sc) {
-        CachedProductList cachedProductList = searchCache.get(sc);
-        if (cachedProductList != null && isNotExpired(cachedProductList)) {
-            return cachedProductList.getProductList();
+        if (searchCache.containsKey(sc)) {
+            CachedProductList cachedProductList = searchCache.get(sc);
+            return isNotExpired(cachedProductList) ? cachedProductList.getProductList() : null;
         }
         return null;
     }
