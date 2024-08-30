@@ -70,3 +70,8 @@ docker container stop storemanager
 docker container rm storemanager
 docker image rm $(docker images --format="{{.Repository}} {{.ID}}" | grep storemanager-app | cut -d' ' -f2) 
 docker compose -f docker-compose.prod.yml up -d
+
+
+## TELEGRAM BOT
+
+How to get token and chat id: https://gist.github.com/nafiesl/4ad622f344cd1dc3bb1ecbe468ff9f8a

@@ -31,10 +31,23 @@ dependencies {
         exclude module: 'byte-buddy'
     }
     implementation 'com.gitee.fubluesky.kernel:cache-api:1.7.0'
-    implementation 'org.ehcache:ehcache:3.10.3'
+    // implementation 'org.ehcache:ehcache:3.10.3'
 
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+
+    implementation('org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0') {
+        exclude group: 'jakarta.xml.bind', module: 'jakarta.xml.bind-api'
+    }
+
     implementation 'org.apache.commons:commons-rng-simple:1.5'
+
+    //implementation 'org.telegram:telegrambots-spring-boot-starter:6.9.7.1'
+    //implementation 'org.telegram:telegrambots:6.9.7.1'
+
+    implementation('org.telegram:telegrambots:6.9.7.1') {
+        exclude group: 'jakarta.xml.bind', module: 'jakarta.xml.bind-api'
+    }
+
+    implementation 'javax.xml.bind:jaxb-api:2.3.1'
 }
 
 tasks.named('test') {
