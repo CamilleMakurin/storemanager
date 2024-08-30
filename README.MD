@@ -63,3 +63,10 @@ OR build server jar and run docker compose from docker directory:
 3. Build server jar
 4. Copy jar file, Dockerfile and docker-compose files to host server
 5. Run docker compose on remote server
+
+### Manual deployment steps:
+cd ./storemanager 
+docker container stop storemanager
+docker container rm storemanager
+docker image rm $(docker images --format="{{.Repository}} {{.ID}}" | grep storemanager-app | cut -d' ' -f2) 
+docker compose -f docker-compose.prod.yml up -d

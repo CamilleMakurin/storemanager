@@ -1,5 +1,5 @@
 # Use a base image with Java
-FROM openjdk:17-jdk-alpine
+FROM alpine/java:21.0.4-jdk
 
 # Set the working directory inside the container
 WORKDIR /app
@@ -8,7 +8,7 @@ WORKDIR /app
 COPY server-1.0.0.jar app.jar
 
 # Default application profile if not passed through UP command
-ENV SPRING_PROFILES_ACTIVE=ftest
+ENV SPRING_PROFILES_ACTIVE=prod
 # Expose the port that your application runs on
 EXPOSE 9191
 

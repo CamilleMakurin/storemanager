@@ -1,5 +1,5 @@
 # Use a base image with Java
-FROM openjdk:17-jdk-alpine
+FROM alpine/java:21.0.4-jdk
 
 # Set the working directory inside the container
 WORKDIR /app
