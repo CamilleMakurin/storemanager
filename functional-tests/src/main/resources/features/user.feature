@@ -1,4 +1,4 @@
-Feature: User feature
+dFeature: User feature
 
   Scenario: New user registration
     When client sends new user registration request with user name "ftestUser" and password "1234567890"

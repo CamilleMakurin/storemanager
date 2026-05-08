@@ -3,6 +3,7 @@ package com.storemanager.storemanager.product.search;
 import com.storemanager.storemanager.product.model.Source;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -17,6 +18,10 @@ public class SearchCriteria {
         this.searchString = searchString;
         this.sources = sources;
         this.maxProductsPerSource = maxProductsPerSource;
+    }
+
+    public String getSearchString() {
+        return searchString;
     }
 
     @Override
